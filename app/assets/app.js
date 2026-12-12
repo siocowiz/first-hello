@@ -1,380 +1,734 @@
 'use strict';
-const main=document.querySelector('#main'), toast=document.querySelector('#toast');
-const el=(tag,val,cls)=>{const node=document.createElement(tag);if(val!==undefined&&val!==null)node.textContent=val;if(cls)node.className=cls;return node};
-const add=(node,...children)=>{node.append(...children);return node};
-const button=(label,fn,cls)=>{const b=el('button',label,cls);b.type='button';b.addEventListener('click',fn);return b};
-let topicGroup='all',page='home',homeMode='meet',familyMode='all',inPersonMode='categories',query='',current=null,tab='say',toastTimer=0;
-const notice=text=>{toast.textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.textContent=''},1600)};
-const scroll=()=>window.scrollTo(0,0);
-const palettes=[['system','System'],['original','Original Green'],['warm','Warm Paper'],['dark','Dark']];
-let palette='system';
-try{const saved=localStorage.getItem('firsthello.palette');if(palettes.some(([k])=>k===saved))palette=saved;}catch{}
-document.documentElement.dataset.palette=palette;
-const lineIcons={
- meet:'M4 5h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 10h7',text:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',topics:'M9 18h6 M10 22h4 M8 15a6 6 0 1 1 8 0l-1 3H9z',practice:'M4 19l4-.8 11-11L16 4 5 15z M14 6l3 3 M12 20h8',saved:'M12 3l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z',theme:'M12 3a9 9 0 1 0 0 18h1.3a1.7 1.7 0 0 0 1.5-2.4c-.6-1.3.4-2.6 1.8-2.6H18a3 3 0 0 0 3-3 10 10 0 0 0-9-10z M7.5 11h.1 M10 7h.1 M14.5 7h.1 M17.5 10h.1',
- warm:'M12 20s-8-5.2-8-10a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.8-8 10-8 10z M9 11h6',
- friend:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20a6 6 0 0 1 12 0 M14 16a6 6 0 0 1 8 4',
- keep:'M12 21c-4-2-7-5.5-7-10 2 0 3 1 4 2 0-4 1-7 4-10 1 3 4 5 4 9 1-1 1.5-2 1.5-3C20 12 19 18 12 21z',
- pinoy:'M3 10l2-5h14l2 5 M4 10v10h16V10 M3 10h18 M9 20v-6h6v6',
- kin:'M12 21V11 M12 11C9 11 6 9 6 5c4 0 6 2 6 6 M12 13c3 0 6-2 6-6-4 0-6 2-6 6 M7 21h10',
- trust:'M3 12l5-5 4 3 4-3 5 5 M8 7v0 M7 13l4 4a2 2 0 0 0 3 0l5-5 M3 12l4 4',
- tribe:'M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M5 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M19 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M6 21a6 6 0 0 1 12 0',
- deep:'M12 3v12 M7 10l5 5 5-5 M4 20h16',
- connect:'M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2 M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2',
- family:'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6',
- work:'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2',
- chat:'M3 5h18v12h-7l-4 4v-4H3z M7 10h10 M7 13h6',
- market:'M4 8h16l1 12H3z M9 8V6a3 3 0 0 1 6 0v2',
- awk:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18 M8 12h8',
- help:'M12 20s-8-5.2-8-10a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.8-8 10-8 10z',
- travel:'M21 4 2 11l8 3 3 8z M10 14 21 4',
- style:'M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z',
- service:'M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M17 9h2a2 2 0 0 1 0 4h-2 M3 21h17 M8 3v2 M13 3v2',
- direct:'M4 5h16v12h-9l-5 4v-4H4z M12 8v4 M12 14h.1',
- business:'M7 4h10v16H5V4z M8 9h6 M8 13h6 M8 17h3 M17 7h2v14'
+/* First Hello v2: rebuilt interface. Data comes from scenes.js, dialogues.js, missteps.js,
+   fieldnotes.js, hearts.js, conversations.js and topics.js; this file only renders. */
+
+// ---------- tiny helpers ----------
+const main = document.querySelector('#main'), toastEl = document.querySelector('#toast');
+function h(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return n;
+}
+const btn = (label, fn, cls, attrs) => h('button', { type: 'button', class: cls, onclick: fn, ...attrs }, label);
+let toastTimer = 0;
+const toast = t => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800); };
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { toast('Hindi ma-save sa device na ito'); return false; } }
 };
-function lineIcon(key){
- const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
- const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',lineIcons[key]||lineIcons.meet);svg.append(path);return svg;
-}
-const destinations=[['meet','In person'],['text','Text'],['topics','Topics'],['practice','Practice'],['saved','Saved']];
-function primaryNav(){
- const nav=el('nav',null,'icon-nav');nav.setAttribute('aria-label','Main navigation');
- for(const [key,label] of destinations){
-  const b=button(null,()=>{homeMode=key;familyMode='all';if(key==='meet')inPersonMode='categories';query='';home();scroll();main.querySelector('.icon-nav [aria-current="page"]')?.focus();});
-  b.setAttribute('aria-label',label);b.title=label;
-  if(key===homeMode)b.setAttribute('aria-current','page');
-  b.append(lineIcon(key));nav.append(b);
- }
- return nav;
-}
-function palettePicker(){
- const select=el('select',null,'palette-select');select.setAttribute('aria-label','Color scheme');
- palettes.forEach(([key,label])=>{const option=el('option',label);option.value=key;select.append(option)});
- select.value=palette;
- select.addEventListener('change',()=>{palette=select.value;document.documentElement.dataset.palette=palette;try{localStorage.setItem('firsthello.palette',palette)}catch{}});
- const details=el('details',null,'theme-menu');
- const toggle=add(el('summary',null,'icon-control'),lineIcon('theme'));toggle.setAttribute('aria-label','Color scheme');toggle.title='Color scheme';
- select.addEventListener('change',()=>{details.open=false;toggle.focus()});
- details.append(toggle,add(el('label',null,'theme-picker'),el('span','Color scheme'),select));return details;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dayNumber = () => Math.floor(new Date(today() + 'T00:00:00').getTime() / 864e5);
+function seeded(seed) { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function pick(arr, n, rnd = Math.random) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+// ---------- icons ----------
+const ICONS = {
+  home: 'M3 11l9-7 9 7 M5 10v10h5v-6h4v6h5V10',
+  explore: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M15.5 8.5l-2 5-5 2 2-5z',
+  practice: 'M4 19l4-.8 11-11L16 4 5 15z M14 6l3 3 M12 20h8',
+  people: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20a6 6 0 0 1 12 0 M14 16a6 6 0 0 1 8 4',
+  saved: 'M12 3l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z',
+  back: 'M15 5l-7 7 7 7',
+  chevron: 'M9 5l7 7-7 7',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14 M20 20l-4-4',
+  copy: 'M9 9h11v11H9z M5 15H4V4h11v1',
+  plus: 'M12 5v14 M5 12h14',
+  close: 'M6 6l12 12 M18 6L6 18',
+  flame: 'M12 21c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 3 3 3 0-3 1-5 3-7 1 3 5 6 5 11 0 4-3 7-7 7z',
+  shuffle: 'M3 7h4l10 10h4 M3 17h4l3-3 M14 10l3-3h4 M18 4l3 3-3 3 M18 14l3 3-3 3',
+  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4',
+  moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  auto: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 3v18 M12 7h4 M12 11h6 M12 15h5',
+  bag: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2',
+  book: 'M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z M20 4h-4a2 2 0 0 0-2 2',
+  check: 'M5 12l5 5 9-10',
+  play: 'M7 4l13 8-13 8z',
+  sos: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M5.6 5.6l3.6 3.6 M14.8 14.8l3.6 3.6 M18.4 5.6l-3.6 3.6 M9.2 14.8l-3.6 3.6',
+  chat: 'M4 5h16v11H9l-5 4z',
+  bulb: 'M9 18h6 M10 22h4 M8 15a6 6 0 1 1 8 0l-1 3H9z',
+  door: 'M5 21V3h11v18 M5 21h14 M12 12h.01',
+  scale: 'M12 4v16 M5 8h14 M5 8l-3 6a3 3 0 0 0 6 0z M19 8l-3 6a3 3 0 0 0 6 0z M8 20h8',
+  meet: 'M4 5h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 10h7',
+  connect: 'M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2 M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2',
+  family: 'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6',
+  work: 'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2',
+  market: 'M4 8h16l1 12H3z M9 8V6a3 3 0 0 1 6 0v2',
+  awk: 'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18 M8 12h8',
+  help: 'M12 20s-8-5.2-8-10a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.8-8 10-8 10z',
+  travel: 'M21 4 2 11l8 3 3 8z M10 14 21 4',
+  style: 'M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z',
+  service: 'M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z M17 9h2a2 2 0 0 1 0 4h-2 M3 21h17',
+  direct: 'M4 5h16v12h-9l-5 4v-4H4z M12 8v4 M12 14h.1',
+  business: 'M7 4h10v16H5V4z M8 9h6 M8 13h6 M8 17h3 M17 7h2v14',
+  warm: 'M12 20s-8-5.2-8-10a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.8-8 10-8 10z M9 11h6',
+  friend: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20a6 6 0 0 1 12 0 M14 16a6 6 0 0 1 8 4',
+  keep: 'M12 21c-4-2-7-5.5-7-10 2 0 3 1 4 2 0-4 1-7 4-10 1 3 4 5 4 9 1-1 1.5-2 1.5-3C20 12 19 18 12 21z',
+  pinoy: 'M3 10l2-5h14l2 5 M4 10v10h16V10 M3 10h18 M9 20v-6h6v6',
+  kin: 'M12 21V11 M12 11C9 11 6 9 6 5c4 0 6 2 6 6 M12 13c3 0 6-2 6-6-4 0-6 2-6 6 M7 21h10',
+  trust: 'M3 12l5-5 4 3 4-3 5 5 M7 13l4 4a2 2 0 0 0 3 0l5-5 M3 12l4 4',
+  tribe: 'M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M5 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M19 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M6 21a6 6 0 0 1 12 0',
+  deep: 'M12 3v12 M7 10l5 5 5-5 M4 20h16'
+};
+function icon(name, cls = 'ic') {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', cls);
+  const p = document.createElementNS(svg.namespaceURI, 'path'); p.setAttribute('d', ICONS[name] || ICONS.meet); svg.append(p); return svg;
 }
 
-const tabs=(pairs,mode,fn)=>{
- const group=el('nav',null,'tabs');group.setAttribute('aria-label','View');
- pairs.forEach(([key,label])=>{const b=button(label,()=>fn(key),key===mode?'active':'');b.setAttribute('aria-pressed',String(key===mode));group.append(b)});return group;
+// ---------- theme ----------
+const THEMES = ['system', 'light', 'dark'];
+let theme = 'system';
+try { const t = localStorage.getItem('firsthello.theme'); if (THEMES.includes(t)) theme = t; } catch { }
+const applyTheme = () => { document.documentElement.dataset.theme = theme; };
+applyTheme();
+
+// ---------- data ----------
+const HEART_KEYS = ['warm', 'friend', 'keep', 'pinoy', 'kin', 'trust', 'tribe', 'deep'];
+const SHORT = { warm: 'Be liked', friend: 'Make friends', keep: 'Keep friends', pinoy: 'Suki & kanto', kin: 'Family hearts', trust: 'Staff & suki', tribe: 'Your people', deep: 'Go deeper',
+  meet: 'Quick hellos', connect: 'Stay in touch', family: 'Family & school', work: 'Work', chat: 'Chats & calls', market: 'Marketplace', awk: 'Boundaries', help: 'Help', travel: 'Travel',
+  style: 'Compliments', service: 'Small talk', direct: 'Hard talks', business: 'Clients & vendors' };
+const catsOf = keys => keys.filter(k => scenes.some(s => s.category === k));
+const heartCats = catsOf(HEART_KEYS);
+const everydayCats = catsOf(Object.keys(groupNames).filter(k => !HEART_KEYS.includes(k)));
+const sceneById = id => scenes.find(s => s.id === id);
+const tint = k => 'tint' + ((Object.keys(SHORT).indexOf(k) % 5 + 5) % 5);
+
+// ---------- saved lines (kept compatible with v1 storage) ----------
+const SAVED_KEY = 'firsthello.savedLines.v1';
+let saved = store.get(SAVED_KEY, []).filter(x => typeof x?.scene === 'string' && typeof x?.line === 'string');
+const isSaved = (src, line) => saved.some(x => x.scene === src && x.line === line);
+function toggleSave(src, line) {
+  const was = isSaved(src, line), old = saved;
+  saved = was ? saved.filter(x => x.scene !== src || x.line !== line) : [{ scene: src, line }, ...saved];
+  if (!store.set(SAVED_KEY, saved)) { saved = old; return was; }
+  toast(was ? 'Inalis sa Saved' : 'Na-save ★'); return !was;
+}
+function starBtn(src, line) {
+  const b = btn(null, () => { const on = toggleSave(src, line); paint(on); }, 'icon-btn star');
+  const paint = on => { b.replaceChildren(icon('saved', on ? 'ic filled' : 'ic')); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Alisin sa Saved' : 'I-save ang linya'); };
+  paint(isSaved(src, line)); return b;
+}
+function copyText(text) {
+  if (!text.trim()) return;
+  try { if (window.FirstHelloNative) { window.FirstHelloNative.copy(text); toast('Nakopya'); return; } } catch { }
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Nakopya'), () => toast('Piliin ang text para kopyahin'));
+  else toast('Piliin ang text para kopyahin');
+}
+const copyBtn = text => btn(null, () => copyText(text), 'icon-btn', { 'aria-label': 'Kopyahin' }).appendChild(icon('copy')).parentNode;
+// a line with save + copy actions
+function line(src, text, cls = 'line') {
+  return h('div', { class: cls }, h('p', null, text), h('div', { class: 'line-actions' }, starBtn(src, text), copyBtn(text)));
+}
+
+// ---------- streak / practice stats ----------
+const STREAK_KEY = 'firsthello.streak.v1';
+function streak() { return store.get(STREAK_KEY, { last: null, count: 0, total: 0 }); }
+function markPracticed() {
+  const s = streak(), t = today();
+  if (s.last === t) { s.total++; store.set(STREAK_KEY, s); return false; }
+  const y = new Date(Date.now() - 864e5); const yest = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
+  s.count = s.last === yest ? s.count + 1 : 1; s.last = t; s.total++;
+  store.set(STREAK_KEY, s); return true;
+}
+const streakAlive = () => { const s = streak(); const y = new Date(Date.now() - 864e5); const yest = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0'); return s.last === today() || s.last === yest ? s.count : 0; };
+
+// ---------- people & journal ----------
+const PEOPLE_KEY = 'firsthello.people.v1', JOURNAL_KEY = 'firsthello.journal.v1', PREP_KEY = 'firsthello.prep.v1';
+const people = () => store.get(PEOPLE_KEY, []);
+const journal = () => store.get(JOURNAL_KEY, []);
+
+// ---------- navigation ----------
+const TABS = [['home', 'Home', 'home'], ['explore', 'Explore', 'explore'], ['practice', 'Practice', 'practice'], ['people', 'People', 'people'], ['saved', 'Saved', 'saved']];
+let stack = [{ v: 'home' }];
+const cur = () => stack[stack.length - 1];
+function go(view) { stack.push(view); render(); }
+function replace(view) { stack[stack.length - 1] = view; render(true); }
+function tab(name) { stack = [{ v: name }]; render(); }
+function back() { if (closeSheet()) return true; if (stack.length > 1) { stack.pop(); render(); return true; } if (cur().v !== 'home') { tab('home'); return true; } return false; }
+window.goHome = back;
+
+const header = h('header', { class: 'topbar' });
+const nav = h('nav', { class: 'tabbar', 'aria-label': 'Main' });
+const sosBtn = btn([icon('sos'), h('span', null, 'Stuck?')], () => openSOS(), 'sos-fab', { 'aria-label': 'Natigilan? Mga linyang magagamit agad' });
+document.body.prepend(header); document.body.append(sosBtn, nav);
+function rootTab() { return stack[0].v; }
+
+function drawChrome(title) {
+  const t = cur();
+  header.replaceChildren();
+  if (stack.length > 1) header.append(btn(icon('back'), back, 'icon-btn', { 'aria-label': 'Bumalik' }));
+  else header.append(h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, 'hi'));
+  header.append(h('strong', { class: 'topbar-title' }, title));
+  const tIcon = theme === 'dark' ? 'moon' : theme === 'light' ? 'sun' : 'auto';
+  header.append(btn(icon(tIcon), () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % 3]; try { localStorage.setItem('firsthello.theme', theme); } catch { } applyTheme(); toast(theme === 'system' ? 'Tema: sunod sa phone' : theme === 'dark' ? 'Tema: dark' : 'Tema: light'); drawChrome(title); }, 'icon-btn', { 'aria-label': 'Palitan ang tema' }));
+  nav.replaceChildren(...TABS.map(([k, label, ic]) => {
+    const b = btn([icon(ic), h('span', null, label)], () => tab(k), 'tab');
+    if (rootTab() === k) b.setAttribute('aria-current', 'page');
+    return b;
+  }));
+  sosBtn.hidden = t.v === 'prep';
+}
+
+const VIEWS = {};
+function render(keepScroll) {
+  const t = cur(); const view = VIEWS[t.v] || VIEWS.home;
+  main.replaceChildren();
+  const title = view(t) || 'First Hello';
+  drawChrome(title);
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+
+// ---------- shared building blocks ----------
+const section = (title, ...kids) => h('section', { class: 'section' }, title ? h('h2', { class: 'section-title' }, title) : null, ...kids);
+const card = (cls, ...kids) => h('div', { class: 'card ' + (cls || '') }, ...kids);
+const eyebrow = t => h('span', { class: 'eyebrow' }, t);
+function sceneRow(s) {
+  return btn([h('span', { class: 'row-emoji', 'aria-hidden': 'true' }, s.icon), h('span', { class: 'row-text' }, h('strong', null, s.name), h('small', null, s.caption)), icon('chevron', 'ic chev')], () => go({ v: 'scene', id: s.id }), 'row');
+}
+function catTile(k) {
+  const n = scenes.filter(s => s.category === k).length;
+  return btn([h('span', { class: 'tile-icon ' + tint(k) }, icon(k)), h('strong', null, SHORT[k] || groupNames[k]), h('small', null, n + ' usapan')], () => go({ v: 'category', key: k }), 'tile', { 'aria-label': (groupNames[k] || k) + ', ' + n + ' scenarios' });
+}
+function bubbleList(src, turns) {
+  return turns.map(([who, text]) => h('div', { class: 'bubble ' + (who === 'You' ? 'you' : 'them') },
+    h('span', { class: 'who' }, who === 'You' ? 'Ikaw' : 'Sila'), h('p', null, text), who === 'You' ? starBtn(src, text) : null));
+}
+
+// ---------- HOME ----------
+VIEWS.home = () => {
+  const hr = new Date().getHours();
+  const greet = hr < 12 ? 'Magandang umaga' : hr < 18 ? 'Magandang hapon' : 'Magandang gabi';
+  main.append(h('div', { class: 'hello' }, h('h1', null, greet + '!'), h('p', null, 'Isang maliit na hello lang today. Kaya mo ’yan.')));
+
+  // prep
+  const lastPrep = store.get(PREP_KEY, null);
+  const prepFresh = lastPrep && (Date.now() - lastPrep.at) < 36 * 3600e3;
+  main.append(card('hero',
+    h('div', { class: 'hero-text' }, eyebrow('BEFORE I GO'), h('h2', null, 'May pupuntahan ka ba?'), h('p', null, 'Ihanda natin sa loob ng isang minuto: 3 panimula, 2 topic at 1 pang-exit.')),
+    h('div', { class: 'hero-actions' },
+      btn('Ihanda ako', () => go({ v: 'prep', step: 1, event: null, who: [], names: [] }), 'btn primary'),
+      prepFresh ? btn('Buksan ang prep ko', () => go({ v: 'prep', step: 3, ...lastPrep.sel, seed: lastPrep.seed }), 'btn ghost') : null)));
+
+  // line of the day
+  const pool = scenes.filter(s => s.open && !s.open.includes('['));
+  const s = pool[dayNumber() % pool.length];
+  const st = streak(), did = st.last === today(), count = streakAlive();
+  const doneBtn = btn(did ? [icon('check'), ' Nagawa mo na today'] : 'Nasabi ko nang malakas', () => {
+    if (streak().last === today()) return;
+    markPracticed(); toast('Ayos! ' + streakAlive() + ' araw na sunod-sunod'); render(true);
+  }, did ? 'btn done' : 'btn secondary', { disabled: did ? true : null });
+  main.append(card('daily',
+    h('div', { class: 'card-head' }, eyebrow('LINE OF THE DAY'), h('span', { class: 'streak' + (count ? ' on' : '') }, icon('flame'), count + (count === 1 ? ' araw' : ' araw'))),
+    h('p', { class: 'big-quote' }, s.open),
+    h('p', { class: 'muted' }, 'Gamit sa: ' + s.name + '. Sabihin nang malakas nang tatlong beses, parang totoong kausap.'),
+    h('div', { class: 'row-actions' }, doneBtn, btn('Tingnan ang usapan', () => go({ v: 'scene', id: s.id }), 'btn ghost'))));
+
+  // reminders from people
+  const due = people().filter(p => p.next && p.next.trim()).slice(0, 3);
+  if (due.length) main.append(section('Tandaan sa susunod',
+    ...due.map(p => btn([h('span', { class: 'avatar' }, (p.name || '?')[0].toUpperCase()), h('span', { class: 'row-text' }, h('strong', null, p.name), h('small', null, 'Itanong: ' + p.next)), icon('chevron', 'ic chev')], () => go({ v: 'person', id: p.id }), 'row'))));
+
+  // journal prompt
+  main.append(card('soft',
+    h('h2', null, 'Kakatapos lang ng usapan?'),
+    h('p', { class: 'muted' }, 'I-log sa loob ng 30 segundo. Mas mabilis matuto kapag nakikita mo yung gumana.'),
+    btn([icon('plus'), ' I-log ang usapan'], () => go({ v: 'log' }), 'btn secondary')));
+
+  // quick categories
+  main.append(section('Saan mo gustong gumaling?',
+    h('div', { class: 'chips scroll' }, ...heartCats.map(k => btn([icon(k), SHORT[k]], () => go({ v: 'category', key: k }), 'chip big')))));
+
+  main.append(btn('Bakit ito gumagana? Basahin ang research', () => go({ v: 'research' }), 'link-btn'));
+  return 'First Hello';
 };
-function copy(text){
- if(!text.trim()){notice('Nothing to copy yet');return}
- try{if(window.FirstHelloNative){window.FirstHelloNative.copy(text);notice('Draft copied');return}}catch{}
- if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>notice('Draft copied'),()=>notice('Select the draft to copy it.'));
- else notice('Select the draft to copy it.');
-}
-const savedKey='firsthello.savedLines.v1';
-let savedLines=[];
-try{
- const raw=JSON.parse(localStorage.getItem(savedKey)||'[]');
- if(Array.isArray(raw))savedLines=raw.filter(x=>typeof x?.scene==='string'&&typeof x?.line==='string');
-}catch{}
-function storeLines(){
- try{localStorage.setItem(savedKey,JSON.stringify(savedLines));return true;}catch{return false;}
-}
-function saveLine(s,readLine){
- const selected=line=>savedLines.some(x=>x.scene===s.id&&x.line===line);
- const b=button('☆',()=>{
-   const line=readLine().trim();if(!line){notice('Write a line first');return;}
-   const old=savedLines,was=selected(line);
-   savedLines=was?old.filter(x=>x.scene!==s.id||x.line!==line):[{scene:s.id,line},...old];
-   if(!storeLines()){savedLines=old;notice('Could not save on this device');return;}
-   sync();notice(was?'Removed from Saved':'Added to Saved');
- },'save-line');
- function sync(){
-   const on=selected(readLine().trim());
-   b.textContent=on?'★':'☆';
-   b.setAttribute('aria-label',on?'Remove saved line':'Save this line');
-   b.title=on?'Remove saved line':'Save this line';b.setAttribute('aria-pressed',String(on));
- }
- sync();return {b,sync};
-}
-function keepable(s,line,cls='quote'){
- const wrap=el('div',null,'keepable');
- return add(wrap,el('p',line,cls),saveLine(s,()=>line).b);
-}
-function showSaves(){
- main.append(add(el('div',null,'browse-heading'),el('h2','Saved lines'),el('p',savedLines.length+' saved','dim browse-count')));
- if(!savedLines.length){main.append(el('p','Tap ☆ beside a line you want to use later.','dim'));return;}
- savedLines.forEach(({scene,line})=>{
-   const s=scenes.find(x=>x.id===scene),t=scene.startsWith('topic:')?scene.slice(6):null;
-   const actions=add(el('div',null,'draft-options'),button('Copy',()=>copy(line),'secondary'));
-   if(s)actions.append(button('Open scenario',()=>openScene(s,'say'),'secondary'));
-   actions.append(button('Remove',()=>{
-     const old=savedLines;savedLines=old.filter(x=>x.scene!==scene||x.line!==line);
-     if(!storeLines()){savedLines=old;notice('Could not remove on this device');return;}home();notice('Removed from Saved');
-   },'secondary'));
-   main.append(add(el('section',null,'panel saved-card'),el('span',s?.name||t||'Saved line','meta'),el('p',line,'quote'),actions));
- });
-}
-function home(){
- page='home';current=null;main.replaceChildren();
- const mark=el('span',null,'stamp');mark.setAttribute('aria-hidden','true');mark.append(el('i'),el('i'));
- const masthead=add(el('header',null,'masthead'),add(el('div',null,'wordmark'),mark,el('h1','First Hello')),palettePicker());
- main.append(masthead,primaryNav());
- const title=destinations.find(([k])=>k===homeMode)[1];
- if(homeMode!=='saved')main.append(el('h2',title,'mode-title'));
- if(homeMode==='saved'){
-  showSaves();
- }else if(homeMode==='topics'){
-  showTopics();
- }else if(homeMode==='meet'){
-  inPersonBrowse();
- }else{
-  const list=el('div',null,'scene-list');
-  const eligible=scenes.filter(s=>homeMode!=='text'||s.text);
-  const search=el('input',null,'search');search.type='search';search.value=query;search.placeholder='Search: tawad, Grab, awkward…';search.setAttribute('aria-label','Search scenarios');
-  search.addEventListener('input',()=>{query=search.value;drawMatches()});main.append(search);
-  const picker=el('div',null,'filters');
-  [['all','All'],...Object.entries(groupNames)].forEach(([key,label])=>{
-   const b=button(label,()=>{familyMode=key;home()},key===familyMode?'secondary':'');b.setAttribute('aria-pressed',String(key===familyMode));picker.append(b);
-  });
-  main.append(picker,list);
-  function drawMatches(){
-   list.replaceChildren();
-   const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-   const found=eligible.filter(s=>(familyMode==='all'||s.category===familyMode)&&terms.every(q=>[s.name,s.caption,s.open,s.tip,s.text,...s.variants,groupNames[s.category]].join(' ').toLowerCase().includes(q)));
-   if(!found.length)list.append(el('p','No matches. Try a shorter search or tap All.','dim no-matches'));
-   found.forEach(s=>{
-    const b=button(null,()=>openScene(s,homeMode==='text'?'text':homeMode==='practice'?'practice':'say'),'card');
-    add(b,el('span',s.icon,'icon'),add(el('span'),el('strong',s.name),el('small',s.caption)),el('span','›','arrow'));list.append(b);
-   });
+
+// ---------- PREP (Before I go) ----------
+const EVENTS = [
+  { k: 'party', label: 'Party o handaan', emoji: '🎉', cats: ['meet', 'friend', 'pinoy', 'tribe', 'style'], topics: ['Everyday', 'Seasons & occasions'] },
+  { k: 'family', label: 'Family gathering', emoji: '🏠', cats: ['kin', 'family'], topics: ['Seasons & occasions', 'Captive small talk'] },
+  { k: 'work', label: 'Work o client', emoji: '💼', cats: ['work', 'trust', 'business'], topics: ['Everyday'] },
+  { k: 'game', label: 'Laro o hobby group', emoji: '🏸', cats: ['tribe', 'meet', 'style'], topics: ['Everyday'] },
+  { k: 'reunion', label: 'Reunion', emoji: '🎓', cats: ['keep', 'connect', 'tribe'], topics: ['Seasons & occasions', 'Everyday'] },
+  { k: 'meetup', label: 'Kita sa bagong kaibigan', emoji: '☕', cats: ['friend', 'warm', 'deep'], topics: ['Everyday'] },
+  { k: 'errands', label: 'Labas lang (mall, palengke)', emoji: '🛍️', cats: ['pinoy', 'service', 'market', 'meet'], topics: ['Everyday', 'Captive small talk'] },
+  { k: 'church', label: 'Simbahan o community', emoji: '⛪', cats: ['pinoy', 'tribe', 'warm'], topics: ['Everyday', 'Seasons & occasions'] }
+];
+const AUDIENCE = [
+  { k: 'new', label: 'Mga bagong mukha', cats: ['meet', 'friend'] },
+  { k: 'known', label: 'Mga kakilala na', cats: ['warm', 'keep'] },
+  { k: 'family', label: 'Pamilya o in-laws', cats: ['kin'] },
+  { k: 'boss', label: 'Boss, staff o clients', cats: ['trust', 'business'] },
+  { k: 'elders', label: 'Mga nakatatanda', cats: ['kin', 'family'] }
+];
+const MINDSET = [
+  'Hindi mo kailangang maging pinaka-masaya sa kwarto. Isang magandang tanong lang, sapat na.',
+  'Mas gusto ka nila kaysa sa iniisip mo. Totoo ’yan sa research.',
+  'Makinig muna, saka magdagdag ng kaunti. Yun lang ang sikreto.',
+  'Kapag natahimik, okay lang. Ngumiti ka lang, tapos itanong ang isang detalye.',
+  'Ang goal ay isang magandang usapan, hindi perpektong usapan.',
+  'Pwede kang umalis sa usapan habang maganda pa ito. Iiwan mo silang nakangiti.'
+];
+VIEWS.prep = t => {
+  if (t.step === 1) {
+    main.append(h('div', { class: 'stepper' }, h('span', { class: 'on' }), h('span'), h('span')),
+      h('h1', { class: 'page-title' }, 'Saan ka pupunta?'));
+    main.append(h('div', { class: 'choice-grid' }, ...EVENTS.map(e => btn([h('span', { class: 'emoji', 'aria-hidden': 'true' }, e.emoji), h('strong', null, e.label)],
+      () => replace({ ...t, step: 2, event: e.k }), 'choice-tile'))));
+    return 'Before I go';
   }
-  drawMatches();
- }
- main.append(button('Why these tips? · Research',research,'footer'));
+  if (t.step === 2) {
+    const ppl = people();
+    main.append(h('div', { class: 'stepper' }, h('span', { class: 'on' }), h('span', { class: 'on' }), h('span')),
+      h('h1', { class: 'page-title' }, 'Sino ang makakasama mo?'), h('p', { class: 'muted' }, 'Pumili ng kahit ilan. Pwede ring wala.'));
+    const chips = h('div', { class: 'chips wrap' }, ...AUDIENCE.map(a => {
+      const on = t.who.includes(a.k);
+      return btn(a.label, () => replace({ ...t, who: on ? t.who.filter(x => x !== a.k) : [...t.who, a.k] }), 'chip big' + (on ? ' selected' : ''), { 'aria-pressed': String(on) });
+    }));
+    main.append(chips);
+    if (ppl.length) main.append(section('Mga taong nasa notes mo',
+      h('div', { class: 'chips wrap' }, ...ppl.map(p => { const on = t.names.includes(p.id); return btn(p.name, () => replace({ ...t, names: on ? t.names.filter(x => x !== p.id) : [...t.names, p.id] }), 'chip big' + (on ? ' selected' : ''), { 'aria-pressed': String(on) }); }))));
+    main.append(h('div', { class: 'sticky-actions' }, btn('Gawin ang prep card', () => replace({ ...t, step: 3, seed: Date.now() % 100000 }), 'btn primary wide')));
+    return 'Before I go';
+  }
+  // step 3: the card
+  const ev = EVENTS.find(e => e.k === t.event) || EVENTS[0];
+  const rnd = seeded(t.seed || 7);
+  const cats = new Set([...ev.cats, ...t.who.flatMap(w => AUDIENCE.find(a => a.k === w)?.cats || [])]);
+  const pool = scenes.filter(s => cats.has(s.category) && s.open);
+  const openers = pick(pool, 3, rnd);
+  const tpool = topics.filter(x => ev.topics.includes(x.group));
+  const tps = pick(tpool, 2, rnd);
+  const exitScene = pick(pool.filter(s => s.exit), 1, rnd)[0];
+  const ppl = people().filter(p => t.names.includes(p.id));
+  const mind = MINDSET[Math.floor(rnd() * MINDSET.length)];
+  store.set(PREP_KEY, { at: Date.now(), seed: t.seed, sel: { event: t.event, who: t.who, names: t.names } });
+  main.append(h('div', { class: 'stepper' }, h('span', { class: 'on' }), h('span', { class: 'on' }), h('span', { class: 'on' })),
+    h('h1', { class: 'page-title' }, ev.emoji + ' ' + ev.label), h('p', { class: 'muted' }, 'Basahin isang beses bago pumasok. Hindi mo kailangang gamitin lahat.'));
+  main.append(card('prep-card',
+    eyebrow('3 PANIMULA'),
+    ...openers.map(s => h('div', { class: 'prep-item' }, line('prep:' + s.id, s.open), btn('Mula sa: ' + s.name, () => go({ v: 'scene', id: s.id }), 'tiny-link'))),
+    eyebrow('2 TOPIC NA PWEDE'),
+    ...tps.map(x => h('div', { class: 'prep-item' }, h('strong', null, x.icon + ' ' + x.label), line('topic:' + x.label, x.openers[0]))),
+    ppl.length ? eyebrow('TANDAAN') : null,
+    ...ppl.map(p => h('div', { class: 'prep-item remember' }, h('strong', null, p.name), p.remember ? h('p', { class: 'muted' }, p.remember) : null, p.next ? h('p', null, 'Itanong: ' + p.next) : null)),
+    exitScene ? eyebrow('PANG-EXIT') : null,
+    exitScene ? line('prep:' + exitScene.id, exitScene.exit) : null,
+    h('p', { class: 'mindset' }, mind)));
+  main.append(h('div', { class: 'row-actions center' },
+    btn([icon('shuffle'), ' Iba naman'], () => replace({ ...t, seed: (t.seed * 31 + 17) % 100000 }), 'btn ghost'),
+    btn('Game na ako', () => { toast('Kaya mo ’yan! I-log mo pag-uwi.'); tab('home'); }, 'btn primary')));
+  return 'Your prep card';
+};
+
+// ---------- EXPLORE ----------
+VIEWS.explore = t => {
+  const mode = t.mode || 'scenarios', q = t.q || '';
+  const search = h('label', { class: 'search' }, icon('search'), h('input', { type: 'search', placeholder: mode === 'topics' ? 'Hanapin ang topic…' : 'Hanapin: kapitbahay, tita, badminton…', value: q, 'aria-label': 'Search' }));
+  const input = search.querySelector('input');
+  const results = h('div');
+  input.addEventListener('input', () => { t.q = input.value; draw(); });
+  main.append(h('div', { class: 'seg', role: 'tablist' },
+    ...[['scenarios', 'Scenarios'], ['topics', 'Topics']].map(([k, l]) => btn(l, () => replace({ v: 'explore', mode: k }), mode === k ? 'on' : '', { role: 'tab', 'aria-selected': String(mode === k) }))),
+    search, results);
+  function draw() {
+    results.replaceChildren();
+    const terms = (t.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (mode === 'topics') {
+      const list = topics.filter(x => terms.every(w => [x.label, x.group, x.why, ...x.openers].join(' ').toLowerCase().includes(w)));
+      const groups = [...new Set(list.map(x => x.group))];
+      if (!list.length) results.append(h('p', { class: 'empty' }, 'Walang tugma. Subukan ang mas maikling salita.'));
+      groups.forEach(g => results.append(section(g, ...list.filter(x => x.group === g).map(x => btn([h('span', { class: 'row-emoji', 'aria-hidden': 'true' }, x.icon), h('span', { class: 'row-text' }, h('strong', null, x.label), h('small', null, x.why)), icon('chevron', 'ic chev')], () => go({ v: 'topic', label: x.label }), 'row')))));
+      return;
+    }
+    if (terms.length) {
+      const list = scenes.filter(s => terms.every(w => [s.name, s.caption, s.open, s.tip, ...(s.variants || []), groupNames[s.category]].join(' ').toLowerCase().includes(w)));
+      results.append(h('p', { class: 'muted count' }, list.length + ' nakita'), ...list.slice(0, 80).map(sceneRow));
+      if (!list.length) results.append(h('p', { class: 'empty' }, 'Walang tugma. Subukan ang mas maikling salita.'));
+      return;
+    }
+    results.append(section('Win hearts', h('p', { class: 'muted' }, 'Para magustuhan ka, magkaroon ng kaibigan, at manatiling close.'), h('div', { class: 'tiles' }, ...heartCats.map(catTile))));
+    results.append(section('Everyday situations', h('div', { class: 'tiles' }, ...everydayCats.map(catTile))));
+  }
+  draw();
+  return 'Explore';
+};
+VIEWS.category = t => {
+  const list = scenes.filter(s => s.category === t.key);
+  main.append(h('div', { class: 'cat-head' }, h('span', { class: 'tile-icon big ' + tint(t.key) }, icon(t.key)), h('div', null, h('h1', { class: 'page-title' }, groupNames[t.key]), h('p', { class: 'muted' }, list.length + ' scenarios'))));
+  main.append(h('div', { class: 'list' }, ...list.map(sceneRow)));
+  return SHORT[t.key] || 'Scenarios';
+};
+
+// ---------- SCENE ----------
+VIEWS.scene = t => {
+  const s = sceneById(t.id); if (!s) return VIEWS.home();
+  const src = s.id;
+  main.append(h('div', { class: 'scene-head' }, h('span', { class: 'scene-emoji', 'aria-hidden': 'true' }, s.icon), eyebrow((groupNames[s.category] || '').toUpperCase()), h('h1', { class: 'page-title' }, s.name), h('p', { class: 'muted' }, s.caption)));
+  main.append(card('say', eyebrow('SUBUKAN ITO'), line(src, s.open, 'line hero-line'), s.tip ? h('p', { class: 'why' }, icon('bulb'), h('span', null, s.tip)) : null));
+
+  // conversation player
+  const runs = dialogues[s.id] || [['Halimbawa', s.convo]];
+  const player = h('div', { class: 'player' });
+  let run = t.run || 0, shown = t.shown || 2;
+  function drawPlayer() {
+    const turns = runs[run][1]; shown = Math.min(shown, turns.length);
+    const seg = runs.length > 1 ? h('div', { class: 'seg small', role: 'tablist' }, ...runs.map(([label], i) => btn(label, () => { run = i; shown = 2; t.run = run; t.shown = shown; drawPlayer(); }, i === run ? 'on' : '', { role: 'tab', 'aria-selected': String(i === run) }))) : null;
+    const chat = h('div', { class: 'chat', 'aria-live': 'polite' }, ...bubbleList(src, turns.slice(0, shown)));
+    const done = shown >= turns.length;
+    const ctrls = h('div', { class: 'row-actions' },
+      done ? btn([icon('play'), ' Ulitin'], () => { shown = 2; t.shown = shown; drawPlayer(); }, 'btn ghost') : btn('Susunod na linya', () => { shown++; t.shown = shown; drawPlayer(); player.querySelector('.chat .bubble:last-child')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 'btn primary'),
+      done ? null : btn('Ipakita lahat', () => { shown = turns.length; t.shown = shown; drawPlayer(); }, 'btn ghost'));
+    player.replaceChildren(seg, chat, h('p', { class: 'muted small' }, shown + ' / ' + turns.length + ' linya'), ctrls);
+  }
+  drawPlayer();
+  main.append(section('Panoorin ang buong usapan', h('p', { class: 'muted' }, 'Basahin isa-isa. Pansinin kung paano sinusundan ang sinabi nila.'), player));
+
+  if (s.text) {
+    const box = h('textarea', { 'aria-label': 'Draft na text', rows: '4' }); box.value = s.text;
+    main.append(section('Pang-text', h('p', { class: 'muted' }, 'Palitan ang nasa [brackets], tapos kopyahin.'), box, h('div', { class: 'row-actions' }, btn([icon('copy'), ' Kopyahin'], () => copyText(box.value), 'btn primary'))));
+  }
+  const vars = (s.variants || []).filter(v => v && v !== s.open);
+  if (vars.length) main.append(section('Iba pang paraan', ...vars.map(v => line(src, v))));
+  if (s.exit) main.append(section('Pang-exit na magaan', line(src, s.exit)));
+
+  const m = missteps[s.id];
+  if (m) {
+    const d = h('details', { class: 'card fold' }, h('summary', null, h('span', null, h('strong', null, 'Iwasan ito'), h('small', null, 'Ang sablay na bersyon at paano bumawi')), icon('plus', 'ic fold-ic')),
+      h('div', { class: 'fold-body' }, h('div', { class: 'chat' }, ...bubbleList('x', m.bad).map(b => { b.querySelector('.star')?.remove(); b.classList.add('bad'); return b; })),
+        eyebrow('BAKIT SUMABLAY'), h('p', null, m.why), eyebrow('PAANO BUMAWI'), line(src, m.repair)));
+    main.append(d);
+  }
+  main.append(h('div', { class: 'end-actions' }, btn([icon('practice'), ' I-practice ito'], () => go({ v: 'drill', kind: 'reply', id: s.id }), 'btn primary wide')));
+  return SHORT[s.category] || 'Scenario';
+};
+
+// ---------- TOPIC ----------
+VIEWS.topic = t => {
+  const x = topics.find(y => y.label === t.label); if (!x) return VIEWS.home();
+  const src = 'topic:' + x.label;
+  main.append(h('div', { class: 'scene-head' }, h('span', { class: 'scene-emoji', 'aria-hidden': 'true' }, x.icon), eyebrow(x.group.toUpperCase()), h('h1', { class: 'page-title' }, x.label), h('p', { class: 'muted' }, x.why)));
+  main.append(card('say', eyebrow('PANIMULA'), ...x.openers.map(o => line(src, o))));
+  main.append(section('Kapag kumagat sila', ...x.followups.map(o => line(src, o))));
+  main.append(section('Magkwento ka rin ng kaunti', line(src, x.share)));
+  let shown = 2; const player = h('div', { class: 'player' });
+  const drawP = () => {
+    const done = shown >= x.convo.length;
+    player.replaceChildren(h('div', { class: 'chat' }, ...bubbleList(src, x.convo.slice(0, shown))), h('div', { class: 'row-actions' },
+      done ? btn([icon('play'), ' Ulitin'], () => { shown = 2; drawP(); }, 'btn ghost') : btn('Susunod na linya', () => { shown++; drawP(); }, 'btn primary'),
+      done ? null : btn('Ipakita lahat', () => { shown = x.convo.length; drawP(); }, 'btn ghost')));
+  };
+  drawP();
+  main.append(section('Halimbawang usapan', player));
+  main.append(card('warn', eyebrow('IWASAN'), h('p', null, x.avoid)));
+  main.append(section('Pang-exit', line(src, x.exit)));
+  main.append(h('p', { class: 'tip' }, icon('bulb'), h('span', null, x.tip)));
+  return 'Topic';
+};
+
+// ---------- PRACTICE ----------
+const DRILLS = [
+  { kind: 'reply', icon: 'chat', title: 'Sagutin mo sila', desc: 'May sinabi sila. Isulat ang sagot mo, tapos ikumpara.' },
+  { kind: 'followup', icon: 'bulb', title: 'Follow-up drill', desc: 'Piliin ang sagot na sumusunod sa sinabi nila, hindi yung nag-iiba ng usapan.' },
+  { kind: 'calibrate', icon: 'scale', title: 'Okay lang ba ’to?', desc: 'Para sa takot makasakit: alamin kung alin ang okay at alin ang sablay.' },
+  { kind: 'exit', icon: 'door', title: 'Gusto na ba nilang umalis?', desc: 'Basahin ang senyales, para alam mo kung kailan magpaalam.' }
+];
+VIEWS.practice = () => {
+  const s = streak(), c = streakAlive();
+  main.append(h('div', { class: 'stats' },
+    h('div', { class: 'stat' }, icon('flame'), h('strong', null, String(c)), h('small', null, 'araw na sunod-sunod')),
+    h('div', { class: 'stat' }, icon('check'), h('strong', null, String(s.total || 0)), h('small', null, 'reps sa kabuuan'))));
+  main.append(h('div', { class: 'drills' }, ...DRILLS.map(d => btn([h('span', { class: 'tile-icon ' + tint(d.kind === 'reply' ? 'warm' : d.kind === 'followup' ? 'friend' : d.kind === 'calibrate' ? 'keep' : 'pinoy') }, icon(d.icon)), h('span', { class: 'row-text' }, h('strong', null, d.title), h('small', null, d.desc)), icon('chevron', 'ic chev')], () => go({ v: 'drill', kind: d.kind }), 'row drill'))));
+  main.append(card('soft', h('h2', null, 'Tip'), h('p', { class: 'muted' }, 'Isang drill lang kada araw, sapat na para tumibay. Mas mahalaga ang araw-araw kaysa marami sa isang upuan.')));
+  return 'Practice';
+};
+
+function replyFeedback(raw, model) {
+  const cleaned = raw.trim(); const words = cleaned.split(/\s+/);
+  const exact = cleaned.toLowerCase().replace(/[.,!?]/g, '') === model.toLowerCase().replace(/[.,!?]/g, '');
+  const personal = /\b(lagi ka na lang|lagi kang|puro ka|tamad ka|wala kang disiplina|ang sensitive mo|kapal ng mukha|toxic ka|bobo ka|ikaw kasi)\b/i.test(cleaned);
+  const repeated = /[!?]{3,}/.test(cleaned);
+  const questions = (cleaned.match(/\?/g) || []).length;
+  const soft = /\b(salamat|thank you|gets|fair|sorry|po|okay lang)\b/i.test(cleaned);
+  if (exact) return ['Halos pareho sa sample. Gamitin lang kung tunog ikaw.', 'Sabihin nang malakas, tapos tanggalin ang hindi mo karaniwang sinasabi.'];
+  if (personal) return ['Malinaw ang reaksyon mo, pero baka maging defensive sila dahil sa label.', 'Palitan ang label ng kung ano ang nangyari at ano ang kailangan mo.'];
+  if (words.length > 42) return ['Maraming detalye, pero baka sobra para sa isang turn.', 'Unahin ang main point sa isa o dalawang pangungusap, tapos huminto.'];
+  if (questions > 2) return ['Binigyan mo sila ng maraming pwedeng sagutin, pero parang interview.', 'Piliin ang isang tanong na pinaka-gusto mong marinig ang sagot.'];
+  if (repeated) return ['Ramdam ang reaksyon mo, pero baka mukhang sumisigaw sa text.', 'Isang punctuation lang, tapos basahin na parang sinasabi mo.'];
+  if (soft) return ['May magalang o pagkilala sa sagot mo. Maganda.', 'Siguraduhing malinaw pa rin ang gusto mong sabihin. Sa boundary, huwag hayaang maging “siguro” ang “hindi”.'];
+  if (words.length <= 3) return ['Madaling sabihin, hindi sobra.', 'Kung gusto mong tumuloy ang usapan, magdagdag ng isang detalye o isang follow-up na tanong.'];
+  return ['Sakto ang haba, may puwang para sa turn nila.', 'Tingnan kung sinagot mo talaga yung sinabi nila bago ka magbukas ng bagong topic.'];
 }
-function showTopics(){
- const groups=[...new Set(topics.map(t=>t.group))];
- const picker=el('div',null,'filters');
- [['all','All'],...groups.map(g=>[g,g])].forEach(([key,label])=>{
-  const b=button(label,()=>{topicGroup=key;home()},key===topicGroup?'secondary':'');b.setAttribute('aria-pressed',String(key===topicGroup));picker.append(b);
- });
- main.append(picker);
- groups.filter(g=>topicGroup==='all'||g===topicGroup).forEach(g=>{
-  const part=add(el('section',null,'browse-group'),el('h3',g));
-  topics.filter(t=>t.group===g).forEach(t=>part.append(topicCard(t)));
-  main.append(part);
- });
+function promptFrom(turns) {
+  const i = turns.findIndex(([w], k) => w === 'Them' && k > 0 && turns[k + 1]?.[0] === 'You') >= 0
+    ? turns.findIndex(([w], k) => w === 'Them' && k > 0 && turns[k + 1]?.[0] === 'You')
+    : turns.findIndex(([w], k) => w === 'Them' && turns[k + 1]?.[0] === 'You');
+  if (i < 0) return null;
+  return { context: turns.slice(Math.max(0, i - 2), i), prompt: turns[i][1], model: turns[i + 1][1] };
 }
-function topicCard(t){
- const s={id:'topic:'+t.label,name:t.label};
- const entry=el('details',null,'topic-card');
- entry.append(add(el('summary'),el('span',t.icon,'icon'),add(el('span'),el('strong',t.label),el('small',t.why,'topic-why')),el('span','＋','arrow')));
- const body=el('div',null,'topic-body');
- body.append(el('span','START HERE','meta'),...t.openers.map(line=>keepable(s,line,'variant')));
- body.append(el('span','IF THEY BITE','meta'),...t.followups.map(line=>keepable(s,line,'variant')));
- body.append(el('span','SHARE A LITTLE TOO','meta'),keepable(s,t.share,'variant'));
- const sample=el('details',null,'panel expound topic-sample');
- sample.append(add(el('summary'),add(el('span'),el('strong','See a full conversation'),el('small',t.convo.length+' lines, start to goodbye')),el('span','＋','arrow')),add(el('div',null,'transcript'),...t.convo.map(([who,line])=>bubble(s,who,line))));
- body.append(sample);
- body.append(el('span','AVOID','meta'),el('p',t.avoid,'dim'));
- body.append(el('span','A FRIENDLY EXIT','meta'),keepable(s,t.exit,'variant'));
- body.append(el('p',t.tip,'dim topic-tip'));
- entry.append(body);return entry;
+const DISTRACT = [
+  ['Ah okay. Iba naman, ano pala work mo?', 'Iniba mo agad ang usapan. Mas gusto ng tao kapag sinusundan mo yung sinabi nila.'],
+  ['Ako nga, mas malala pa dyan nangyari sa akin.', 'Ginawa mong tungkol sa’yo. Hayaan muna silang matapos at magtanong ka ng detalye.'],
+  ['Ah. Okay.', 'Wala silang mahahawakan para tumuloy. Magdagdag ng isang tanong o detalye.'],
+  ['Bakit? Saan? Kailan? Sino kasama mo?', 'Parang interrogation. Isang tanong lang, tapos makinig.'],
+  ['Dapat kasi ginawa mo na lang yung sinabi ko dati.', 'Nag-advice o nanisi agad. Unahin ang pakikinig bago ang payo.'],
+  ['Hala, grabe ka naman. Ang arte mo ha haha.', 'Biro na pwedeng tumama. Sa umpisa, iwasan ang asar na tungkol sa pagkatao nila.']
+];
+const EXIT_CUES = [
+  ['Uy, ang bilis ng oras no? Alas-sais na pala.', true, 'Ang pagbanggit ng oras ay madalas na senyales na may hinahabol sila.', 'Ay oo nga! Sige, di na kita aabalahin. Ingat ka!'],
+  ['Talaga? Tapos anong nangyari after?', false, 'Nagtatanong pa sila ng follow-up. Interesado pa sila, tuloy lang.', null],
+  ['Haha oo nga. Sige sige.', true, 'Ang “sige sige” na may kasamang tingin sa paligid ay madalas na pagbabalot na ng usapan.', 'Sige, nice talking to you! Kita tayo ulit.'],
+  ['Teka, ikaw ba, ano yung ginagawa mo ngayon?', false, 'Nagtanong sila tungkol sa’yo. Gusto nilang makilala ka pa.', null],
+  ['Ay, andyan na pala si [name]. Hinihintay ko siya.', true, 'May ibang kailangan silang puntahan. Bigyan sila ng madaling labasan.', 'Go lang! Nice seeing you. Kwento ulit next time.'],
+  ['Hmm. Oo.', true, 'Maikli at walang balik na tanong nang ilang beses na. Okay lang magpaalam nang magaan.', 'Sige, enjoy ka dito! See you around.'],
+  ['Grabe, same tayo! Ako rin ganyan dati.', false, 'Nakahanap sila ng pagkakapareho ninyo. Magandang sandali ito para magkwento ka rin ng kaunti.', null],
+  ['Sige, tapusin ko lang ’tong kape ko tapos aalis na rin ako.', true, 'Sinabi na nila ang plano nila. Tapusin nang maayos bago sila umalis.', 'Sige! Salamat sa kwentuhan. Ingat pauwi.'],
+  ['Wait, kunin ko lang number mo, i-send ko sa’yo yung link.', false, 'Gusto nilang ituloy ang koneksyon. Magandang sign ito!', null],
+  ['Oo nga eh. Sige, balik na ako sa table namin.', true, 'Malinaw na pagpapaalam. Huwag nang pigilan.', 'Sige! Nice meeting you. Enjoy kayo!'],
+  ['Hala, saan mo nabili yan? Gusto ko rin.', false, 'Curious sila at nagtatanong pa. Tuloy ang kwentuhan.', null],
+  ['Pasensya na, may tumatawag lang.', true, 'Kapag may tawag o text na sinagot nila, magandang pagkakataon itong magpaalam nang magaan.', 'Uy go lang! Sige, kita na lang tayo ulit.']
+];
+VIEWS.drill = t => {
+  const titles = { reply: 'Sagutin mo sila', followup: 'Follow-up drill', calibrate: 'Okay lang ba ’to?', exit: 'Gusto na ba nilang umalis?' };
+  const wrap = h('div', { class: 'drill-body' }); main.append(wrap);
+  const next = () => { delete t.id; delete t.item; replace({ ...t, n: (t.n || 0) + 1 }); };
+  const nextBtn = label => btn([label || 'Susunod', ' ', icon('chevron')], next, 'btn primary');
+  t.score = t.score || { ok: 0, all: 0 };
+  const scoreLine = () => t.score.all ? h('p', { class: 'muted small center' }, t.score.ok + ' / ' + t.score.all + ' tama ngayong session') : null;
+  const credit = ok => { t.score.all++; if (ok) t.score.ok++; if (t.score.all === 1) markPracticed(); };
+
+  if (t.kind === 'reply') {
+    let s = t.id ? sceneById(t.id) : null, pr = null;
+    const usable = x => { const r = dialogues[x.id]; return r && promptFrom(r[0][1]); };
+    if (!s || !usable(s)) { s = pick(scenes.filter(usable), 1)[0]; t.id = s.id; }
+    pr = promptFrom(dialogues[s.id][0][1]);
+    const box = h('textarea', { rows: '3', placeholder: 'I-type ang talagang sasabihin mo…', 'aria-label': 'Ang sagot mo' });
+    const out = h('div', { 'aria-live': 'polite' });
+    wrap.append(h('p', { class: 'muted' }, s.icon + ' ' + s.name + ' · ' + s.caption),
+      pr.context.length ? h('div', { class: 'chat faded' }, ...bubbleList(s.id, pr.context).map(b => { b.querySelector('.star')?.remove(); return b; })) : null,
+      h('div', { class: 'chat' }, ...bubbleList(s.id, [['Them', pr.prompt]])),
+      box, h('div', { class: 'row-actions' }, btn('I-check ang sagot ko', () => {
+        if (!box.value.trim()) { toast('Magsulat muna ng sagot'); box.focus(); return; }
+        const [a, b] = replyFeedback(box.value, pr.model); credit(true);
+        out.replaceChildren(card('feedback', h('p', null, a), h('p', { class: 'muted' }, b)), eyebrow('ISANG PARAAN NG PAGSABI'), line(s.id, pr.model), h('div', { class: 'row-actions' }, nextBtn('Iba pang sitwasyon')));
+      }, 'btn primary'), btn('Iba na lang', next, 'btn ghost')), out);
+    return titles.reply;
+  }
+  if (t.kind === 'followup') {
+    if (!t.item) {
+      const cands = [];
+      for (const s of scenes) for (const [, turns] of dialogues[s.id] || []) for (let i = 1; i < turns.length - 1; i++) if (turns[i][0] === 'Them' && turns[i + 1][0] === 'You' && turns[i][1].length > 18 && turns[i + 1][1].includes('?')) cands.push([s.id, turns, i]);
+      const [sid, turns, i] = pick(cands, 1)[0];
+      const ds = pick(DISTRACT, 2);
+      t.item = { sid, ctx: turns.slice(Math.max(0, i - 2), i + 1), right: turns[i + 1][1], opts: pick([[turns[i + 1][1], null], ...ds], 3) };
+    }
+    const it = t.item, s = sceneById(it.sid), out = h('div', { 'aria-live': 'polite' });
+    const opts = h('div', { class: 'options' }, ...it.opts.map(([txt, why]) => btn(txt, e => {
+      if (opts.dataset.done) return; opts.dataset.done = '1';
+      const ok = why === null; credit(ok);
+      opts.querySelectorAll('button').forEach(b => b.classList.add(b.textContent === it.right ? 'right' : 'dim'));
+      e.currentTarget.classList.add(ok ? 'right' : 'wrong');
+      out.replaceChildren(card(ok ? 'feedback good' : 'feedback', h('p', null, ok ? 'Yan! Sinundan mo yung sinabi nila, kaya ramdam nilang nakikinig ka.' : why), ok ? null : h('p', { class: 'muted' }, 'Mas maganda: “' + it.right + '”')), h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
+    }, 'option')));
+    wrap.append(h('p', { class: 'muted' }, s.icon + ' ' + s.name), h('div', { class: 'chat' }, ...bubbleList(it.sid, it.ctx).map(b => { b.querySelector('.star')?.remove(); return b; })), h('h2', { class: 'q' }, 'Ano ang pinaka-magandang isagot?'), opts, out);
+    return titles.followup;
+  }
+  if (t.kind === 'calibrate') {
+    if (!t.item) {
+      const risky = Object.entries(missteps).filter(([id, m]) => sceneById(id) && m.bad[0]?.[0] === 'You').map(([id, m]) => ({ id, line: m.bad[0][1], ok: false, why: m.why, better: m.repair }));
+      const fine = scenes.filter(s => s.open && s.tip).map(s => ({ id: s.id, line: s.open, ok: true, why: s.tip }));
+      t.item = Math.random() < 0.5 ? pick(risky, 1)[0] : pick(fine, 1)[0];
+    }
+    const it = t.item, s = sceneById(it.id), out = h('div', { 'aria-live': 'polite' });
+    const answer = guess => {
+      if (out.childNodes.length) return;
+      const right = guess === it.ok; credit(right);
+      out.append(card(right ? 'feedback good' : 'feedback', h('p', null, h('strong', null, it.ok ? 'Okay lang ito. ' : 'Medyo sablay ito. '), it.why), it.better ? h('p', { class: 'muted' }, 'Mas maganda: “' + it.better + '”') : null),
+        h('p', { class: 'muted small' }, 'Paalala: karamihan ng linyang kinakabahan kang sabihin, okay lang talaga. Mas mabait ang tingin ng tao sa’yo kaysa sa iniisip mo.'),
+        h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
+    };
+    wrap.append(h('p', { class: 'muted' }, 'Sitwasyon: ' + s.name + ' · ' + s.caption), card('say', h('p', { class: 'big-quote' }, '“' + it.line + '”')),
+      h('h2', { class: 'q' }, 'Okay lang ba itong sabihin?'),
+      h('div', { class: 'row-actions split' }, btn('👍 Okay lang', () => answer(true), 'btn secondary'), btn('😬 Medyo sablay', () => answer(false), 'btn secondary')), out);
+    return titles.calibrate;
+  }
+  // exit cues
+  if (t.item == null) t.item = Math.floor(Math.random() * EXIT_CUES.length);
+  const [cue, leaving, why, exitLine] = EXIT_CUES[t.item], out = h('div', { 'aria-live': 'polite' });
+  const answer = guess => {
+    if (out.childNodes.length) return;
+    const right = guess === leaving; credit(right);
+    out.append(card(right ? 'feedback good' : 'feedback', h('p', null, h('strong', null, (right ? 'Tama! ' : 'Hindi masyado. ') + (leaving ? 'Gusto na nilang umalis.' : 'Gusto pa nilang tumuloy.')), ' ' + why)),
+      exitLine ? eyebrow('PWEDE MONG SABIHIN') : null, exitLine ? line('exitcue', exitLine) : null, h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
+  };
+  wrap.append(h('p', { class: 'muted' }, 'Mga 5 minuto na kayong nag-uusap. Sabi nila:'), h('div', { class: 'chat' }, ...bubbleList('exitcue', [['Them', cue]])),
+    h('h2', { class: 'q' }, 'Gusto na ba nilang tapusin ang usapan?'),
+    h('div', { class: 'row-actions split' }, btn('Oo, magpaalam na', () => answer(true), 'btn secondary'), btn('Hindi, tuloy lang', () => answer(false), 'btn secondary')), out);
+  return titles.exit;
+};
+
+// ---------- PEOPLE & JOURNAL ----------
+const MOODS = [['😬', 'Sablay'], ['😕', 'Medyo'], ['🙂', 'Okay'], ['😊', 'Maganda'], ['🤩', 'Ang saya']];
+VIEWS.people = t => {
+  const mode = t.mode || 'people';
+  main.append(h('div', { class: 'seg', role: 'tablist' }, ...[['people', 'Mga tao'], ['journal', 'Journal']].map(([k, l]) => btn(l, () => replace({ v: 'people', mode: k }), mode === k ? 'on' : '', { role: 'tab', 'aria-selected': String(mode === k) }))));
+  if (mode === 'people') {
+    const ppl = people();
+    main.append(btn([icon('plus'), ' Magdagdag ng tao'], () => go({ v: 'person', id: null }), 'btn primary wide'));
+    if (!ppl.length) main.append(card('soft empty-card', h('h2', null, 'Tandaan ang mga taong nakikilala mo'), h('p', { class: 'muted' }, 'Pangalan, saan kayo nagkakilala, at isang detalye. Sa susunod, ikaw yung taong nakakaalala. Ganyan nananalo ng puso.')));
+    main.append(h('div', { class: 'list' }, ...ppl.map(p => btn([h('span', { class: 'avatar' }, (p.name || '?')[0].toUpperCase()), h('span', { class: 'row-text' }, h('strong', null, p.name), h('small', null, [p.where, p.next ? 'Itanong: ' + p.next : ''].filter(Boolean).join(' · '))), icon('chevron', 'ic chev')], () => go({ v: 'person', id: p.id }), 'row'))));
+  } else {
+    const js = journal();
+    main.append(btn([icon('plus'), ' I-log ang usapan'], () => go({ v: 'log' }), 'btn primary wide'));
+    if (js.length) {
+      const avg = js.slice(0, 10).reduce((a, e) => a + e.mood, 0) / Math.min(10, js.length);
+      main.append(card('soft', h('p', null, h('strong', null, js.length + ' usapan na ang na-log mo.'), ' Average sa huling ' + Math.min(10, js.length) + ': ' + MOODS[Math.round(avg)][0] + ' ' + MOODS[Math.round(avg)][1])));
+    } else main.append(card('soft empty-card', h('h2', null, 'Ang journal mo'), h('p', { class: 'muted' }, 'Pagkatapos ng usapan, i-log kung paano ito. Makikita mong mas madalas pala itong maayos kaysa sa naaalala mo.')));
+    main.append(h('div', { class: 'list' }, ...js.map(e => card('entry', h('div', { class: 'card-head' }, h('strong', null, MOODS[e.mood][0] + ' ' + (e.who || 'Usapan')), h('small', { class: 'muted' }, e.date)),
+      e.worked ? h('p', null, h('span', { class: 'eyebrow inline' }, 'GUMANA '), e.worked) : null,
+      e.wish ? h('p', null, h('span', { class: 'eyebrow inline' }, 'SANA SINABI KO '), e.wish) : null,
+      btn('Burahin', () => { if (confirm('Burahin ang entry na ito?')) { store.set(JOURNAL_KEY, journal().filter(x => x.id !== e.id)); render(true); } }, 'tiny-link')))));
+  }
+  return mode === 'people' ? 'People' : 'Journal';
+};
+function field(label, name, value, multi, placeholder) {
+  const input = multi ? h('textarea', { name, rows: '3', placeholder }) : h('input', { name, type: 'text', placeholder });
+  input.value = value || '';
+  return h('label', { class: 'field' }, h('span', null, label), input);
 }
-function inPersonBrowse(){
- const shortNames={meet:'Quick hellos',connect:'Stay in touch',family:'Family & school',work:'Work',chat:'Chats & calls',market:'Marketplace',awk:'Boundaries',help:'Help',travel:'Travel',style:'Compliments',service:'Small talk',direct:'Hard talks',business:'Clients & vendors',warm:'Be liked',friend:'Make friends',keep:'Keep friends',pinoy:'Suki & kanto',kin:'Family hearts',trust:'Staff & suki',tribe:'Your people',deep:'Go deeper'};
- const heartKeys=['warm','friend','keep','pinoy','kin','trust','tribe','deep'];
- const groups=Object.entries(groupNames).map(([key,label])=>({key,label,items:scenes.filter(s=>s.category===key)})).filter(g=>g.items.length).sort((x,y)=>heartKeys.includes(y.key)-heartKeys.includes(x.key));
- const region=el('div',null,'in-person-browse');
- const search=el('input',null,'search');
- search.type='search';search.value=query;search.placeholder='Search all scenarios…';search.setAttribute('aria-label','Search scenarios');
- search.addEventListener('input',()=>{query=search.value;draw()});
- main.append(search,region);
- function setView(view,group='all'){
-   query='';inPersonMode=view;familyMode=group;home();scroll();
-   main.querySelector('.browse-title')?.focus();
- }
- function scenario(s){
-   const b=button(null,()=>openScene(s,'say'),'card');
-   return add(b,el('span',s.icon,'icon'),add(el('span'),el('strong',s.name),el('small',s.caption)),el('span','›','arrow'));
- }
- function heading(title,count,action){
-   const h=el('h2',title,'browse-title');h.tabIndex=-1;
-   return add(el('div',null,'browse-heading'),add(el('div'),h,el('p',count,'dim browse-count')),action);
- }
- function section(g,items){
-   if(!items.length)return;
-   const part=add(el('section',null,'browse-group'),el('h3',g.label),...items.map(scenario));
-   region.append(part);
- }
- function draw(){
-   const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-   region.replaceChildren();
-   if(terms.length){
-     const matches=groups.map(g=>[g,g.items.filter(s=>terms.every(w=>[s.name,s.caption,s.open,s.tip,s.text,...s.variants,g.label].join(' ').toLowerCase().includes(w)))]);
-     const count=matches.reduce((n,[,items])=>n+items.length,0);
-     region.append(heading('Search results',count+' found',button('Clear search',()=>{query='';search.value='';draw();search.focus()},'secondary')));
-     matches.forEach(([g,items])=>section(g,items));
-     if(!count)region.append(el('p','No matches. Try a shorter search.','dim no-matches'));
-     return;
-   }
-   if(inPersonMode==='categories'){
-     region.append(heading('Categories','',button('Show all',()=>setView('all'),'secondary')));
-     const grid=el('div',null,'category-grid');
-     groups.forEach(g=>{
-       const b=button(null,()=>setView('group',g.key),'card category-card');
-       b.title=g.label;b.setAttribute('aria-label',g.label+', '+g.items.length+' scenarios');
-       grid.append(add(b,add(el('span',null,'category-glyph'),lineIcon(g.key)),el('strong',shortNames[g.key]||g.label)));
-     });
-     region.append(grid);
-   }else if(inPersonMode==='all'){
-     region.append(heading('All scenarios',scenes.length+' scenarios',button('Categories',()=>setView('categories'),'secondary')));
-     groups.forEach(g=>section(g,g.items));
-   }else{
-     const g=groups.find(x=>x.key===familyMode);
-     region.append(heading(g.label,g.items.length+' scenarios',button('All categories',()=>setView('categories'),'secondary')));
-     const list=el('section',null,'browse-group');
-     region.append(add(list,...g.items.map(scenario)));
-   }
- }
- draw();
-}
-function openScene(s,mode){
- current=s;page='scene';tab=mode;main.replaceChildren();
- main.append(button('Scenarios',()=>{home();scroll()},'back'),add(el('header',null,'subhead'),el('div',groupNames[s.category],'meta'),el('h1',s.name),el('p',s.caption,'dim')),tabs([['say','What to say'],...(s.text?[['text','What to text']]:[]),['practice','Practice']],mode,k=>openScene(s,k)));
- if(mode==='say'){
-  main.append(add(el('section',null,'panel'),el('span','TRY THIS','meta'),keepable(s,s.open),el('p',s.tip,'dim')));
-  main.append(expound(s),misstep(s));
-  const variants=add(el('section',null,'panel'),el('h2','Other ways to say it'));s.variants.forEach(line=>variants.append(keepable(s,line,'variant')));main.append(variants,add(el('section',null,'panel'),el('span','A FRIENDLY EXIT','meta'),keepable(s,s.exit,'variant')));
- }else if(mode==='text'){
-  const box=el('textarea');box.setAttribute('aria-label','Editable draft');box.value=s.text;
-  const keeper=saveLine(s,()=>box.value);box.addEventListener('input',keeper.sync);
-  const controls=add(el('div',null,'draft-options'),button('Copy draft',()=>copy(box.value),'primary'),keeper.b);
-  const drafts=add(el('section',null,'panel'),el('h2','Other ways to reply')); [s.open,...s.variants].filter(line=>line!==s.text).forEach(line=>drafts.append(button(line,()=>{box.value=line;keeper.sync();box.focus();notice('Draft updated')},'choice')));
-  main.append(add(el('section',null,'panel'),el('h2','Make it yours'),el('p','Edit the brackets, then copy if it sounds like you.','dim'),box,controls),expound(s),misstep(s),drafts);
- }else{
-  const feedback=el('p',null,'feedback');feedback.hidden=true;feedback.setAttribute('aria-live','polite');
-  const panel=add(el('section',null,'panel'),el('span','ONE QUICK REP','meta'),el('p',s.cue,'quote'));
-  const order=s.id.length%3,choices=s.choices.slice(order).concat(s.choices.slice(0,order));
-  choices.forEach(([line,note])=>{
-   const b=button(line,()=>{
-    panel.querySelectorAll('button').forEach(x=>{x.classList.toggle('picked',x===b);x.setAttribute('aria-pressed',String(x===b))});
-    feedback.hidden=false;feedback.textContent=note;
-   },'choice');b.setAttribute('aria-pressed','false');panel.append(b);
+VIEWS.person = t => {
+  const ppl = people(); const p = ppl.find(x => x.id === t.id) || { id: null, name: '', where: '', remember: '', next: '' };
+  const form = h('form', { class: 'form' },
+    field('Pangalan', 'name', p.name, false, 'Hal. Mia'),
+    field('Saan kayo nagkakilala?', 'where', p.where, false, 'Hal. badminton, birthday ni Ana'),
+    field('Mga detalyeng tatandaan', 'remember', p.remember, true, 'Hal. lilipat sa Greenhills, may aso na si Mochi'),
+    field('Itanong sa susunod', 'next', p.next, false, 'Hal. kumusta yung paglipat?'),
+    h('div', { class: 'row-actions' }, h('button', { type: 'submit', class: 'btn primary' }, 'I-save'), p.id ? btn('Burahin', () => { if (confirm('Burahin si ' + p.name + '?')) { store.set(PEOPLE_KEY, people().filter(x => x.id !== p.id)); back(); } }, 'btn ghost danger') : null));
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(form).entries());
+    if (!d.name.trim()) { toast('Lagyan ng pangalan'); return; }
+    const rec = { ...p, ...d, name: d.name.trim(), id: p.id || uid(), updated: today() };
+    store.set(PEOPLE_KEY, [rec, ...people().filter(x => x.id !== rec.id)]); toast('Na-save si ' + rec.name); back();
   });
-  panel.append(feedback);main.append(writeReply(s),panel,misstep(s),button('See full conversation',()=>openScene(s,'say'),'secondary'));
- }scroll();
-}
-function misstep(s){
- const entry=missteps[s.id];
- const panel=el('details',null,'panel expound misstep');
- const transcript=el('div',null,'transcript');
- entry.bad.forEach(([who,line])=>transcript.append(add(el('p',null,'bubble '+(who==='You'?'you':'')),el('span',who),document.createTextNode(line))));
- panel.append(
-   add(el('summary'),add(el('span'),el('strong','What not to say'),el('small','See the awkward version and how to recover')),el('span','＋','arrow')),
-   add(el('div',null,'expound-content'),transcript,el('span','BAKIT SUMABLAY','meta'),el('p',entry.why,'dim'),el('span','PAANO BUMAWI','meta'),keepable(s,entry.repair,'repair'))
- );
- return panel;
-}
-function bubble(s,who,line){
- const node=add(el('p',null,'bubble '+(who==='You'?'you':'')),el('span',who),document.createTextNode(line));
- if(who==='You')node.append(saveLine(s,()=>line).b);
- return node;
-}
-function replyFeedback(raw,model){
- const cleaned=raw.trim();const words=cleaned.split(/\s+/);
- const exact=cleaned.toLowerCase().replace(/[.,!?]/g,'')===model.toLowerCase().replace(/[.,!?]/g,'');
- const personal=/\b(lagi ka na lang|lagi kang|puro ka|tamad ka|wala kang disiplina|ang sensitive mo|kapal ng mukha|toxic ka|bobo ka|ikaw kasi)\b/i.test(cleaned);
- const repeated=/[!?]{3,}/.test(cleaned);
- const questions=(cleaned.match(/\?/g)||[]).length;
- const soft=/\b(salamat|thank you|gets|fair|sorry|po|okay lang)\b/i.test(cleaned);
- if(exact)return ['You landed on the sample approach. Use it only if it sounds like you.','Try saying it once out loud; trim anything you wouldn’t normally say.'];
- if(personal)return [soft?'You included a softer phrase. The personal label can still take over.':'Your reply makes your reaction clear. A personal label may put them on the defensive.','Try replacing the label with what happened and what you need next.'];
- if(words.length>42)return ['There’s detail to work with, but it may be a lot for one turn.','Lead with your main point in one or two sentences, then pause.'];
- if(questions>2)return ['You gave them openings to answer. Several questions together can feel like an interview.','Pick the one question whose answer you most want to hear.'];
- if(repeated)return ['Your reaction comes through. The extra punctuation can make a text read louder than you meant.','Try one punctuation mark, then read the line as you would say it.'];
- if(soft)return ['You used a polite or acknowledging phrase.','Check that the next part still says what you mean. For a boundary, don’t let “sorry” turn a no into a maybe.'];
- if(words.length<=3)return ['It’s easy to say without overexplaining.','That can be enough in passing. If you want to keep talking, add one detail or one follow-up question.'];
- return ['Your reply is short enough to leave room for their turn.','Check that it answers what they just said before opening a new topic.'];
-}
-function takePrompt(turns){
- const index=turns.findIndex(([who],i)=>who==='Them'&&turns.slice(i+1).some(([w])=>w==='You'));
- return {prompt:turns[index]?.[1],before:turns.slice(0,index).filter(([w])=>w==='You').at(-1)?.[1],model:turns.slice(index+1).find(([w])=>w==='You')?.[1]};
-}
-function writeReply(s){
- const runs=dialogues[s.id];let idx=0;
- const panel=add(el('section',null,'panel reply-practice'),el('h2','Write your own reply'),el('p','Try it first, then compare. Nothing is sent or saved.','dim'));
- const body=el('div');panel.append(tabs(runs.map(([label],i)=>[String(i),label]),'0',i=>{
-  idx=Number(i);panel.querySelectorAll('.tabs button').forEach((b,k)=>{b.classList.toggle('active',k===idx);b.setAttribute('aria-pressed',String(k===idx));});draw();
- }),body);draw();
- function draw(){
-   const box=el('textarea');box.placeholder='Type what you’d actually say…';box.setAttribute('aria-label','Your practice reply');
-   const response=el('div',null,'practice-response');response.setAttribute('aria-live','polite');
-   const {prompt,before,model}=takePrompt(runs[idx][1]);
-   const check=button('Check my reply',()=>{
-     if(!box.value.trim()){response.replaceChildren(el('p','Write a reply first.','dim'));box.focus();return;}
-     const [worked,tryNext]=replyFeedback(box.value,model);
-     response.replaceChildren(add(el('div',null,'feedback'),el('p',worked),el('p',tryNext)),el('span','ONE WAY TO SAY IT','meta'),keepable(s,model,'variant'),el('small','Offline coaching prompts, not a judgment of how they’ll react.','dim'));
-   },'primary');
-   box.addEventListener('input',()=>response.replaceChildren());
-   body.replaceChildren(...(before?[el('p','You said: '+before,'dim')]:[]),el('span','THEY SAY','meta'),el('p',prompt,'quote'),box,check,response);
- }
- return panel;
-}
-const shortBranch={
- direct:'Gets. Ito yung next step na kailangan natin i-confirm. Balikan natin sa napag-usapang oras.',
- business:'Sige. Para di na humaba, paki-confirm na lang yung next step by text.',
- work:'Okay, salamat. Balikan na lang natin kung may kailangan pang linawin.',
- awkward:'Sige. Di na natin kailangan pahabain.',
- connect:'Gets. Good seeing you! Ingat.',
- family:'Sige po, nice seeing you. Ingat po!',
- market:'Okay, thanks. Message na lang if may update.',
- chat:'Sige, thanks! Message na lang ulit kung may kailangan.',
- service:'Okay po, salamat!',
- travel:'Got it, thank you!'
+  main.append(h('h1', { class: 'page-title' }, p.id ? p.name : 'Bagong tao'), form);
+  if (p.id) {
+    const mine = journal().filter(e => e.who && e.who.toLowerCase() === p.name.toLowerCase());
+    if (mine.length) main.append(section('Mga usapan ninyo', ...mine.map(e => card('entry', h('strong', null, MOODS[e.mood][0] + ' ' + e.date), e.worked ? h('p', null, e.worked) : null))));
+  }
+  return p.id ? 'Person' : 'Add person';
 };
-const shortSpecific={
- loan:'Gets. Hindi pa rin ako makakapagpautang, ha.',favors:'Sige. Yung napag-usapan lang talaga yung kaya ko.',late:'Okay. Eight a.m. yung opening. Message me before shift kung may delay.',contractor:'Sige. Pa-confirm na lang kung kailan natin puwedeng sabay i-check yung pinto.',broker:'Thanks. Pa-send na lang ng terms in writing, then I’ll review.',customer:'Okay, salamat. If may stuck na order ulit, puwede n’yo akong sabihan kung gusto n’yo ng second quote.',hangout:'Sige, no worries. Nandun pa rin kami kung biglang free ka.',call:'Sige, kailangan ko na talagang mag-go. Ingat!',motivate:'Okay. Unahin natin yung isang napag-usapang task, saka tayo mag-check in.',conflictstaff:'Okay. Bigyan natin ng konting time. Balikan natin ito nang private.'
+VIEWS.log = t => {
+  let mood = t.mood ?? 2;
+  const ppl = people();
+  const moods = h('div', { class: 'moods', role: 'radiogroup', 'aria-label': 'Paano ang usapan?' });
+  const drawMoods = () => moods.replaceChildren(...MOODS.map(([e, l], i) => btn([h('span', { class: 'emoji' }, e), h('small', null, l)], () => { mood = i; t.mood = i; drawMoods(); }, 'mood' + (i === mood ? ' on' : ''), { role: 'radio', 'aria-checked': String(i === mood) })));
+  drawMoods();
+  const dl = h('datalist', { id: 'people-names' }, ...ppl.map(p => h('option', { value: p.name })));
+  const form = h('form', { class: 'form' },
+    h('label', { class: 'field' }, h('span', null, 'Sino ang kausap mo?'), h('input', { name: 'who', type: 'text', list: 'people-names', placeholder: 'Pangalan o “bagong kakilala”' })), dl,
+    h('div', { class: 'field' }, h('span', null, 'Paano ito?'), moods),
+    field('Ano ang gumana?', 'worked', '', true, 'Hal. tinanong ko yung aso niya, tuwang-tuwa siya'),
+    field('Ano sana ang nasabi mo?', 'wish', '', true, 'Optional'),
+    field('Ano ang itatanong mo sa susunod?', 'next', '', false, 'Optional, mase-save sa People'),
+    h('button', { type: 'submit', class: 'btn primary wide' }, 'I-save sa journal'));
+  form.addEventListener('submit', e => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(form).entries());
+    const entry = { id: uid(), date: today(), who: d.who.trim(), mood, worked: d.worked.trim(), wish: d.wish.trim() };
+    store.set(JOURNAL_KEY, [entry, ...journal()]);
+    if (entry.who && d.next.trim()) {
+      const all = people(); const ex = all.find(p => p.name.toLowerCase() === entry.who.toLowerCase());
+      const rec = ex ? { ...ex, next: d.next.trim() } : { id: uid(), name: entry.who, where: '', remember: '', next: d.next.trim() };
+      store.set(PEOPLE_KEY, [rec, ...all.filter(p => p.id !== rec.id)]);
+    }
+    markPracticed();
+    replace({ v: 'logged', mood });
+  });
+  main.append(h('h1', { class: 'page-title' }, 'I-log ang usapan'), form);
+  return 'Journal';
 };
-function expound(s){
- const runs=dialogues[s.id]||[['Example',s.convo]];
- const thread=el('div',null,'transcript');
- function show(index){thread.replaceChildren(...runs[index][1].map(([who,line])=>bubble(s,who,line)));}
- const panel=el('details',null,'panel expound');
- const summary=add(el('summary'),add(el('span'),el('strong','Expound mode'),el('small',runs.length+' full conversations + reply paths')),el('span','＋','arrow'));
- let state='engaged',run=0;
- const layout=el('div',null,'expound-content');
- function draw(){
-   const branches=tabs([['engaged','Engaged'],['short','Short reply'],['repair','Na-off']],state,k=>{state=k;draw();layout.querySelector('.tabs [aria-pressed="true"]')?.focus()});
-   layout.replaceChildren(el('span','HOW DID THEY RESPOND?','meta'),branches);
-   if(state==='engaged'){
-     const choices=tabs(runs.map(([label],i)=>[String(i),label]),String(run),i=>{
-       run=Number(i);choices.querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('active',k===run);b.setAttribute('aria-pressed',String(k===run));});show(run);
-     });
-     show(run);layout.append(choices,thread);
-   }else if(state==='short'){
-     layout.append(el('p','If they only say “Okay” or “Sige,” you don’t have to fill the silence. If something still needs a decision, leave one clear next step.','dim'),keepable(s,shortSpecific[s.id]||shortBranch[s.category]||s.exit,'variant'));
-   }else{
-     layout.append(el('p','If your line came out wrong, acknowledge the specific thing, then give them room.','dim'),el('span','IF IT SOUNDED LIKE THIS','meta'),el('p',missteps[s.id].bad[0][1],'dim'),el('span','TRY THIS INSTEAD','meta'),keepable(s,missteps[s.id].repair,'repair'));
-   }
- }
- panel.append(summary,layout);draw();return panel;
+VIEWS.logged = t => {
+  const low = t.mood <= 1;
+  main.append(card('hero done-card', h('span', { class: 'emoji huge', 'aria-hidden': 'true' }, low ? '🫂' : '🎉'),
+    h('h1', null, low ? 'Salamat sa pagsubok.' : 'Ayos ’yan!'),
+    h('p', null, low ? 'Sa research, palaging minamaliit ng tao kung gaano sila nagustuhan ng kausap nila. Malamang mas okay ang tingin nila sa’yo kaysa sa naramdaman mo.' : 'Tandaan kung ano ang gumana. Yan ang gagamitin mo ulit sa susunod.'),
+    h('div', { class: 'row-actions center' }, btn('Tingnan ang journal', () => { stack = [{ v: 'people', mode: 'journal' }]; render(); }, 'btn primary'), btn('Home', () => tab('home'), 'btn ghost'))));
+  return 'Na-log!';
+};
+
+// ---------- SAVED ----------
+VIEWS.saved = t => {
+  const q = (t.q || '').toLowerCase();
+  const search = h('label', { class: 'search' }, icon('search'), h('input', { type: 'search', placeholder: 'Hanapin sa saved…', value: t.q || '', 'aria-label': 'Hanapin sa saved' }));
+  const list = h('div', { class: 'list' });
+  search.querySelector('input').addEventListener('input', e => { t.q = e.target.value; draw(); });
+  main.append(search, list);
+  function sourceName(src) {
+    if (src.startsWith('topic:')) return src.slice(6);
+    if (src.startsWith('prep:')) return sceneById(src.slice(5))?.name || 'Prep card';
+    if (src === 'exitcue') return 'Exit drill';
+    return sceneById(src)?.name || 'Saved line';
+  }
+  function draw() {
+    const items = saved.filter(x => !q || (x.line + ' ' + sourceName(x.scene)).toLowerCase().includes(q));
+    list.replaceChildren();
+    if (!saved.length) { list.append(card('soft empty-card', h('h2', null, 'Wala pang saved'), h('p', { class: 'muted' }, 'Pindutin ang ☆ sa tabi ng kahit anong linya para mabalikan dito.'), btn('Mag-explore', () => tab('explore'), 'btn primary'))); return; }
+    items.forEach(x => {
+      const sid = x.scene.startsWith('prep:') ? x.scene.slice(5) : x.scene;
+      const s = sceneById(sid), tp = x.scene.startsWith('topic:') ? x.scene.slice(6) : null;
+      list.append(card('saved-card', eyebrow(sourceName(x.scene).toUpperCase()), h('p', { class: 'saved-line' }, x.line), h('div', { class: 'row-actions' },
+        btn([icon('copy'), ' Kopyahin'], () => copyText(x.line), 'btn ghost small'),
+        s ? btn('Buksan', () => go({ v: 'scene', id: s.id }), 'btn ghost small') : tp ? btn('Buksan', () => go({ v: 'topic', label: tp }), 'btn ghost small') : null,
+        btn('Alisin', () => { toggleSave(x.scene, x.line); draw(); }, 'btn ghost small'))));
+    });
+  }
+  draw();
+  return 'Saved · ' + saved.length;
+};
+
+// ---------- SOS sheet ----------
+const SOS = [
+  ['Para magsimula', ['Hi! Ako si [name]. Paano mo nakilala si [host]?', 'First time mo rin dito?', 'Ang ganda ng [bagay na nakikita], alam mo ba saan galing?']],
+  ['Para tumuloy', ['Talaga? Paano mo nasimulan yan?', 'Ano yung pinaka-gusto mo dun?', 'Kwento mo nga, curious ako.', 'Teka, ikaw yung nag-[detalye na nabanggit nila], di ba?']],
+  ['Kapag natahimik', ['Uy, balik tayo dun sa sinabi mo kanina tungkol sa [detalye].', 'May napanood o nabasa ka bang okay lately?', 'Grabe, ang sarap nito. Natry mo na?']],
+  ['Kapag nagkamali ka', ['Ay, mali pagkakasabi ko. Ang ibig kong sabihin…', 'Sorry, parang off yun. Hindi ko intensyon.']],
+  ['Para umalis nang maayos', ['Sige, kukuha lang ako ng tubig. Nice talking to you!', 'Uy, di na kita aabalahin. Kwento ulit next time ha!', 'Sige, ingat ka! Message kita about dun sa [usapan].']]
+];
+let sheet = null;
+function openSOS() {
+  closeSheet();
+  const body = h('div', { class: 'sheet-body' }, ...SOS.map(([title, lines]) => h('div', { class: 'sos-group' }, h('h3', null, title), ...lines.map(l => line('sos', l)))),
+    h('p', { class: 'muted small' }, 'Huminga muna. Ngumiti. Isang linya lang ang kailangan.'));
+  sheet = h('div', { class: 'sheet-wrap', onclick: e => { if (e.target === sheet) closeSheet(); } },
+    h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Mga linyang magagamit agad' },
+      h('div', { class: 'sheet-head' }, h('strong', null, 'Natigilan? Okay lang.'), btn(icon('close'), closeSheet, 'icon-btn', { 'aria-label': 'Isara' })), body));
+  document.body.append(sheet); document.body.classList.add('locked');
+  sheet.querySelector('.sheet-head .icon-btn').focus();
 }
-function research(){
- page='research';main.replaceChildren();
- main.append(button('Scenarios',()=>{home();scroll()},'back'),add(el('header',null,'subhead'),el('div','THE RESEARCH','meta'),el('h1','Listen, then add a little.')),el('p','We looked at research for what helps, and older Pinoy public threads for how people write. The examples here are original, not quotes or a promise of how someone will respond.','dim'));
- const list=el('ul',null,'research');
- [
-  ['Ask a real follow-up.','In get-acquainted conversations, asking questions tied to the other person’s answer was associated with greater liking across the studies. It’s about listening, not racking up questions.','Huang et al. (2017)','https://dash.harvard.edu/entities/publication/73120379-2eb6-6bd4-e053-0100007fdf3b'],
-  ['Take turns.','Structured get-acquainted experiments found that taking turns sharing was linked with greater liking and closeness compared with one person sharing at length before switching. Keep early details light.','Sprecher et al. (2013)','https://doi.org/10.1016/j.jesp.2013.03.017'],
-  ['Don’t grade yourself from one pause.','Across several samples, people underestimated how much conversation partners liked talking to them. That’s a reason not to assume the worst, not a way to read someone’s mind.','Boothby et al. (2018)','https://doi.org/10.1177/0956797618783714'],
-  ['A little connection counts.','Across daily-life studies, more interactions with acquaintances were linked to greater well-being and belonging. A short hello can be a goal in itself.','Sandstrom & Dunn (2014)','https://pubmed.ncbi.nlm.nih.gov/24769739/'],
-  ['Short, ordinary Taglish.','Older public threads mix English and Filipino naturally, often in fragments. People react to one detail instead of giving a polished three-part reply.','r/Philippines · June 2021','https://www.reddit.com/r/Philippines/comments/o69oos/'],
-  ['Disagree with the movie, not the person.','In this pre-ChatGPT thread, people say what worked or bored them and move on to another suggestion. It informed the movie and recommendation examples.','r/CasualPH · November 2022','https://www.reddit.com/r/CasualPH/comments/yjxumx/'],
-  ['Close without inventing an excuse.','Public discussion examples suggest a brief signal you need to go, then an actual goodbye. This is practical advice, not a research result.','r/socialskills · 2021','https://www.reddit.com/r/socialskills/comments/oxjdgv/'],
-  ['Have a topic and an exit ready.','Debra Fine’s published guide covers getting started, listening, and making a gracious exit.','The Fine Art of Small Talk · publisher','https://www.hachettebookgroup.com/titles/debra-fine/the-fine-art-of-small-talk/9780306831225/'],
-  ['Facebook tone check.','Public Facebook comments reproduced in a 2021 article range from plain Tagalog to short, polite lines with a quick laugh. They were a tone reference, not private chats.','Interaksyon · February 2021','https://interaksyon.philstar.com/celebrities/2021/02/19/185918/as-weekend-approaches-kris-aquino-asks-followers-what-de-stress-them-with-pagod-meme-template/'],
-  ['A little levity, when it fits.','Brooks organizes habits around topics, asking, lightness, and kindness. The goal is a better exchange, not a mandatory joke.','Talk · publisher','https://www.penguinrandomhouse.com/books/708473/talk-by-alison-wood-brooks/']
- ].forEach(([title,note,ref,url])=>{const a=el('a',ref);a.href=url;list.append(add(el('li'),el('strong',title),el('p',note),a))});
- main.append(list,el('p','Works offline. No login, chat upload, messaging access, or live AI. Research links open in your browser.','dim'));scroll();
-}
-window.goHome=()=>{if(page==='home'&&homeMode==='meet'&&inPersonMode==='categories'&&!query)return false;if(page==='home'){homeMode='meet';inPersonMode='categories';familyMode='all';query='';}home();scroll();return true};
-home();
+function closeSheet() { if (!sheet) return false; sheet.remove(); sheet = null; document.body.classList.remove('locked'); sosBtn.focus(); return true; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
+
+// ---------- RESEARCH ----------
+VIEWS.research = () => {
+  main.append(h('h1', { class: 'page-title' }, 'Makinig, tapos magdagdag ng kaunti.'),
+    h('p', { class: 'muted' }, 'Ang mga tip dito ay base sa research tungkol sa pag-uusap, at sa natural na Taglish ng mga Pinoy online. Original ang mga halimbawa, hindi kinopya.'));
+  const list = h('div', { class: 'list' });
+  [
+    ['Magtanong ng tunay na follow-up.', 'Sa mga get-acquainted na usapan, ang pagtatanong na nakakabit sa sagot ng kausap ay naugnay sa mas mataas na pagkagusto sa nagtatanong.', 'Huang et al. (2017)', 'https://dash.harvard.edu/entities/publication/73120379-2eb6-6bd4-e053-0100007fdf3b'],
+    ['Magpalitan ng kwento.', 'Ang pagpapalitan ng pagbabahagi ay naugnay sa mas malaking pagkagusto at closeness kaysa sa isang taong nagkukwento nang matagal.', 'Sprecher et al. (2013)', 'https://doi.org/10.1016/j.jesp.2013.03.017'],
+    ['Mas gusto ka nila kaysa sa akala mo.', 'Sa maraming pag-aaral, minamaliit ng tao kung gaano sila nagustuhan ng kausap nila. Ang tawag dito: liking gap.', 'Boothby et al. (2018)', 'https://doi.org/10.1177/0956797618783714'],
+    ['Ang maliit na koneksyon ay mahalaga.', 'Mas maraming interaction sa mga kakilala ay naugnay sa mas mataas na well-being at belonging.', 'Sandstrom & Dunn (2014)', 'https://pubmed.ncbi.nlm.nih.gov/24769739/'],
+    ['Magkaroon ng topic at exit.', 'Ang gabay ni Debra Fine ay tungkol sa pagsisimula, pakikinig, at maayos na pag-alis sa usapan.', 'The Fine Art of Small Talk', 'https://www.hachettebookgroup.com/titles/debra-fine/the-fine-art-of-small-talk/9780306831225/'],
+    ['Kaunting gaan, kung bagay.', 'Inaayos ni Brooks ang mga gawi sa topic, pagtatanong, lightness at kindness.', 'Talk, Alison Wood Brooks', 'https://www.penguinrandomhouse.com/books/708473/talk-by-alison-wood-brooks/']
+  ].forEach(([title, note, ref, url]) => list.append(card('research', h('strong', null, title), h('p', { class: 'muted' }, note), h('a', { href: url }, ref))));
+  main.append(list, h('p', { class: 'muted small' }, 'Gumagana offline. Walang login, walang upload, walang AI.'));
+  return 'Research';
+};
+
+render();
