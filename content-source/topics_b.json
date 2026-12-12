@@ -1,0 +1,1770 @@
+[
+ {
+  "icon": "🎄",
+  "label": "Office Christmas party",
+  "group": "Seasons & occasions",
+  "why": "Everyone is a bit out of their work mode, so light talk about the party itself is the easiest bridge to coworkers you rarely chat with.",
+  "openers": [
+   "Uy, ang ganda ng setup ngayong taon, sino nag-ayos?",
+   "Nakakain ka na? Ang haba ng pila sa lechon.",
+   "Ano theme ng department n'yo sa presentation?"
+  ],
+  "followups": [
+   "Ikaw ba sumali sa number n'yo? Ilang practice kayo?",
+   "Uuwi ka ba ng probinsya this Christmas?",
+   "Taon-taon ba ganito kalaki ang party dito?"
+  ],
+  "share": "Ako, first time kong sumali sa sayaw, kinakabahan pa rin ako hanggang ngayon haha.",
+  "convo": [
+   [
+    "You",
+    "Uy, nakakain ka na? Ang haba ng pila sa lechon kanina."
+   ],
+   [
+    "Them",
+    "Oo, pero kanin lang nakuha ko, ubos na yung balat."
+   ],
+   [
+    "You",
+    "Grabe, sino kaya yung mabilis doon sa balat haha."
+   ],
+   [
+    "Them",
+    "Taga-Sales siguro, sila nauna e."
+   ],
+   [
+    "You",
+    "Kayo ba may number mamaya?"
+   ],
+   [
+    "Them",
+    "Oo, dance number. Tatlong practice lang, bahala na."
+   ],
+   [
+    "You",
+    "Ayos yan. Kami rin sumayaw, ako pa nasa harap, ewan ko bakit."
+   ],
+   [
+    "Them",
+    "Haha, ikaw pala yung naka-Santa hat kanina?"
+   ],
+   [
+    "You",
+    "Ako nga. Sana walang nag-video."
+   ],
+   [
+    "Them",
+    "Meron, nasa GC na yata."
+   ],
+   [
+    "You",
+    "Ay, wala na, sikat na ako. Uuwi ka ba ng probinsya sa holidays?"
+   ],
+   [
+    "Them",
+    "Oo, sa Iloilo, 23 alis ko."
+   ],
+   [
+    "You",
+    "Nice, ingat sa biyahe. Kuha muna ako ng dessert, gusto mo kuhanan kita?"
+   ],
+   [
+    "Them",
+    "Sige, salamat ha!"
+   ]
+  ],
+  "avoid": "Don't ask about bonuses, 13th month amounts or who got the raffle grand prize 'unfairly', and don't gossip about coworkers who aren't there.",
+  "exit": "Sige, ikot muna ako, babatiin ko lang yung team ko. Merry Christmas ha!",
+  "tip": "Stand near the food or raffle table, since people there are already waiting and open to a quick chat."
+ },
+ {
+  "icon": "🎁",
+  "label": "Monito-monita exchange gift",
+  "group": "Seasons & occasions",
+  "why": "The exchange gift is a shared ritual with built-in suspense, so it gives you safe things to talk about before and after the reveal.",
+  "openers": [
+   "Nabunot mo na ba monito mo? Hirap mag-isip ng regalo no?",
+   "Ano wishlist mo ngayong taon?",
+   "Ano yung theme natin this week, something soft ba?"
+  ],
+  "followups": [
+   "Saan ka namili, Shopee o mall?",
+   "Okay ba yung natanggap mo? Bagay sayo ah.",
+   "May nakuha ka na bang regalo na hindi mo alam gagawin mo?"
+  ],
+  "share": "Ako, tatlong beses na akong nakatanggap ng mug, puwede na akong magbukas ng coffee shop.",
+  "convo": [
+   [
+    "Them",
+    "Nabunot mo na ba yung monito mo?"
+   ],
+   [
+    "You",
+    "Oo, pero hirap ako, di ko siya masyadong kilala."
+   ],
+   [
+    "Them",
+    "Haha, sino? Joke lang, secret nga pala."
+   ],
+   [
+    "You",
+    "Secret nga. Ikaw, ano nilagay mo sa wishlist?"
+   ],
+   [
+    "Them",
+    "Planner sana, o kahit anong snacks."
+   ],
+   [
+    "You",
+    "Practical. Bakit planner, may balak ka for next year?"
+   ],
+   [
+    "Them",
+    "Gusto ko lang maging organized, kahit ilang buwan lang."
+   ],
+   [
+    "You",
+    "Relate. Ako bumili ng planner last year, hanggang February lang."
+   ],
+   [
+    "Them",
+    "Haha, pareho tayo. Ikaw, ano wishlist mo?"
+   ],
+   [
+    "You",
+    "Kahit ano, basta hindi na mug. Tatlo na mug ko."
+   ],
+   [
+    "Them",
+    "Noted, sasabihan ko yung lahat."
+   ],
+   [
+    "You",
+    "Salamat, ikaw na bahala sa campaign. Kita tayo sa Friday sa reveal!"
+   ]
+  ],
+  "avoid": "Don't comment on how cheap or expensive someone's gift looks, and don't pressure people to reveal who they picked.",
+  "exit": "Sige, mamimili pa ako mamaya. Good luck sa paghahanap mo rin!",
+  "tip": "Ask about wishlists or themes, which gives the other person an easy, low-stakes thing to talk about."
+ },
+ {
+  "icon": "📸",
+  "label": "Reunions (family or school)",
+  "group": "Seasons & occasions",
+  "why": "Reunions are full of people you half-remember, and shared memories plus 'what are you up to now' carry most of the talk.",
+  "openers": [
+   "Uy, [name]! Ang tagal na, kumusta ka na?",
+   "Naaalala mo pa ba si Sir [name] sa Math?",
+   "Ikaw pa rin ba yung nasa [city], o lumipat ka na?"
+  ],
+  "followups": [
+   "Ano pinagkakaabalahan mo ngayon?",
+   "Paano mo napunta sa ganyang trabaho?",
+   "Nagkikita pa ba kayo nina [name]?"
+  ],
+  "share": "Ako, nasa [city] pa rin, medyo tahimik lang buhay ko, trabaho tapos bahay haha.",
+  "convo": [
+   [
+    "You",
+    "Uy, [name]! Ang tagal na, kumusta ka na?"
+   ],
+   [
+    "Them",
+    "Uy! Okay naman, nasa Cebu na ako ngayon."
+   ],
+   [
+    "You",
+    "Talaga? Kailan ka lumipat?"
+   ],
+   [
+    "Them",
+    "Mga three years na. Doon na kasi trabaho ko."
+   ],
+   [
+    "You",
+    "Ano work mo doon?"
+   ],
+   [
+    "Them",
+    "Sa BPO pa rin, pero team lead na."
+   ],
+   [
+    "You",
+    "Ayos ah. Ako nandito pa rin sa Manila, same company pa."
+   ],
+   [
+    "Them",
+    "Loyal ka pala. Natatandaan mo pa ba si Sir Reyes?"
+   ],
+   [
+    "You",
+    "Oo! Yung laging nagtatapon ng chalk pag maingay."
+   ],
+   [
+    "Them",
+    "Haha, tinamaan ako noon minsan."
+   ],
+   [
+    "You",
+    "Naalala ko yun! Ang lakas ng tawa ng buong klase."
+   ],
+   [
+    "Them",
+    "Nakakahiya pa rin hanggang ngayon."
+   ],
+   [
+    "You",
+    "Sige, kuha muna ako ng pagkain. Add kita sa FB ha, para updated."
+   ],
+   [
+    "Them",
+    "Sige sige, hanapin kita!"
+   ]
+  ],
+  "avoid": "Don't comment on weight changes, or ask why someone isn't married yet, has no kids, or how much they earn now.",
+  "exit": "Sige, babatiin ko lang si [name] doon. Add kita para tuloy ang kwentuhan!",
+  "tip": "Lead with a shared memory rather than comparing achievements, since memories make everyone feel included."
+ },
+ {
+  "icon": "🍼",
+  "label": "Being a ninong or ninang",
+  "group": "Seasons & occasions",
+  "why": "As a godparent you'll meet the inaanak's family at christenings and Christmas, and asking about the child is always welcome.",
+  "openers": [
+   "Ang laki na ni [baby]! Ilang taon na siya ngayon?",
+   "Kumusta na inaanak ko? Mahilig pa rin ba sa dinosaurs?",
+   "Salamat sa pagkuha sa akin bilang ninang ha, ang saya."
+  ],
+  "followups": [
+   "Ano bang hilig niya ngayon, para alam ko ireregalo ko?",
+   "Nag-aaral na ba siya? Saan?",
+   "Kanino siya nagmana ng ganyang kakulitan?"
+  ],
+  "share": "Ako rin, may ninong ako na laging nagbibigay ng libro, kaya ngayon mahilig ako magbasa.",
+  "convo": [
+   [
+    "You",
+    "Ang laki na ni [baby]! Ilang taon na siya?"
+   ],
+   [
+    "Them",
+    "Four na this January. Ang kulit na."
+   ],
+   [
+    "You",
+    "Ano hilig niya ngayon?"
+   ],
+   [
+    "Them",
+    "Dinosaurs. Alam niya lahat ng pangalan."
+   ],
+   [
+    "You",
+    "Wow, mas marami pa alam niya kaysa sa akin."
+   ],
+   [
+    "Them",
+    "Haha, oo, kinocorrect pa ako minsan."
+   ],
+   [
+    "You",
+    "Ako noon cars naman, tapos ngayon hindi pa ako marunong mag-drive."
+   ],
+   [
+    "Them",
+    "Haha! Ikaw, kumusta ka naman?"
+   ],
+   [
+    "You",
+    "Okay lang, busy sa work pero masaya."
+   ],
+   [
+    "Them",
+    "Buti naman. Salamat pala sa regalo mo last Christmas."
+   ],
+   [
+    "You",
+    "Walang anuman. Next time dinosaur book na, promise."
+   ],
+   [
+    "Them",
+    "Matutuwa yun sobra."
+   ],
+   [
+    "You",
+    "Sige, lalaruin ko muna siya saglit. Kita tayo sa birthday niya!"
+   ]
+  ],
+  "avoid": "Don't compare the child's growth or talents with other kids, and don't joke that you're only there because you were obliged.",
+  "exit": "Sige po, mauna na ako. Pakiss na lang kay [baby] para sa akin!",
+  "tip": "Remember one thing the child likes, since parents light up when you bring it up next time."
+ },
+ {
+  "icon": "🎆",
+  "label": "New Year plans",
+  "group": "Seasons & occasions",
+  "why": "In late December everyone has some plan or tradition, so it's a natural, easy question that works with almost anyone.",
+  "openers": [
+   "May plano ka sa New Year, o sa bahay lang?",
+   "Kayo ba nagpapaputok pa, o nanonood na lang?",
+   "Nag-iipon ka na ba ng bilog na prutas haha?"
+  ],
+  "followups": [
+   "Ano yung media noche n'yo, may special dish ba?",
+   "Tumatalon ka pa rin ba pag alas-dose?",
+   "May New Year's resolution ka ba na seryoso?"
+  ],
+  "share": "Kami, simple lang, nanonood ng fireworks sa bubong tapos kain ng spaghetti ni Mama.",
+  "convo": [
+   [
+    "You",
+    "May plano ka sa New Year, o sa bahay lang?"
+   ],
+   [
+    "Them",
+    "Bahay lang, pero sama-sama yung buong angkan."
+   ],
+   [
+    "You",
+    "Ay masaya yan. Marami kayo?"
+   ],
+   [
+    "Them",
+    "Mga thirty siguro, puno yung garahe."
+   ],
+   [
+    "You",
+    "Grabe, sino nagluluto ng ganun karami?"
+   ],
+   [
+    "Them",
+    "Si Lola pa rin, ayaw niyang may tumulong."
+   ],
+   [
+    "You",
+    "Respect. Sa amin si Mama, spaghetti niya taon-taon."
+   ],
+   [
+    "Them",
+    "Ay, kayo pala yung matamis na spaghetti team?"
+   ],
+   [
+    "You",
+    "Oo, may hotdog pa. Di ako magsosorry haha."
+   ],
+   [
+    "Them",
+    "Haha, okay lang, kami rin."
+   ],
+   [
+    "Them",
+    "Ikaw, may resolution ka?"
+   ],
+   [
+    "You",
+    "Matulog nang maaga. Taon-taon ko yan sinasabi."
+   ],
+   [
+    "Them",
+    "Same tayo, wala pang nananalo."
+   ],
+   [
+    "You",
+    "Haha. Sige, happy New Year in advance, ingat sa paputok!"
+   ]
+  ],
+  "avoid": "Don't judge people's plans as boring or ask how much they're spending on food or fireworks.",
+  "exit": "Sige, happy New Year in advance! Kwento mo ako paano yung handaan n'yo.",
+  "tip": "Ask about food and family traditions rather than resolutions, since traditions are easier and more fun to describe."
+ },
+ {
+  "icon": "🎊",
+  "label": "Town fiesta",
+  "group": "Seasons & occasions",
+  "why": "At a fiesta you'll be fed by people you barely know, and food, the patron and the town's events are easy shared ground.",
+  "openers": [
+   "Ang sarap po ng kaldereta, kayo po ba nagluto?",
+   "Ilang taon na po kayong naghahanda tuwing fiesta?",
+   "Ano po yung pinaka-inaabangan dito tuwing pista?"
+  ],
+  "followups": [
+   "Ano po yung sikreto sa sarsa?",
+   "Mas marami po bang tao ngayon kaysa dati?",
+   "Kayo po ba sumasali sa parada o sa palaro?"
+  ],
+  "share": "Sa amin po, wala kaming ganito kalaking pista, kaya ang saya ko po ngayon.",
+  "convo": [
+   [
+    "You",
+    "Ang sarap po ng kaldereta. Kayo po ba nagluto?"
+   ],
+   [
+    "Them",
+    "Oo, kahapon pa namin inihahanda yan."
+   ],
+   [
+    "You",
+    "Kaya pala ang lambot. May sikreto po ba?"
+   ],
+   [
+    "Them",
+    "Liver spread tsaka konting keso. Huwag mong ipagkalat."
+   ],
+   [
+    "You",
+    "Safe po, sa akin lang. Kahit pa hindi ako marunong magluto."
+   ],
+   [
+    "Them",
+    "Haha, saan ka ba taga?"
+   ],
+   [
+    "You",
+    "Sa Quezon City po, kaibigan po ako ni [name]."
+   ],
+   [
+    "Them",
+    "Ah, kaya pala. Unang pista mo dito?"
+   ],
+   [
+    "You",
+    "Opo. Wala po kaming ganito sa amin, puro mall lang."
+   ],
+   [
+    "Them",
+    "Manood ka ng parada mamayang hapon, maganda yun."
+   ],
+   [
+    "You",
+    "Sige po, aabangan ko. Anong oras po?"
+   ],
+   [
+    "Them",
+    "Mga alas-tres, dito dadaan sa harap."
+   ],
+   [
+    "You",
+    "Salamat po sa pagkain. Babalik po ako para sa leche flan!"
+   ],
+   [
+    "Them",
+    "Sige, magtira ako para sayo."
+   ]
+  ],
+  "avoid": "Don't refuse food bluntly or comment on how much the host spent, and don't criticize the town or the religious procession.",
+  "exit": "Salamat po ulit sa pagkain, ang sarap talaga. Ikot muna po ako!",
+  "tip": "Praising one specific dish is the easiest way to start talking with the host family."
+ },
+ {
+  "icon": "💒",
+  "label": "Wedding table with strangers",
+  "group": "Seasons & occasions",
+  "why": "You're stuck at a table for hours, and 'how do you know the couple' is the one question everyone there can answer.",
+  "openers": [
+   "Hi! Paano mo nakilala sina [groom] at [bride]?",
+   "Bride side ka o groom side?",
+   "Ang ganda ng venue no? First time mo dito?"
+  ],
+  "followups": [
+   "Ah, officemates kayo? Ilang taon na kayo magkakilala?",
+   "Nakita mo ba sila noong nagliligawan pa lang?",
+   "Malayo ba biyahe mo papunta dito?"
+  ],
+  "share": "Ako, college blockmate ni [bride], kami yung laging late sa 7am class.",
+  "convo": [
+   [
+    "You",
+    "Hi! Paano mo nakilala sina [groom] at [bride]?"
+   ],
+   [
+    "Them",
+    "Officemate ko si [groom], magkatabi kami ng desk."
+   ],
+   [
+    "You",
+    "Ah, so alam mo kung paano siya kapag stressed?"
+   ],
+   [
+    "Them",
+    "Haha, oo, kumakain siya ng Skyflakes nang sunod-sunod."
+   ],
+   [
+    "You",
+    "Ayan, may bagong kaalaman ako."
+   ],
+   [
+    "Them",
+    "Ikaw, saan side ka?"
+   ],
+   [
+    "You",
+    "Bride. College blockmate niya ako."
+   ],
+   [
+    "Them",
+    "Ah, kayo ba yung nag-video kanina?"
+   ],
+   [
+    "You",
+    "Oo, kami. Sana di masyadong kita na umiyak ako."
+   ],
+   [
+    "Them",
+    "Okay lang, lahat naman umiyak."
+   ],
+   [
+    "You",
+    "Malayo ba biyahe mo papunta dito?"
+   ],
+   [
+    "Them",
+    "Galing pa akong Laguna, mga dalawang oras."
+   ],
+   [
+    "You",
+    "Grabe, effort. Uy, nandyan na yung dessert, tara pila na tayo."
+   ],
+   [
+    "Them",
+    "Tara, baka maubusan pa tayo."
+   ]
+  ],
+  "avoid": "Don't ask strangers when they're getting married, and don't gossip about the couple, their exes or the wedding's cost.",
+  "exit": "Uy, sayaw muna ako saglit. Nice meeting you ha, enjoy ka!",
+  "tip": "Introduce yourself to the people on both sides of you early, before the program starts and it gets loud."
+ },
+ {
+  "icon": "🕯️",
+  "label": "At a wake (lamay)",
+  "group": "Big moments",
+  "why": "At a lamay, simple presence and a short sincere word matter more than finding the perfect thing to say.",
+  "openers": [
+   "Nakikiramay po ako.",
+   "Pasensya na po at ngayon lang ako nakadalaw.",
+   "Kumusta po kayo? Nakakapagpahinga po ba kayo?"
+  ],
+  "followups": [
+   "Ano po yung naaalala n'yo pinakamadalas sa kanya?",
+   "May maitutulong po ba ako, kahit sa pagkain o sa bisita?",
+   "Ilang araw na po kayong gising halos?"
+  ],
+  "share": "Naaalala ko po si [name], lagi niya akong inaalok ng kape tuwing dumadaan ako.",
+  "convo": [
+   [
+    "You",
+    "Nakikiramay po ako."
+   ],
+   [
+    "Them",
+    "Salamat sa pagpunta."
+   ],
+   [
+    "You",
+    "Kumusta po kayo? Nakakapagpahinga po ba?"
+   ],
+   [
+    "Them",
+    "Hindi masyado. Ang daming bisita, pero okay lang."
+   ],
+   [
+    "You",
+    "Naaalala ko po si Tito, lagi niya akong inaalok ng kape."
+   ],
+   [
+    "Them",
+    "Ganun talaga siya. Kahit sino, pinapakape."
+   ],
+   [
+    "You",
+    "Ang bait po niya talaga."
+   ],
+   [
+    "Them",
+    "Oo. Mamimiss namin yun."
+   ],
+   [
+    "You",
+    "May maitutulong po ba ako, kahit sa pag-aasikaso ng bisita?"
+   ],
+   [
+    "Them",
+    "Okay lang, umupo ka na lang muna, kain ka."
+   ],
+   [
+    "You",
+    "Sige po. Nandito lang po ako."
+   ]
+  ],
+  "avoid": "Don't ask how exactly the person died, and avoid lines like 'at least he's in a better place' or 'everything happens for a reason'.",
+  "exit": "Mauna na po ako. Nandito lang po ako kung may kailangan kayo.",
+  "tip": "It's okay to just sit quietly with the family for a while; staying matters more than talking."
+ },
+ {
+  "icon": "🏥",
+  "label": "Someone is sick or in the hospital",
+  "group": "Big moments",
+  "why": "When someone is sick, a short check-in that asks nothing of them shows you care without draining their energy.",
+  "openers": [
+   "Kumusta pakiramdam mo ngayon?",
+   "Nabalitaan ko, sorry ha. Pagaling ka.",
+   "Andito lang ako kung may kailangan ka, kahit pabili lang."
+  ],
+  "followups": [
+   "Nakakatulog ka ba nang maayos diyan?",
+   "Okay ba yung pagkain diyan sa ospital?",
+   "May gusto ka bang ipadala ko, kahit snacks o libro?"
+  ],
+  "share": "Na-confine din ako dati, ang pinakamahirap sa akin yung boredom, kaya nagdala ako ng crossword.",
+  "convo": [
+   [
+    "You",
+    "Kumusta pakiramdam mo ngayon?"
+   ],
+   [
+    "Them",
+    "Medyo okay na, mahina pa lang."
+   ],
+   [
+    "You",
+    "Buti naman. Nakakatulog ka ba diyan?"
+   ],
+   [
+    "Them",
+    "Hindi masyado, laging may kumukuha ng BP."
+   ],
+   [
+    "You",
+    "Ay oo, alas-tres ng madaling-araw pa minsan."
+   ],
+   [
+    "Them",
+    "Oo! Kakatulog ko lang, gising na naman."
+   ],
+   [
+    "You",
+    "Na-confine din ako dati, ganyan din. Crossword lang naging kaibigan ko."
+   ],
+   [
+    "Them",
+    "Haha, puwede rin yan. Bored na ako dito."
+   ],
+   [
+    "You",
+    "Gusto mo padalhan kita ng libro o snacks?"
+   ],
+   [
+    "Them",
+    "Sige, kung okay lang. Salamat ha."
+   ],
+   [
+    "You",
+    "Walang problema. Pahinga ka, chat lang kung may kailangan."
+   ]
+  ],
+  "avoid": "Don't push your own remedies or ask for graphic details of the diagnosis, and don't compare it to someone who had it worse.",
+  "exit": "Sige, pahinga ka na. Chat lang kung may kailangan ka, kahit ano.",
+  "tip": "Offer one concrete thing, like food or a book, instead of a vague 'tell me if you need anything'."
+ },
+ {
+  "icon": "👂",
+  "label": "Someone is venting (listen vs fix)",
+  "group": "Big moments",
+  "why": "When someone vents, they often want to feel heard first, and asking before advising keeps you from saying the wrong thing.",
+  "openers": [
+   "Uy, mukhang mabigat araw mo. Gusto mo ikwento?",
+   "Okay ka lang ba? Parang pagod ka.",
+   "Gusto mo lang ilabas, o gusto mo ng suggestion?"
+  ],
+  "followups": [
+   "Ano yung pinakanakakainis doon?",
+   "Grabe, ilang beses na niya ginagawa yan?",
+   "Paano ka ngayon, okay ka lang ba talaga?"
+  ],
+  "share": "Ako rin, naranasan ko yung ganyang boss, kaya gets ko yung pagod.",
+  "convo": [
+   [
+    "You",
+    "Uy, mukhang mabigat araw mo. Gusto mo ikwento?"
+   ],
+   [
+    "Them",
+    "Grabe si boss, pinaulit na naman yung report."
+   ],
+   [
+    "You",
+    "Ano na naman daw mali?"
+   ],
+   [
+    "Them",
+    "Format lang. Pangatlong beses na ngayong linggo."
+   ],
+   [
+    "You",
+    "Pangatlo? Nakakapagod nga yan."
+   ],
+   [
+    "Them",
+    "Oo, parang walang nakikita kundi mali."
+   ],
+   [
+    "You",
+    "Gusto mo lang ilabas, o gusto mo ng suggestion?"
+   ],
+   [
+    "Them",
+    "Ilabas lang muna. Pagod na ako mag-isip."
+   ],
+   [
+    "You",
+    "Sige. Ganun din ako dati, minsan gusto ko lang may makinig."
+   ],
+   [
+    "Them",
+    "Salamat ha. Medyo gumaan na."
+   ],
+   [
+    "You",
+    "Anytime. Kain tayo mamaya? Libre ko kape."
+   ],
+   [
+    "Them",
+    "Sige, kailangan ko yan."
+   ]
+  ],
+  "avoid": "Don't jump straight to advice or say 'just ignore it' or 'it could be worse'; it makes them feel unheard.",
+  "exit": "Andito lang ako ha. Kape tayo mamaya para makapagpahinga ka naman.",
+  "tip": "Ask 'do you want to vent or do you want ideas?' so you know whether to listen or help solve."
+ },
+ {
+  "icon": "🥳",
+  "label": "Congratulating (baby, promotion, new house)",
+  "group": "Big moments",
+  "why": "Good news is the easiest time to connect, and a specific congratulation feels warmer than a generic 'congrats'.",
+  "openers": [
+   "Congrats sa promotion! Deserve na deserve.",
+   "Congrats sa baby! Kumusta kayo ni [baby]?",
+   "Uy, congrats sa bagong bahay! Kailan lipat n'yo?"
+  ],
+  "followups": [
+   "Ano pinaka-excited ka sa bagong role?",
+   "Nakakatulog pa ba kayo nang maayos?",
+   "Ano unang gagawin mo sa bagong bahay?"
+  ],
+  "share": "Natatandaan ko yung first week ko sa bagong role, kinakabahan ako buong linggo, kaya proud ako sayo.",
+  "convo": [
+   [
+    "You",
+    "Uy, congrats sa promotion! Deserve na deserve."
+   ],
+   [
+    "Them",
+    "Salamat! Di ko pa rin ma-process."
+   ],
+   [
+    "You",
+    "Kailan start mo sa bagong role?"
+   ],
+   [
+    "Them",
+    "Next Monday na. Kinakabahan ako."
+   ],
+   [
+    "You",
+    "Normal yan. Ano pinaka-excited ka?"
+   ],
+   [
+    "Them",
+    "Magkakaroon na ako ng sariling team."
+   ],
+   [
+    "You",
+    "Ang galing. Swerte nila sayo, ang bait mo kasi mag-explain."
+   ],
+   [
+    "Them",
+    "Uy, salamat. Ikaw, kumusta ka sa project mo?"
+   ],
+   [
+    "You",
+    "Okay naman, hirap pero kaya. Dami ko pa natututunan."
+   ],
+   [
+    "Them",
+    "Kaya mo yan."
+   ],
+   [
+    "You",
+    "Celebrate tayo pag may time ka? Kahit milk tea lang."
+   ],
+   [
+    "Them",
+    "Sige, ako na bahala. Libre ko."
+   ],
+   [
+    "You",
+    "Ayun! Congrats ulit, galingan mo sa Monday."
+   ]
+  ],
+  "avoid": "Don't ask how much the raise is, how much the house cost, or whether the baby was planned.",
+  "exit": "Congrats ulit ha! Kwentuhan mo ako pagkatapos ng first week mo.",
+  "tip": "Name one specific reason they deserve it, since that makes a congratulation feel personal."
+ },
+ {
+  "icon": "😊",
+  "label": "Receiving a compliment",
+  "group": "Big moments",
+  "why": "Many people deflect compliments awkwardly; a simple thank-you plus a small detail keeps the moment warm and lets talk continue.",
+  "openers": [
+   "Uy, salamat! Natuwa ako dun.",
+   "Thank you, buti napansin mo.",
+   "Salamat ha, medyo pinaghirapan ko nga yun."
+  ],
+  "followups": [
+   "Ikaw ba, mahilig ka rin sa ganito?",
+   "Uy, ikaw rin, ang ganda ng [thing] mo.",
+   "Gusto mo ituro ko kung paano ko ginawa?"
+  ],
+  "share": "Actually first time ko lang sinubukan yan, kinakabahan pa nga ako kanina.",
+  "convo": [
+   [
+    "Them",
+    "Ang galing ng presentation mo kanina ah."
+   ],
+   [
+    "You",
+    "Uy, salamat! Natuwa ako dun."
+   ],
+   [
+    "Them",
+    "Ang linaw ng charts mo, nagets ko agad."
+   ],
+   [
+    "You",
+    "Salamat. Ilang gabi ko inayos yun, totoo lang."
+   ],
+   [
+    "Them",
+    "Halata naman. Paano mo natutunan?"
+   ],
+   [
+    "You",
+    "YouTube lang, tapos trial and error."
+   ],
+   [
+    "Them",
+    "Galing. Ako hirap pa rin sa Excel."
+   ],
+   [
+    "You",
+    "Kaya mo rin yan, ituro ko sayo yung basics."
+   ],
+   [
+    "Them",
+    "Talaga? Sige, gusto ko yun."
+   ],
+   [
+    "You",
+    "Ikaw nga, ang galing mo kanina sumagot sa Q and A."
+   ],
+   [
+    "Them",
+    "Haha, kinabahan ako dun."
+   ],
+   [
+    "You",
+    "Di halata. Sige, Friday turo ko sayo, lunch break."
+   ],
+   [
+    "Them",
+    "Deal! Dadalhin ko laptop ko."
+   ]
+  ],
+  "avoid": "Don't argue with the compliment or put yourself down ('ay hindi, pangit nga'); it makes the giver feel awkward.",
+  "exit": "Salamat ulit ha, ang sarap pakinggan. Sige, balik muna ako sa desk ko!",
+  "tip": "Say thank you first and stop there; you can add one small detail, but don't explain it away."
+ },
+ {
+  "icon": "🙏",
+  "label": "Apologizing a day later",
+  "group": "Big moments",
+  "why": "If something you said bothered you overnight, a short, clear apology the next day usually fixes it and is respected.",
+  "openers": [
+   "Uy, may minute ka? Gusto ko lang mag-sorry sa sinabi ko kahapon.",
+   "Naisip ko yung nangyari kahapon, sorry ha.",
+   "Pasensya na kahapon, hindi maganda pagkakasabi ko."
+  ],
+  "followups": [
+   "Okay lang ba tayo?",
+   "Na-hurt ba kita? Gusto ko lang malaman.",
+   "Salamat sa pag-intindi, sa susunod mag-iingat ako."
+  ],
+  "share": "Pagod lang ako kahapon, pero hindi yun dahilan, kaya sorry talaga.",
+  "convo": [
+   [
+    "You",
+    "Uy, may minute ka? Gusto ko lang mag-sorry sa sinabi ko kahapon."
+   ],
+   [
+    "Them",
+    "Ah, yung sa meeting?"
+   ],
+   [
+    "You",
+    "Oo. Hindi maganda pagkakasabi ko sa harap ng lahat."
+   ],
+   [
+    "Them",
+    "Medyo nagulat lang ako, honestly."
+   ],
+   [
+    "You",
+    "Naiintindihan ko. Sorry talaga, mali ako dun."
+   ],
+   [
+    "Them",
+    "Okay lang. Salamat sa pagsabi."
+   ],
+   [
+    "You",
+    "Pagod lang ako, pero hindi yun excuse."
+   ],
+   [
+    "Them",
+    "Gets ko. Pagod din ako kahapon."
+   ],
+   [
+    "You",
+    "Okay lang ba tayo?"
+   ],
+   [
+    "Them",
+    "Oo naman. Wala na yun."
+   ],
+   [
+    "You",
+    "Salamat. Kape tayo mamaya? Ako na."
+   ],
+   [
+    "Them",
+    "Sige, sabay tayo bumaba."
+   ]
+  ],
+  "avoid": "Don't say 'sorry if you were offended' or turn the apology into an explanation of why you were right.",
+  "exit": "Salamat sa pakikinig ha. Sige, balik muna ako sa trabaho.",
+  "tip": "Name exactly what you're sorry for in one sentence, then stop and let them respond."
+ },
+ {
+  "icon": "😅",
+  "label": "Being teased (asaran)",
+  "group": "Tricky moments",
+  "why": "Asaran is how many Filipino groups bond, and playing along lightly while still setting a limit keeps you in the circle.",
+  "openers": [
+   "Haha, ayan na naman kayo.",
+   "Grabe, ako na naman ang target ngayon?",
+   "Sige, sige, ako na. Sulitin n'yo na."
+  ],
+  "followups": [
+   "O, sino naman next na aasarin natin?",
+   "Ikaw nga, kahapon lang naka-pajama sa Zoom.",
+   "Okay, pero seryoso, paano yung weekend n'yo?"
+  ],
+  "share": "Sanay na ako, sa bahay ako lagi ang inaasar ng mga pinsan ko.",
+  "convo": [
+   [
+    "Them",
+    "Uy, si [name] naka-polo na naman! May date?"
+   ],
+   [
+    "You",
+    "Haha, ayan na naman kayo."
+   ],
+   [
+    "Them",
+    "Sino yan? Sabihin mo na!"
+   ],
+   [
+    "You",
+    "Wala, laundry day lang. Ito na lang natira."
+   ],
+   [
+    "Them",
+    "Weh? Ang bango mo pa naman."
+   ],
+   [
+    "You",
+    "Fabric conditioner lang yan, promise."
+   ],
+   [
+    "Them",
+    "Haha, sige na nga."
+   ],
+   [
+    "You",
+    "Ikaw nga, kahapon naka-pajama sa Zoom."
+   ],
+   [
+    "Them",
+    "Uy! Akala ko walang nakapansin."
+   ],
+   [
+    "You",
+    "Lahat kami nakapansin. Cute nga e."
+   ],
+   [
+    "Them",
+    "Haha, quits na tayo."
+   ],
+   [
+    "You",
+    "Quits. Lunch na tayo? Gutom na ako."
+   ],
+   [
+    "Them",
+    "Tara, ikaw manlibre, naka-polo ka e."
+   ],
+   [
+    "You",
+    "Haha, sige, pero fishball lang."
+   ]
+  ],
+  "avoid": "Don't tease back about weight, looks, family or love life, and don't get visibly angry over a light joke; if it truly hurts, say so calmly later.",
+  "exit": "Haha, okay na, tama na sa akin. Ano na, kain na tayo?",
+  "tip": "Laugh once, give a short light answer, and then steer the topic elsewhere instead of over-explaining."
+ },
+ {
+  "icon": "👋",
+  "label": "Joining a conversation already going",
+  "group": "Tricky moments",
+  "why": "Walking up to a group mid-talk is scary, but listening first and adding to their topic lets you slip in naturally.",
+  "openers": [
+   "Uy, puwede makisali? Narinig ko yung Siargao.",
+   "Sorry, napadaan lang ako, ano yung pinag-uusapan n'yo? Parang masaya.",
+   "Uy, nakapanood din ako niyan! Ang ganda nung ending no?"
+  ],
+  "followups": [
+   "Kailan ka pumunta doon?",
+   "Kayo ba magkakasama nung trip?",
+   "Ano marerecommend n'yo sa first timer?"
+  ],
+  "share": "Gusto ko rin pumunta doon, pero di pa ako marunong mag-surf, takot pa nga ako sa alon.",
+  "convo": [
+   [
+    "Them",
+    "Tapos ang linaw ng tubig sa Siargao, grabe."
+   ],
+   [
+    "You",
+    "Uy, puwede makisali? Narinig ko yung Siargao."
+   ],
+   [
+    "Them",
+    "Oo naman! Kakabalik lang ni [name] doon."
+   ],
+   [
+    "You",
+    "Talaga? Kailan ka pumunta?"
+   ],
+   [
+    "Them",
+    "Last week lang. Limang araw kami."
+   ],
+   [
+    "You",
+    "Ano pinaka-nagustuhan mo?"
+   ],
+   [
+    "Them",
+    "Yung island hopping, tsaka mura pagkain."
+   ],
+   [
+    "You",
+    "Gusto ko rin pumunta, pero takot ako sa alon haha."
+   ],
+   [
+    "Them",
+    "May beginner lessons doon, sobrang patient nila."
+   ],
+   [
+    "You",
+    "Ay talaga? Baka yun na sign ko."
+   ],
+   [
+    "Them",
+    "Go! Send ko sayo yung contact ng instructor."
+   ],
+   [
+    "You",
+    "Sige, salamat! Ako na mag-message sayo mamaya."
+   ],
+   [
+    "Them",
+    "Sige, chat lang."
+   ]
+  ],
+  "avoid": "Don't jump in by changing the topic to yourself, and don't interrupt someone mid-story; wait for a natural pause.",
+  "exit": "Sige, salamat sa tips ha! Ikot lang muna ako, balikan ko kayo.",
+  "tip": "Stand nearby, listen for a pause, then join with a comment on what they're already saying."
+ },
+ {
+  "icon": "🔄",
+  "label": "Restarting after an awkward silence",
+  "group": "Tricky moments",
+  "why": "Silences happen to everyone, and calmly naming one or pivoting to something you can both see restarts the talk without panic.",
+  "openers": [
+   "Ang tahimik bigla no, haha. Busog na siguro tayo.",
+   "Uy, naalala ko lang, nakapanood ka na ba ng [show]?",
+   "Balik tayo sa sinabi mo kanina, yung tungkol sa [topic]?"
+  ],
+  "followups": [
+   "Ano pinaka-gusto mong part?",
+   "Paano mo nadiskubre yun?",
+   "Ikaw ba mahilig din sa ganyan?"
+  ],
+  "share": "Ako, ganito ako minsan, nauubusan ng sasabihin, kaya bumabalik ako sa pagkain haha.",
+  "convo": [
+   [
+    "You",
+    "Ang sarap ng pasta nila no?"
+   ],
+   [
+    "Them",
+    "Oo, masarap nga."
+   ],
+   [
+    "You",
+    "Ang tahimik bigla no, haha. Busog na siguro tayo."
+   ],
+   [
+    "Them",
+    "Haha, oo nga, food coma na."
+   ],
+   [
+    "You",
+    "Balik tayo sa sinabi mo kanina, yung bagong hobby mo?"
+   ],
+   [
+    "Them",
+    "Ah, yung pottery! Nagsimula ako last month."
+   ],
+   [
+    "You",
+    "Uy, paano mo nadiskubre yun?"
+   ],
+   [
+    "Them",
+    "Nakita ko sa TikTok, tapos may class malapit sa amin."
+   ],
+   [
+    "You",
+    "Ako, sinubukan ko mag-crochet, puro buhol lang nangyari."
+   ],
+   [
+    "Them",
+    "Haha, ganyan din ako sa unang clay ko."
+   ],
+   [
+    "You",
+    "Pakita mo naman yung gawa mo next time."
+   ],
+   [
+    "Them",
+    "Sige, dalhin ko yung maliit na bowl."
+   ]
+  ],
+  "avoid": "Don't panic and fill the silence with an overly personal question or a random intense topic just to break it.",
+  "exit": "Uy, ang saya pala nito. Sige, kita tayo ulit, pakita mo yung bowl ha!",
+  "tip": "Go back to something they mentioned earlier; it shows you were listening and is easier than inventing a new topic."
+ },
+ {
+  "icon": "✋",
+  "label": "Getting interrupted",
+  "group": "Tricky moments",
+  "why": "Interruptions are common in lively Filipino conversations, and a friendly way to get your point back keeps you heard without a fight.",
+  "openers": [
+   "Teka lang, tapusin ko lang yung kwento ko, saglit lang.",
+   "Uy, balik muna tayo, di ko pa natapos haha.",
+   "Sige, ikaw muna, tapos balikan ko yung sinasabi ko."
+  ],
+  "followups": [
+   "So ayun, yun yung sinasabi ko kanina.",
+   "Ano sa tingin mo dun?",
+   "O, ikaw na, ano yung sasabihin mo?"
+  ],
+  "share": "Ako rin minsan nakaka-interrupt pag excited, kaya sorry in advance kung mangyari.",
+  "convo": [
+   [
+    "You",
+    "Tapos nung nasa Baguio kami, biglang..."
+   ],
+   [
+    "Them",
+    "Uy, Baguio! Nung pumunta ako, ang lamig sobra!"
+   ],
+   [
+    "You",
+    "Haha, oo, malamig talaga. Teka, tapusin ko lang kwento ko, saglit lang."
+   ],
+   [
+    "Them",
+    "Ay, sorry! Sige, tuloy mo."
+   ],
+   [
+    "You",
+    "Biglang nasiraan kami ng sasakyan sa Kennon."
+   ],
+   [
+    "Them",
+    "Hala, tapos ano nangyari?"
+   ],
+   [
+    "You",
+    "Isang oras kami naghintay, pero ang ganda ng view."
+   ],
+   [
+    "Them",
+    "Ay, silver lining."
+   ],
+   [
+    "You",
+    "Oo, nag-picnic na lang kami sa gilid haha."
+   ],
+   [
+    "Them",
+    "Haha, ang saya pa rin pala."
+   ],
+   [
+    "You",
+    "O, ikaw na, ano yung sa Baguio mo?"
+   ],
+   [
+    "Them",
+    "Nag-strawberry picking kami, pero sobrang asim."
+   ],
+   [
+    "You",
+    "Haha, sayang. Next time sabay tayo, alam ko yung matamis."
+   ]
+  ],
+  "avoid": "Don't snap or say 'pwede bang patapusin mo ako?' in a sharp tone in front of others; it turns a small thing into a scene.",
+  "exit": "O, ayan, quits na tayo sa kwento haha. Kain muna tayo?",
+  "tip": "Acknowledge their point in a few words, then calmly say you'll finish yours; most people apologize right away."
+ },
+ {
+  "icon": "💬",
+  "label": "Replying in a group chat",
+  "group": "Tricky moments",
+  "why": "Group chats move fast, and a short reply to a specific message helps you participate without overthinking or going silent.",
+  "openers": [
+   "Uy, congrats [name]! 🎉",
+   "Haha, sali ako diyan, anong oras?",
+   "Late reply, pero ang cute ng pics!"
+  ],
+  "followups": [
+   "Sino pa sasama?",
+   "Saan tayo magkikita?",
+   "Pa-send ulit ng link, natabunan na."
+  ],
+  "share": "Sorry, late ako lagi mag-reply, nalulunod ako sa notifs haha.",
+  "convo": [
+   [
+    "Them",
+    "Guys! Na-promote ako today! 🎉"
+   ],
+   [
+    "Them",
+    "Congrats!! Treat mo kami!"
+   ],
+   [
+    "You",
+    "Uy, congrats [name]! Deserve!"
+   ],
+   [
+    "Them",
+    "Salamat guys! Sige, treat ko kayo this Saturday."
+   ],
+   [
+    "Them",
+    "Game ako! Saan tayo?"
+   ],
+   [
+    "You",
+    "Haha, sali ako. Anong oras?"
+   ],
+   [
+    "Them",
+    "Mga 6pm siguro, sa Maginhawa?"
+   ],
+   [
+    "You",
+    "Okay sa akin. Pa-send ng pin pag sure na."
+   ],
+   [
+    "Them",
+    "Sige, send ko mamaya."
+   ],
+   [
+    "You",
+    "Sorry late ako mag-reply lagi, nalulunod ako sa notifs haha."
+   ],
+   [
+    "Them",
+    "Okay lang, at least nag-reply ka haha."
+   ],
+   [
+    "You",
+    "Haha, improvement na yan. See you Saturday!"
+   ]
+  ],
+  "avoid": "Don't air private issues with one person in the GC or leave someone's good news with only a 'seen'.",
+  "exit": "Sige, see you all Saturday! Off muna ako, may tatapusin lang. 👋",
+  "tip": "Reply to the latest relevant message with one short line; you don't need to catch up on all 200 messages."
+ },
+ {
+  "icon": "🚪",
+  "label": "Leaving a group chat or call politely",
+  "group": "Tricky moments",
+  "why": "Leaving a call or GC without a word can feel rude, so a short, warm exit line keeps the relationship intact.",
+  "openers": [
+   "Guys, una na ako ha, may lakad pa ako.",
+   "Drop muna ako sa call, salamat sa kwentuhan!",
+   "Leave muna ako sa GC na ito since tapos na event, salamat sa lahat!"
+  ],
+  "followups": [
+   "Chat n'yo lang ako pag may kailangan.",
+   "Next time ulit ha!",
+   "Send n'yo na lang sa akin yung notes."
+  ],
+  "share": "Medyo antok na ako, maaga pa ako bukas, pero ang saya ng kwentuhan.",
+  "convo": [
+   [
+    "Them",
+    "Tapos yun nga, nag-away sila sa parking."
+   ],
+   [
+    "Them",
+    "Hala, grabe naman sila!"
+   ],
+   [
+    "You",
+    "Haha, grabe talaga. Guys, una na ako ha, maaga pa ako bukas."
+   ],
+   [
+    "Them",
+    "Ay, aga mo naman!"
+   ],
+   [
+    "You",
+    "Oo nga e, 6am call time ko. Antok na rin."
+   ],
+   [
+    "Them",
+    "Sige sige, pahinga ka na."
+   ],
+   [
+    "You",
+    "Ang saya ng kwentuhan, salamat sa pag-organize [name]."
+   ],
+   [
+    "Them",
+    "Walang anuman! Next time ulit."
+   ],
+   [
+    "You",
+    "Sige, sa susunod ako na mag-host."
+   ],
+   [
+    "Them",
+    "Ayun! Hawak namin yan."
+   ],
+   [
+    "You",
+    "Haha, sige. Good night, ingat kayo!"
+   ],
+   [
+    "Them",
+    "Good night, ingat ka rin!"
+   ]
+  ],
+  "avoid": "Don't leave a GC silently right after a disagreement or drop off a call mid-sentence without a word; it reads as anger.",
+  "exit": "Sige guys, drop muna ako. Salamat sa kwentuhan, next time ulit!",
+  "tip": "Give a short reason, thank someone, and leave a small future hook so the exit feels warm, not abrupt."
+ },
+ {
+  "icon": "🚗",
+  "label": "Grab or taxi driver",
+  "group": "Captive small talk",
+  "why": "A ride is short and low-stakes, and drivers often enjoy a little friendly talk about traffic, routes and their day.",
+  "openers": [
+   "Kumusta po biyahe ngayon, traffic ba?",
+   "Kanina pa po kayo umiikot?",
+   "Ang lakas ng ulan po no, okay lang po ba daan?"
+  ],
+  "followups": [
+   "Saan po kayo madalas mag-pick up?",
+   "Matagal na po ba kayong nagga-Grab?",
+   "Saan po yung pinaka-ayaw n'yong daanan?"
+  ],
+  "share": "Ako po, ayaw ko talaga mag-drive sa EDSA, kaya saludo po ako sa inyo.",
+  "convo": [
+   [
+    "You",
+    "Kumusta po biyahe ngayon, traffic ba?"
+   ],
+   [
+    "Them",
+    "Grabe sa EDSA, sir, isang oras sa Guadalupe."
+   ],
+   [
+    "You",
+    "Hala, isang oras? Kanina pa po kayo umiikot?"
+   ],
+   [
+    "Them",
+    "Alas-singko pa ng umaga."
+   ],
+   [
+    "You",
+    "Ang aga po. Saan po kayo madalas mag-pick up?"
+   ],
+   [
+    "Them",
+    "Sa Makati, pero kahit saan na basta may booking."
+   ],
+   [
+    "You",
+    "Ako po, ayaw ko mag-drive sa EDSA, kaya saludo ako sa inyo."
+   ],
+   [
+    "Them",
+    "Haha, sanayan lang yan, sir."
+   ],
+   [
+    "Them",
+    "Kayo, galing work?"
+   ],
+   [
+    "You",
+    "Opo, overtime. Uwi na po, gutom na."
+   ],
+   [
+    "Them",
+    "Lusot tayo sa Kalayaan, mas mabilis."
+   ],
+   [
+    "You",
+    "Sige po, kayo po bahala."
+   ],
+   [
+    "You",
+    "Salamat po, ingat po kayo sa biyahe!"
+   ],
+   [
+    "Them",
+    "Salamat din, sir!"
+   ]
+  ],
+  "avoid": "Don't ask how much drivers earn per day or criticize their route aggressively; ask politely if you prefer another way.",
+  "exit": "Salamat po, ingat po kayo sa susunod na biyahe!",
+  "tip": "If the driver gives one-word answers or is on the phone, it's fine to let the ride be quiet."
+ },
+ {
+  "icon": "💇",
+  "label": "Barber or salon",
+  "group": "Captive small talk",
+  "why": "You're sitting there for a while anyway, and a bit of chat about the cut, the shop or the area makes it feel less stiff.",
+  "openers": [
+   "Matagal na po ba kayo dito sa shop?",
+   "Ano po bagay sa face shape ko, sa tingin n'yo?",
+   "Busy po ba kayo pag weekend?"
+  ],
+  "followups": [
+   "Ano po pinaka-uso ngayon sa mga customer?",
+   "Paano po kayo natutong mag-gupit?",
+   "May suki po ba kayong matagal na?"
+  ],
+  "share": "Ako po, lagi kong sinasabi 'konti lang', tapos laging nagugulat pag tapos na haha.",
+  "convo": [
+   [
+    "Them",
+    "Ano gupit natin, sir?"
+   ],
+   [
+    "You",
+    "Trim lang po, konti lang sa gilid."
+   ],
+   [
+    "Them",
+    "Sige. Medyo kumapal na ah."
+   ],
+   [
+    "You",
+    "Oo nga po, dalawang buwan na. Matagal na po kayo dito?"
+   ],
+   [
+    "Them",
+    "Mga sampung taon na. Dati sa Cubao ako."
+   ],
+   [
+    "You",
+    "Wow, ang tagal. Paano po kayo natuto?"
+   ],
+   [
+    "Them",
+    "Sa tito ko, barbero rin siya sa probinsya."
+   ],
+   [
+    "You",
+    "Family business pala. Ako po, nagupit ko sarili ko nung lockdown."
+   ],
+   [
+    "Them",
+    "Haha, kumusta naman?"
+   ],
+   [
+    "You",
+    "Isang buwan po akong naka-cap."
+   ],
+   [
+    "Them",
+    "Haha, kaya nga may trabaho pa kami."
+   ],
+   [
+    "You",
+    "Totoo po. Ayan, ang ganda po ng gupit. Salamat po!"
+   ],
+   [
+    "Them",
+    "Balik ka ulit, sir!"
+   ]
+  ],
+  "avoid": "Don't criticize their past haircuts on you harshly or ask them to keep chatting if they're clearly focusing on a tricky part.",
+  "exit": "Salamat po, ang ganda po ng gupit. Balik po ako next month!",
+  "tip": "Talk during the easy parts like washing or trimming, and let it go quiet when they're concentrating."
+ },
+ {
+  "icon": "🦷",
+  "label": "Doctor or dentist",
+  "group": "Captive small talk",
+  "why": "A little friendly talk eases nerves and builds rapport, which makes it easier to ask your real health questions.",
+  "openers": [
+   "Good morning po, Doc. Busy po ba ngayong araw?",
+   "Medyo kinakabahan po ako, Doc, matagal na ako di nakapagpa-check.",
+   "Doc, okay lang po ba magtanong muna bago tayo magsimula?"
+  ],
+  "followups": [
+   "Ano po dapat kong iwasan para di na maulit?",
+   "Gaano po kadalas ako dapat bumalik?",
+   "Normal lang po ba yung ganitong sakit?"
+  ],
+  "share": "Aaminin ko po, Doc, takot po talaga ako sa dentista mula pagkabata.",
+  "convo": [
+   [
+    "You",
+    "Good morning po, Doc."
+   ],
+   [
+    "Them",
+    "Good morning! Ano nararamdaman natin?"
+   ],
+   [
+    "You",
+    "Medyo masakit po yung bagang sa kaliwa, mga isang linggo na."
+   ],
+   [
+    "Them",
+    "Sige, tingnan natin. Kinakabahan ka ba?"
+   ],
+   [
+    "You",
+    "Opo, aaminin ko, takot po ako sa dentista mula bata."
+   ],
+   [
+    "Them",
+    "Okay lang yan, maraming ganyan. Sabihin mo lang kung masakit."
+   ],
+   [
+    "You",
+    "Salamat po. Matagal na po ba kayong dentista?"
+   ],
+   [
+    "Them",
+    "Mga labinlimang taon na."
+   ],
+   [
+    "You",
+    "Ang tagal na po. Sanay na sanay na."
+   ],
+   [
+    "Them",
+    "Haha, sanay na sa mga takot na pasyente."
+   ],
+   [
+    "Them",
+    "May maliit na cavity. Pasta lang, hindi bunot."
+   ],
+   [
+    "You",
+    "Hay salamat po. Gaano po kadalas ako dapat bumalik?"
+   ],
+   [
+    "Them",
+    "Every six months, para maaga natin makita."
+   ],
+   [
+    "You",
+    "Sige po, babalik po ako. Salamat po, Doc!"
+   ]
+  ],
+  "avoid": "Don't ask about the doctor's personal life or fees in a way that sounds like haggling, and don't hide symptoms out of embarrassment.",
+  "exit": "Salamat po, Doc. Babalik po ako sa follow-up!",
+  "tip": "Write down your questions before the appointment so the small talk doesn't make you forget the important ones."
+ },
+ {
+  "icon": "🛗",
+  "label": "Your boss in the elevator",
+  "group": "Captive small talk",
+  "why": "An elevator ride is under a minute, so one light, friendly line is enough to be pleasant without forcing a meeting.",
+  "openers": [
+   "Good morning po, sir! Ang lakas ng ulan kanina.",
+   "Ma'am, good morning! Maaga po kayo ngayon ah.",
+   "Sir, kumusta po weekend?"
+  ],
+  "followups": [
+   "Ano po pinanood n'yo?",
+   "Na-traffic din po ba kayo sa Ortigas?",
+   "Kumusta po yung bakasyon n'yo?"
+  ],
+  "share": "Ako po, na-stranded sa baha kanina pero umabot pa rin, salamat sa jeep.",
+  "convo": [
+   [
+    "You",
+    "Good morning po, ma'am!"
+   ],
+   [
+    "Them",
+    "Morning! Maaga ka ngayon ah."
+   ],
+   [
+    "You",
+    "Opo, iniwasan ko po yung baha sa España."
+   ],
+   [
+    "Them",
+    "Ay oo, bumaha nga daw doon."
+   ],
+   [
+    "You",
+    "Lagpas tuhod daw po. Buti nakaalis ako agad."
+   ],
+   [
+    "Them",
+    "Buti na lang. Ako rin, sa Quezon Ave dumaan."
+   ],
+   [
+    "You",
+    "Kumusta po pala bakasyon n'yo sa Bohol?"
+   ],
+   [
+    "Them",
+    "Masaya, nakita namin yung tarsier."
+   ],
+   [
+    "You",
+    "Ang cute nila sa pics. Gusto ko rin pumunta doon."
+   ],
+   [
+    "Them",
+    "Go, sulit siya. Puntahan mo yung Loboc."
+   ],
+   [
+    "You",
+    "Noted po. Ay, floor n'yo na po."
+   ],
+   [
+    "Them",
+    "Sige, have a good day!"
+   ],
+   [
+    "You",
+    "Kayo rin po, ma'am!"
+   ]
+  ],
+  "avoid": "Don't use the elevator to complain about work, ask about promotions or pitch big ideas; keep it light.",
+  "exit": "Ay, floor n'yo na po. Have a good day po!",
+  "tip": "Have one weather, traffic or weekend line ready so you're not scrambling when the doors close."
+ },
+ {
+  "icon": "🏠",
+  "label": "Your in-laws",
+  "group": "Captive small talk",
+  "why": "In-law visits can feel like a test, and showing interest in their stories, cooking or hobbies is the warmest way in.",
+  "openers": [
+   "Tita, ang sarap po ng sinigang. Paano n'yo po ginawa?",
+   "Tito, kumusta po yung mga halaman n'yo?",
+   "Ma, Pa, kumusta po kayo? Nakapagpahinga po ba kayo this week?"
+  ],
+  "followups": [
+   "Kanino n'yo po natutunan yan?",
+   "Paano po si [partner] noong bata pa siya?",
+   "Gusto n'yo po samahan ko kayo sa palengke minsan?"
+  ],
+  "share": "Ako po, sinusubukan ko magluto ng adobo, pero laging maalat pa rin haha.",
+  "convo": [
+   [
+    "You",
+    "Tita, ang sarap po ng sinigang. Paano n'yo po ginawa?"
+   ],
+   [
+    "Them",
+    "Bayabas yan, hindi sampalok. Turo pa ng lola ni [partner]."
+   ],
+   [
+    "You",
+    "Ay, kaya pala iba yung asim. Ang bango po."
+   ],
+   [
+    "Them",
+    "Matagal yan pakuluan, pero sulit."
+   ],
+   [
+    "You",
+    "Ako po, sinusubukan ko mag-adobo, laging maalat pa rin."
+   ],
+   [
+    "Them",
+    "Haha, sa toyo yan. Konti lang, tapos tikman lagi."
+   ],
+   [
+    "You",
+    "Noted po. Si [partner] po, marunong po ba siya magluto dati?"
+   ],
+   [
+    "Them",
+    "Naku, nasunog niya minsan yung kaldero!"
+   ],
+   [
+    "You",
+    "Talaga po? Di niya po kinuwento yan sa akin."
+   ],
+   [
+    "Them",
+    "Haha, siyempre, nahihiya yan."
+   ],
+   [
+    "You",
+    "Turuan n'yo po ako minsan ng sinigang na ito?"
+   ],
+   [
+    "Them",
+    "Sige, sa Sunday, punta kayo ng maaga."
+   ],
+   [
+    "You",
+    "Sige po, dadalhin ko yung pang-dessert. Salamat po, Tita!"
+   ]
+  ],
+  "avoid": "Don't bring up when you'll have kids, money matters, or criticize how they raised your partner, even jokingly.",
+  "exit": "Salamat po ulit sa pagkain, Tita. Tulungan ko na po kayo magligpit.",
+  "tip": "Ask them to teach you something they're good at; it makes them feel respected and gives you a reason to visit again."
+ }
+]
