@@ -12,6 +12,14 @@ try{const saved=localStorage.getItem('firsthello.palette');if(palettes.some(([k]
 document.documentElement.dataset.palette=palette;
 const lineIcons={
  meet:'M4 5h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M7 10h7',text:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',topics:'M9 18h6 M10 22h4 M8 15a6 6 0 1 1 8 0l-1 3H9z',practice:'M4 19l4-.8 11-11L16 4 5 15z M14 6l3 3 M12 20h8',saved:'M12 3l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z',theme:'M12 3a9 9 0 1 0 0 18h1.3a1.7 1.7 0 0 0 1.5-2.4c-.6-1.3.4-2.6 1.8-2.6H18a3 3 0 0 0 3-3 10 10 0 0 0-9-10z M7.5 11h.1 M10 7h.1 M14.5 7h.1 M17.5 10h.1',
+ warm:'M12 20s-8-5.2-8-10a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 4.8-8 10-8 10z M9 11h6',
+ friend:'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20a6 6 0 0 1 12 0 M14 16a6 6 0 0 1 8 4',
+ keep:'M12 21c-4-2-7-5.5-7-10 2 0 3 1 4 2 0-4 1-7 4-10 1 3 4 5 4 9 1-1 1.5-2 1.5-3C20 12 19 18 12 21z',
+ pinoy:'M3 10l2-5h14l2 5 M4 10v10h16V10 M3 10h18 M9 20v-6h6v6',
+ kin:'M12 21V11 M12 11C9 11 6 9 6 5c4 0 6 2 6 6 M12 13c3 0 6-2 6-6-4 0-6 2-6 6 M7 21h10',
+ trust:'M3 12l5-5 4 3 4-3 5 5 M8 7v0 M7 13l4 4a2 2 0 0 0 3 0l5-5 M3 12l4 4',
+ tribe:'M12 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M5 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M19 14a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M6 21a6 6 0 0 1 12 0',
+ deep:'M12 3v12 M7 10l5 5 5-5 M4 20h16',
  connect:'M10 13a4 4 0 0 0 6 1l4-4a4 4 0 0 0-6-6l-2 2 M14 11a4 4 0 0 0-6-1l-4 4a4 4 0 0 0 6 6l2-2',
  family:'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6',
  work:'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2',
@@ -172,8 +180,9 @@ function topicCard(t){
  entry.append(body);return entry;
 }
 function inPersonBrowse(){
- const shortNames={meet:'Quick hellos',connect:'Stay in touch',family:'Family & school',work:'Work',chat:'Chats & calls',market:'Marketplace',awk:'Boundaries',help:'Help',travel:'Travel',style:'Compliments',service:'Small talk',direct:'Hard talks',business:'Clients & vendors'};
- const groups=Object.entries(groupNames).map(([key,label])=>({key,label,items:scenes.filter(s=>s.category===key)})).filter(g=>g.items.length);
+ const shortNames={meet:'Quick hellos',connect:'Stay in touch',family:'Family & school',work:'Work',chat:'Chats & calls',market:'Marketplace',awk:'Boundaries',help:'Help',travel:'Travel',style:'Compliments',service:'Small talk',direct:'Hard talks',business:'Clients & vendors',warm:'Be liked',friend:'Make friends',keep:'Keep friends',pinoy:'Suki & kanto',kin:'Family hearts',trust:'Staff & suki',tribe:'Your people',deep:'Go deeper'};
+ const heartKeys=['warm','friend','keep','pinoy','kin','trust','tribe','deep'];
+ const groups=Object.entries(groupNames).map(([key,label])=>({key,label,items:scenes.filter(s=>s.category===key)})).filter(g=>g.items.length).sort((x,y)=>heartKeys.includes(y.key)-heartKeys.includes(x.key));
  const region=el('div',null,'in-person-browse');
  const search=el('input',null,'search');
  search.type='search';search.value=query;search.placeholder='Search all scenarios…';search.setAttribute('aria-label','Search scenarios');
