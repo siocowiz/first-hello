@@ -43,6 +43,9 @@ p{margin:.35rem 0}
 @media (prefers-color-scheme:dark){:root[data-theme="system"] .brand-mark{background:var(--mango);color:#1E2A4A}}
 .icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--ink)}
 .icon-btn:active{background:var(--surface-2)}
+.lang-toggle{display:inline-flex;align-items:center;gap:2px;height:34px;padding:3px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);flex:none}
+.lang-toggle span{display:grid;place-items:center;min-width:32px;height:26px;padding:0 6px;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--dim)}
+.lang-toggle span.on{background:var(--ink);color:var(--bg)}
 
 /* bottom tab bar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
