@@ -371,7 +371,7 @@
     "label": "Seryoso at tipid sumagot",
     "lines": [
      ["You", "Hi po. Ang ganda po ng relo niyo, vintage po ba yan?"],
-     ["Them", "Oo. Seventies."],
+     ["Them", "Oo, seventies pa ’to."],
      ["You", "Ang linis pa po ng dial. Orihinal pa po lahat?"],
      ["Them", "Orihinal. Strap lang pinalitan ko."],
      ["You", "Bago lang po ako sa hobby, kaya nagtatanong-tanong muna."],
@@ -421,7 +421,7 @@
      ["You", "Sige po, gusto ko yun. Kailan po ulit yung susunod?"],
      ["Them", "Second Saturday ng buwan. Isasali kita sa GC, ha?"],
      ["You", "Opo, salamat po, Ate [name]. Ako na pong magbubuhat nitong mga kahon."],
-     ["Them", "Salamat, hijo. Ay, hija ba? Basta salamat, ang laking tulong mo!"]
+     ["Them", "Salamat, [name]. Ang laking tulong mo ngayon!"]
     ]
    },
    {
@@ -432,7 +432,7 @@
      ["You", "Opo, kaya ko po. Saan po dadalhin?"],
      ["Them", "Yung mga kahon sa labas, ipasok mo sa may stage."],
      ["You", "Sige po. Balik po ako pag tapos na."],
-     ["Them", "Salamat, salamat."],
+     ["Them", "Salamat, salamat ha."],
      ["You", "Tapos na po yung mga kahon. May iba pa po ba?"],
      ["Them", "Ang bilis mo ah. Pakitulungan na lang sila sa mga upuan."],
      ["You", "Opo. Ako nga po pala si [name]."],
@@ -519,7 +519,7 @@
    {
     "label": "Naging kakwentuhan sa event",
     "lines": [
-     ["You", "Hi po! Si [name] po ito, parent ni [child]. Kayo po yung nag-share ng reviewer sa GC, di ba? Salamat po dun."],
+     ["You", "Hi po! Si [name] po ito, parent ni [child]. Kayo po yung nag-share ng reviewer sa GC? Salamat po dun."],
      ["Them", "Ay oo! Ako si [name], mommy ni [child]. Ikaw pala yun, sa wakas nagkita rin."],
      ["You", "Opo! Ang laking tulong po nung reviewer. Pumasa si [child] sa long test."],
      ["Them", "Uy talaga? Buti naman! Ginawa ko lang yun kasi nahihirapan din anak ko."],

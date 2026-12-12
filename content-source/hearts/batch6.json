@@ -331,7 +331,7 @@
 ["You", "Hi po, [name]? Ako po si [name]. Salamat po sa oras."],
 ["Them", "Sige, upo ka. Fifteen minutes lang ako ha, may susunod pa akong meeting."],
 ["You", "Sige po, didiretsuhin ko na. Isang tanong lang po muna."],
-["Them", "Ano 'yon?"],
+["Them", "Sige, ano 'yon?"],
 ["You", "Ano po ang pinakamalaking sakit ng ulo n'yo ngayon sa ganitong serbisyo?"],
 ["Them", "Late lagi. Ayoko ng paasa sa delivery date."],
 ["You", "Malinaw po. Kaya ang ipapakita ko lang, kung paano namin tinutupad ang petsa."],
@@ -482,7 +482,7 @@
 ["You", "Hi [name], salamat po sa tiwala. Hindi ko po ito binabalewala."],
 ["Them", "Welcome. Basta on time ha."],
 ["You", "Opo, 'yon po ang una naming babantayan. Lunes, nine a.m., nandoon na kami."],
-["Them", "Okay, good."],
+["Them", "Okay, good 'yan."],
 ["You", "Ise-send ko po ang isang page na schedule mamayang hapon. Wala na pong ibang attachment."],
 ["Them", "Sige, salamat. Ayoko ng maraming babasahin."],
 ["You", "Gets po. Kung may gusto kayong baguhin, isang reply lang."],
@@ -615,7 +615,7 @@
 ["You", "May laban, okay 'yan. Kayo po, nakatulog ba kayo nung mga araw na 'yon?"],
 ["Them", "Hindi po, haha. Mas kabado pa ako kaysa sa kanya."],
 ["You", "Ganyan po talaga ang magulang. Ako, sa recital lang ng anak ko, pinagpawisan na."],
-["Them", "Haha, pareho lang po pala tayo, sir-ma'am man o guard."],
+["Them", "Haha, pareho lang po pala tayong mga magulang."],
 ["You", "Pareho po. Kailan lalabas ang resulta?"],
 ["Them", "Mga dalawang linggo pa po. Araw-araw na pong nagsisimba ang misis ko."],
 ["You", "Isasama ko po sa dasal. Ay, may dala po pala akong suman galing [place], para sa inyo ni Ate [name]."],
@@ -642,7 +642,7 @@
 ],
 "bad": [
 ["You", "Kuya! Ikaw ulit? Magkano ba ang sahod n'yo dito sa agency? Kasya ba 'yon sa pamilya?"],
-["Them", "Ah... sakto lang po, sir. Pinagkakasya po."],
+["Them", "Ah... sakto lang po. Pinagkakasya po."],
 ["You", "Grabe, ang liit siguro. Kawawa naman kayo. Buti ako, may sariling negosyo."]
 ],
 "why": "Ilang buwan na pero hindi mo pa rin alam ang pangalan niya, tapos sahod ang inusisa at kinaawaan mo pa.",
@@ -668,7 +668,7 @@
 ["You", "Sa driver po? Paano po 'yon nangyari?"],
 ["Them", "Siya ang nakakarinig ng totoong kuwento. Sabi niya, hindi ako nagpapasalamat. Puro mali ang nakikita ko."],
 ["You", "Aray. Parang ako po 'yan, sa totoo lang."],
-["Them", "Haha, lahat tayo dumaan diyan, iho't iha man. Ang ginawa ko, bawat Biyernes, isang tao, isang pasasalamat."],
+["Them", "Haha, lahat tayo dumaan diyan. Ang ginawa ko, bawat Biyernes, isang tao, isang pasasalamat."],
 ["You", "Isang tao kada Biyernes. Simple lang po pala, kaya ko 'yan."],
 ["Them", "Simple, pero kailangan totoo. Naaamoy ng tao ang bola."],
 ["You", "Tatandaan ko po. Kayo po, ilang taon bago n'yo natutunan 'yan?"],
@@ -692,7 +692,7 @@
 ]}
 ],
 "bad": [
-["You", "Sir, paano po ba kayo yumaman? Magkano na po ba ang kita n'yo sa isang buwan?"],
+["You", "Paano po ba kayo yumaman? Magkano na po ba ang kita n'yo sa isang buwan?"],
 ["Them", "Ah, mahabang kuwento 'yan. Sipag lang at tiyaga."],
 ["You", "Ay, alam ko na po 'yan. Ako nga po, may naisip na mas mabilis. Baka gusto n'yong mag-invest?"]
 ],
