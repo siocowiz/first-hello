@@ -1,0 +1,838 @@
+[
+ {
+  "id": "dsmalltoreal",
+  "category": "deep",
+  "icon": "🌱",
+  "name": "From small talk to real talk",
+  "caption": "After the usual traffic and weather lines",
+  "heart": "Asking what they are excited about lets them talk about something they actually care about, and people remember who asked.",
+  "exit": "Sige, balitaan mo ’ko pag natuloy yan ha. Gusto ko marinig.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Nag-open up sila",
+    "lines": [
+     ["You", "Grabe yung traffic kanina no. Buti nakaabot ka."],
+     ["Them", "Oo nga e, isang oras sa EDSA. Sanay na."],
+     ["You", "Haha same. Uy, iba naman. Ano’ng pinagkakaabalahan mo lately na excited ka?"],
+     ["Them", "Hmm. Actually nag-start ako mag-bake. Sourdough, kahit palpak pa."],
+     ["You", "Uy seryoso? Paano ka napasok diyan?"],
+     ["Them", "Napanood ko lang sa YouTube tapos na-hook. Yung starter ko may pangalan na."],
+     ["You", "Haha ano’ng pangalan?"],
+     ["Them", "Si Doughbert. Wag kang tatawa."],
+     ["You", "Tumawa na ’ko, sorry. Ako naman, nag-aaral mag-gitara ulit. Tatlong chords pa lang."],
+     ["Them", "Uy okay yan! Ano’ng unang kanta mo?"],
+     ["You", "Yung pinakamadali lang. Naririndi na nga yung anak ko haha."],
+     ["Them", "Haha ganyan talaga sa umpisa. Ay, tinatawag na ’ko dun."],
+     ["You", "Sige sige. Pag may success na si Doughbert, pa-picture ha."],
+     ["Them", "Deal! Send ko sa ’yo. Ikaw din, video ng tatlong chords."],
+     ["You", "Haha sige, usapan yan. Ingat, [name]!"]
+    ]
+   },
+   {
+    "label": "Wala silang maisip",
+    "lines": [
+     ["You", "Ang init kanina no, parang April ulit."],
+     ["Them", "Oo nga. Nakakapagod."],
+     ["You", "Uy, random lang. May pinagkakaabalahan ka ba lately na excited ka?"],
+     ["Them", "Ha? Wala naman. Trabaho, bahay, tulog. Ganun lang."],
+     ["You", "Gets, ganyan din ako most weeks. Ano’ng pampahinga mo pag-uwi?"],
+     ["Them", "Nood lang. May sinusundan akong series ngayon."],
+     ["You", "Ano yun? Naghahanap din ako ng bago e."],
+     ["Them", "Yung K-drama na tungkol sa mga doktor. Maganda, hindi mabigat."],
+     ["You", "Sige, try ko yan. Kailangan ko ng hindi mabigat haha."],
+     ["Them", "Haha oo, pang-tulog pero maganda. Sige, una na ’ko ha."],
+     ["You", "Sige. Sabihin ko sa ’yo pag naka-episode two na ’ko."],
+     ["Them", "Sige, kwento mo. Bye!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "So ano’ng passion mo sa buhay? Ano’ng five-year plan mo?"],
+   ["Them", "Ha? Ewan ko... trabaho lang."],
+   ["You", "Dapat meron ka. Ako kasi, may tatlo akong goals ngayong taon."]
+  ],
+  "why": "Masyadong mabigat at parang interview yung tanong, tapos ginawa mo pang tungkol sa ’yo.",
+  "repair": "Ay sorry, ang bigat ng tanong ko haha. Simple lang: ano’ng nagpapasaya sa ’yo this week?"
+ },
+ {
+  "id": "dlittletrue",
+  "category": "deep",
+  "icon": "🫣",
+  "name": "Share one honest, small thing",
+  "caption": "Going past “okay lang” with a friend",
+  "heart": "One small true admission tells them they can be real with you too, without handing them your whole burden.",
+  "exit": "Salamat sa pakikinig ha. Gumaan nang konti. Kape ulit next week?",
+  "text": false,
+  "branches": [
+   {
+    "label": "Nag-share din sila",
+    "lines": [
+     ["Them", "Kamusta ka naman? Mukhang busy ka lagi."],
+     ["You", "Okay naman. Actually, medyo kabado ako lately sa negosyo. Hindi ko lang pinapahalata."],
+     ["Them", "Uy, bakit? May nangyari?"],
+     ["You", "Wala namang malaki. Mabagal lang yung buwan, tapos ako yung nag-o-overthink."],
+     ["Them", "Naku, ako rin ganyan nung nakaraan. Akala ko ako lang."],
+     ["You", "Talaga? Ikaw na laging kalmado?"],
+     ["Them", "Haha itsura lang yan. Gabi-gabi akong nagko-compute sa utak."],
+     ["You", "Same! Alas dos ng madaling araw, calculator sa cellphone."],
+     ["Them", "Haha grabe, tayo pala yun. Ano’ng ginagawa mo pag ganun?"],
+     ["You", "Naglalakad lang sa umaga. Hindi solusyon, pero nakakatulong."],
+     ["Them", "Subukan ko nga yan. Uy, kailangan ko nang bumalik."],
+     ["You", "Sige. Salamat ha, gumaan nang konti na nasabi ko."],
+     ["Them", "Ako rin. Usap tayo ulit, wag na natin hintaying bumigat."],
+     ["You", "Sige, kape next week. Ako magme-message."]
+    ]
+   },
+   {
+    "label": "Medyo nailang sila",
+    "lines": [
+     ["Them", "Kamusta? Okay ka lang?"],
+     ["You", "Okay naman. Medyo kabado lang ako lately sa negosyo, pero kaya naman."],
+     ["Them", "Ah. Ganun ba. Okay lang yan."],
+     ["You", "Oo, lilipas din. Sinabi ko lang kasi tinanong mo haha."],
+     ["Them", "Haha oo nga. Mahirap talaga ngayon."],
+     ["You", "Totoo. Ikaw, kamusta yung bagong puwesto niyo?"],
+     ["Them", "Ayun, inaayos pa. Yung kisame may tulo pa rin."],
+     ["You", "Naku, yan na naman? Nahanap niyo na ba kung saan galing?"],
+     ["Them", "Hindi pa. Babalik daw yung gumawa sa Sabado."],
+     ["You", "Sana maayos na. Balitaan mo ’ko kung okay yung gumawa, kailangan ko rin."],
+     ["Them", "Sige, sabihin ko. Una na ’ko ha."],
+     ["You", "Sige, ingat. Salamat sa kamusta."]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Hay naku, ang dami kong problema. Utang, yung staff ko, yung asawa ko, pati tulog ko..."],
+   ["Them", "Ah... ganun ba. Grabe naman."],
+   ["You", "Hindi pa yan lahat. Nung isang linggo kasi, ganito yung nangyari..."]
+  ],
+  "why": "Binuhos lahat nang sabay-sabay kaya nabigatan sila at hindi na alam ang isasagot.",
+  "repair": "Sorry, napadami ako. Ang totoo lang, pagod ako this week. Ikaw naman, kamusta ka?"
+ },
+ {
+  "id": "dadviceorlisten",
+  "category": "deep",
+  "icon": "👂",
+  "name": "They tell you a real problem",
+  "caption": "Someone opens up about something heavy",
+  "heart": "Asking whether they want advice or just a listener shows you care about what they need, not about sounding wise.",
+  "exit": "Salamat sa tiwala ha. Kumustahin kita sa Friday, okay lang?",
+  "text": false,
+  "branches": [
+   {
+    "label": "Makikinig lang",
+    "lines": [
+     ["Them", "Sorry ha, wala ako sa mood. Na-confine kasi si Papa kagabi."],
+     ["You", "Naku. Kamusta siya ngayon?"],
+     ["Them", "Stable naman daw. Pero ako yung nagbabantay kasi ako lang malapit."],
+     ["You", "Ang bigat nun. Gusto mo ba ng advice, o makikinig lang ako?"],
+     ["Them", "Makinig ka na lang muna. Pagod na ’ko sa mga payo."],
+     ["You", "Sige. Kwento mo lang, nandito ako."],
+     ["Them", "Ang hirap kasi, yung mga kapatid ko puro text lang. Ako lahat."],
+     ["You", "Ikaw lahat. Pati siguro yung mga papeles at bayarin?"],
+     ["Them", "Oo! Yun nga e. Tapos may trabaho pa ’ko bukas."],
+     ["You", "Nakakapagod talaga yan. Kumain ka na ba man lang?"],
+     ["Them", "Hindi pa nga e. Haha ngayon ko lang naisip."],
+     ["You", "Tara, bili tayo kahit lugaw diyan sa baba. Libre ko."],
+     ["Them", "Sige. Salamat ha, kailangan ko lang pala magsalita."],
+     ["You", "Anytime. Message kita bukas, kumustahin ko si Papa mo."],
+     ["Them", "Sige, salamat talaga, [name]."]
+    ]
+   },
+   {
+    "label": "Humingi ng payo",
+    "lines": [
+     ["Them", "Uy, pwede magtanong? Yung staff ko kasi, gusto nang umalis. Hindi ko alam gagawin."],
+     ["You", "Naku. Gusto mo ba ng advice, o makikinig lang muna ako?"],
+     ["Them", "Advice sana. Dumaan ka na dito di ba?"],
+     ["You", "Oo, dalawang beses. Pero una, bakit daw siya aalis?"],
+     ["Them", "Hindi niya sinabi nang diretso. Parang pagod lang."],
+     ["You", "Sa akin dati, tinanong ko muna bago ako nag-offer ng kahit ano."],
+     ["Them", "Ano’ng tinanong mo?"],
+     ["You", "Kung ano’ng isang bagay na babaguhin niya sa trabaho. Yun lang."],
+     ["Them", "Hmm. Hindi ko naisip yun. Akala ko dagdag sweldo agad."],
+     ["You", "Baka yun nga, baka hindi. Ikaw pa rin mas nakakakilala sa kanya."],
+     ["Them", "Sige, kausapin ko bukas. Kinakabahan ako haha."],
+     ["You", "Normal yan. Balitaan mo ’ko kung ano’ng sinabi niya ha."],
+     ["Them", "Oo, message kita. Salamat, [name]!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Ay dapat ganito gawin mo: kausapin mo mga kapatid mo, hatiin niyo yung gastos."],
+   ["Them", "Oo... alam ko naman yun."],
+   ["You", "Tsaka dapat may HMO na kayo dati pa. Yan yung mali niyo e."]
+  ],
+  "why": "Nag-payo agad at naninisi pa, e gusto lang nilang may makinig.",
+  "repair": "Sorry, nag-payo agad ako. Kwento mo muna, makikinig ako."
+ },
+ {
+  "id": "ddisagreefriends",
+  "category": "deep",
+  "icon": "⚖️",
+  "name": "Disagree and stay friends",
+  "caption": "A friendly debate that could turn sour",
+  "heart": "Naming what makes sense in their view before giving yours shows the friendship matters more to you than winning.",
+  "exit": "Hindi tayo pareho dito pero okay lang. Lunch pa rin sa Friday ha?",
+  "text": false,
+  "branches": [
+   {
+    "label": "Naging magandang usapan",
+    "lines": [
+     ["Them", "Ako, never akong magha-hire ng kaibigan. Sira agad ang friendship diyan."],
+     ["You", "Hmm, iba ako diyan e. Pero gets ko kung saan ka galing."],
+     ["Them", "Ha? Nag-hire ka ng kaibigan?"],
+     ["You", "Oo, dalawa. Yung isa okay, yung isa... medyo masakit sa ulo haha."],
+     ["Them", "O di ba! Yan yung sinasabi ko."],
+     ["You", "May point ka dun. Ang natutunan ko lang, dapat malinaw ang usapan sa umpisa."],
+     ["Them", "Paano mo ginawa? Hindi ba awkward?"],
+     ["You", "Awkward sobra. Sinulat namin lahat, pati kung paano kami maghihiwalay kung sakali."],
+     ["Them", "Hmm. Hindi ko naisip yun. Pero ayoko pa rin haha."],
+     ["You", "Haha okay lang. Hindi naman kailangang pareho tayo."],
+     ["Them", "Buti ikaw, hindi napipikon pag kinokontra."],
+     ["You", "Napipikon din, tinatago ko lang haha. Bakit mo pala naisip yan, may nag-a-apply?"],
+     ["Them", "Oo, pinsan ng kaibigan ko. Kwento ko sa ’yo next time, mahaba."],
+     ["You", "Sige, gusto ko marinig yan. Lunch sa Friday?"],
+     ["Them", "Game. Kita tayo!"]
+    ]
+   },
+   {
+    "label": "Uminit, pinalamig mo",
+    "lines": [
+     ["Them", "Mali talaga yan. Lahat ng nag-hire ng kaibigan, nagsisi."],
+     ["You", "Hmm, hindi ganun yung naging experience ko. Pero rinig kita."],
+     ["Them", "Maniwala ka sa ’kin, darating din yan sa ’yo."],
+     ["You", "Baka nga. Ikaw, may nangyari ba sa ’yo dati kaya ganyan?"],
+     ["Them", "Oo. Yung best friend ko dati, hanggang ngayon hindi kami nag-uusap."],
+     ["You", "Ay. Sorry, hindi ko alam. Mabigat pala yan para sa ’yo."],
+     ["Them", "Oo e. Kaya mainit ako sa topic na yan."],
+     ["You", "Gets ko na ngayon. Hindi na kita kokontrahin diyan."],
+     ["Them", "Haha sorry, napalakas ata boses ko."],
+     ["You", "Okay lang. Mas gusto ko yung honest ka sa ’kin."],
+     ["Them", "Salamat. Sige, balik na ’ko sa table namin."],
+     ["You", "Sige. Laro pa rin tayo sa Sabado ha?"],
+     ["Them", "Oo naman. Kita tayo!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Mali ka diyan. Hindi ganyan ang totoong negosyante mag-isip."],
+   ["Them", "Okay... opinyon ko lang naman yun."],
+   ["You", "E mali nga e. Basahin mo kasi muna bago ka magsalita."]
+  ],
+  "why": "Inatake yung tao, hindi yung idea, kaya napahiya sila at tumahimik na lang.",
+  "repair": "Sorry, ang yabang ng dating ko. Iba lang experience ko, pero gusto kong marinig yung sa ’yo."
+ },
+ {
+  "id": "dnextdayrepair",
+  "category": "deep",
+  "icon": "🩹",
+  "name": "You realize it later",
+  "caption": "They went quiet after something you said",
+  "heart": "Coming back the next day without being asked shows you think about how your words land on them.",
+  "exit": "Salamat sa pag-intindi. Hindi na mauulit. Kita tayo sa Sabado?",
+  "text": true,
+  "branches": [
+   {
+    "label": "Tinanggap agad",
+    "lines": [
+     ["You", "Uy [name], naisip ko kagabi yung sinabi ko tungkol sa presyo ng cupcakes mo. Sorry dun."],
+     ["Them", "Ay haha. Akala ko hindi mo napansin."],
+     ["You", "Napansin ko na tumahimik ka. Mali yung pagkasabi ko na mahal."],
+     ["Them", "Medyo tumama nga e. Ang tagal ko kasing kinompute yun."],
+     ["You", "Kaya nga. Hindi ko alam yung gastos mo tapos nag-comment ako."],
+     ["Them", "Okay lang. Salamat at sinabi mo, hindi ko inexpect."],
+     ["You", "Ang totoo, masarap siya. Naubos ng mga bata bago pa ’ko nakatikim ng pangalawa."],
+     ["Them", "Haha talaga? Alin yung nagustuhan nila?"],
+     ["You", "Yung ube. Si [child], dalawa agad."],
+     ["Them", "Uy yun yung bago ko! Buti naman."],
+     ["You", "Pwede ba ’ko mag-order ng isang box para sa Sabado?"],
+     ["Them", "Oo naman! Hindi mo kailangang bumawi ha."],
+     ["You", "Hindi bawi yan, gusto ko talaga. Message ko sa ’yo yung details."],
+     ["Them", "Sige, salamat ulit. Ingat!"]
+    ]
+   },
+   {
+    "label": "Malamig pa sila",
+    "lines": [
+     ["You", "Uy [name], naisip ko kagabi yung sinabi ko tungkol sa presyo ng cupcakes mo. Sorry dun."],
+     ["Them", "Okay lang yun."],
+     ["You", "Hindi okay yung pagkasabi ko. Hindi ko alam yung pinaghirapan mo dun."],
+     ["Them", "Oo. Medyo nakakainis lang kasi sa harap pa ng iba."],
+     ["You", "Tama ka. Dapat hindi ko sinabi, lalo na dun."],
+     ["Them", "Sige. Salamat sa pagsabi."],
+     ["You", "Hindi ko hinihinging okay na agad. Gusto ko lang malaman mong mali ako."],
+     ["Them", "Okay. Kailangan ko lang ng konting panahon."],
+     ["You", "Sige, walang problema. Nandito lang ako."],
+     ["Them", "Sige. Usap na lang tayo next time."],
+     ["You", "Sige, [name]. Ingat ka."]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Uy galit ka ba? Biro lang naman yun kahapon, ang sensitive mo naman."],
+   ["Them", "Hindi ako galit."],
+   ["You", "O yun naman pala e. Akala ko kung ano na, wala lang pala."]
+  ],
+  "why": "Pinasa mo sa kanila yung sisi at hindi mo inako yung nasabi mo.",
+  "repair": "Mali yung dating nun. Sorry sa sinabi ko kahapon, ako yung may mali, hindi ikaw."
+ },
+ {
+  "id": "dhonestfeedback",
+  "category": "deep",
+  "icon": "🪞",
+  "name": "A friend tells you the truth",
+  "caption": "Honest criticism you did not ask for",
+  "heart": "Thanking them and asking for an example makes it safe to be honest with you, and that is how friends get close.",
+  "exit": "Salamat sa pagsabi ha, hindi madali yun. Pag ginawa ko ulit, kalabitin mo ’ko.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Tinanggap mo nang maayos",
+    "lines": [
+     ["Them", "Pwede bang maging honest? Wag ka sanang ma-offend."],
+     ["You", "Sige lang. Mas gusto ko nang sa ’yo manggaling."],
+     ["Them", "Minsan kasi pag nagkukuwento ako, tinatapos mo yung sentence ko."],
+     ["You", "Ay. Aray, pero salamat. Kailan ko huling ginawa?"],
+     ["Them", "Kanina lang, nung kinukuwento ko yung trip. Tatlong beses."],
+     ["You", "Naku, hindi ko napansin. Excited lang ako pero hindi excuse yun."],
+     ["Them", "Alam ko namang hindi mo sinasadya. Kaya ko nga sinabi."],
+     ["You", "Buti sinabi mo. Yung iba siguro tumatahimik na lang."],
+     ["Them", "Haha oo. Ako hindi, mahal kita e."],
+     ["You", "Sige, deal tayo. Pag ginawa ko ulit, kalabitin mo ’ko."],
+     ["Them", "Haha sige, may signal tayo."],
+     ["You", "O, ituloy mo yung trip. Hindi ako sisingit, promise."],
+     ["Them", "Haha sige. So ayun, pagdating namin sa [place]..."]
+    ]
+   },
+   {
+    "label": "Nasaktan ka pero kalmado",
+    "lines": [
+     ["Them", "Sasabihin ko lang ha. Parang lagi kang late mag-reply, tapos biglang cancel."],
+     ["You", "Ah. Sandali, iniisip ko lang. Medyo masakit pero baka totoo."],
+     ["Them", "Sorry, hindi ko gustong saktan ka."],
+     ["You", "Hindi, okay lang. Yung nung Sabado ba yung tinutukoy mo?"],
+     ["Them", "Oo. Naghintay kasi kami ng isang oras bago ka nag-message."],
+     ["You", "Tama ka. Dapat nagsabi ako nang maaga. Sorry dun."],
+     ["Them", "Okay na yun. Gusto ko lang malaman mo."],
+     ["You", "Salamat sa pagsabi. Kailangan ko pa siyang pag-isipan, pero narinig kita."],
+     ["Them", "Sige. Hindi naman ako galit ha."],
+     ["You", "Alam ko. Next time, magsasabi ako isang araw bago."],
+     ["Them", "Sige, okay na ’ko dun. Una na ’ko."],
+     ["You", "Sige, ingat. Message kita bago mag-Friday tungkol sa laro."]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Ha? Ikaw nga e, lagi kang nagce-cellphone pag kausap ako."],
+   ["Them", "Okay... hindi naman yun yung pinag-uusapan."],
+   ["You", "E kung magsasabihan na rin lang tayo ng mali, di ba?"]
+  ],
+  "why": "Gumanti agad imbes na makinig, kaya hindi na sila magiging honest ulit sa ’yo.",
+  "repair": "Sorry, nag-defend agad ako. Ulitin mo, makikinig na ’ko nang maayos."
+ },
+ {
+  "id": "dwarmno",
+  "category": "deep",
+  "icon": "🙅",
+  "name": "Say no to a friend warmly",
+  "caption": "They ask for your whole Sunday",
+  "heart": "A clear no with a real, smaller yes shows you respect them enough not to give a fake maybe.",
+  "exit": "Sorry talaga sa Linggo ha. Sabado ng umaga, akin yung mga kahon.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Naintindihan nila",
+    "lines": [
+     ["Them", "Uy, lilipat kami sa Linggo. Pwede ka bang tumulong buong araw?"],
+     ["You", "Uy, lipat na pala kayo! Hindi ako pwede sa Linggo, [name]. Araw namin ng mga bata yun."],
+     ["Them", "Ay ganun. Sayang, kulang kami sa tao e."],
+     ["You", "Alam ko, mabigat ang lipat-bahay. Pwede ako Sabado ng umaga, mga dalawang oras."],
+     ["Them", "Talaga? Pwede na yun! Mag-iimpake pa lang kami nun."],
+     ["You", "Sakto. Magaling ako sa kahon at tape, mahina sa buhat haha."],
+     ["Them", "Haha okay lang, madami kaming kahon."],
+     ["You", "Ilang kwarto ba yung iimpakihin?"],
+     ["Them", "Dalawa pa. Yung kusina yung pinakamagulo."],
+     ["You", "Sige, kusina ako. Dadalhin ko yung mga lumang dyaryo namin pambalot."],
+     ["Them", "Uy salamat! Kailangan namin yun."],
+     ["You", "Alas otso okay na? Dala rin ako ng pandesal."],
+     ["Them", "Perfect. Salamat talaga ha, kahit hindi ka pwede Linggo."],
+     ["You", "Wala yun. Kita tayo Sabado!"]
+    ]
+   },
+   {
+    "label": "Nagtampo nang konti",
+    "lines": [
+     ["Them", "Uy, lilipat kami sa Linggo. Tulong ka naman, buong araw sana."],
+     ["You", "Hindi ako pwede sa Linggo, [name]. Araw namin ng pamilya yun."],
+     ["Them", "Isang araw lang naman e. Minsan lang ako humingi."],
+     ["You", "Alam ko, kaya nga ayokong mag-oo tapos hindi sumipot."],
+     ["Them", "Hmm. Sige, okay lang."],
+     ["You", "Pwede ako Sabado ng umaga kung makakatulong sa pag-iimpake."],
+     ["Them", "Tignan ko. Baka okay na kami nun."],
+     ["You", "Sige. Kung hindi, padala ako ng meryenda sa Linggo para sa mga tutulong."],
+     ["Them", "Haha sige, yun tatanggapin ko."],
+     ["You", "Pancit o pizza? Ikaw mamili."],
+     ["Them", "Pancit, mas madami. Sige, salamat ha."],
+     ["You", "Sige. Message mo sa ’kin yung bagong address."],
+     ["Them", "Sige, send ko mamaya. Bye!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Ahh... tignan ko ha. Baka pwede, baka hindi. Sabihan kita."],
+   ["Them", "Sige, asahan kita ha? Kulang kami sa tao."],
+   ["You", "Oo sige, try ko talaga. Bahala na."]
+  ],
+  "why": "Malabong maybe ang sagot kaya umasa sila, tapos mas masakit pag hindi ka sumipot.",
+  "repair": "Uy, dapat nilinaw ko agad: hindi ako pwede sa Linggo. Pero pwede ako Sabado ng umaga."
+ },
+ {
+  "id": "dteasedgroup",
+  "category": "deep",
+  "icon": "😄",
+  "name": "Teased in front of the group",
+  "caption": "Barkada asaran, and it is your turn",
+  "heart": "Laughing at yourself first and teasing back softly shows you are safe to joke with, and people relax around that.",
+  "exit": "Sige, tawa lang kayo. Next week, ako naman ang mang-aasar. Ingat kayo!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Sinakyan mo",
+    "lines": [
+     ["Them", "Uy eto na si [name], yung natalo ng bata sa badminton!"],
+     ["You", "Haha totoo yan. Grade six, pinaiyak ako."],
+     ["Them", "Haha! Ilan ba score?"],
+     ["You", "Wag na nating pag-usapan. Sabihin na lang nating mabilis natapos."],
+     ["Them", "Grabe ka, may video ako nun!"],
+     ["You", "Ay wag! Magkano para mabura yan?"],
+     ["Them", "Haha isang milk tea."],
+     ["You", "Deal. Pero ikaw, [name], sino yung nag-serve sa sariling paa last week?"],
+     ["Them", "Uy! Isang beses lang yun!"],
+     ["You", "Haha biro lang. Mas magaling ka pa rin sa ’kin, malayo."],
+     ["Them", "Haha buti alam mo. Laro tayo ulit, doubles tayo."],
+     ["You", "Sige, basta hindi yung bata ang kalaban."],
+     ["Them", "Haha sige. Martes, alas siyete?"],
+     ["You", "Game. Dala ko yung milk tea mo."]
+    ]
+   },
+   {
+    "label": "Sumobra na sila",
+    "lines": [
+     ["Them", "Si [name] talaga, laging tahimik. Parang walang alam sa mundo haha."],
+     ["You", "Haha nakikinig lang ako. May quiz ba mamaya?"],
+     ["Them", "Baka naman kasi wala ka talagang masabi."],
+     ["You", "Haha okay, medyo masakit na yan ha. Tama na yung isa."],
+     ["Them", "Uy joke lang, pikon ka naman."],
+     ["You", "Hindi pikon. Sinasabi ko lang habang natatawa pa ’ko."],
+     ["Them", "Haha sige sige, sorry. Sumobra nga."],
+     ["You", "Okay na yun. O, ikaw na magkuwento, ano’ng nangyari sa [place]?"],
+     ["Them", "Ay oo! Na-flat-an kami sa gitna ng expressway."],
+     ["You", "Naku. Sino’ng nagpalit ng gulong?"],
+     ["Them", "Ako! Unang beses ko. Mahabang kwento."],
+     ["You", "Sige, yan ang gusto kong marinig. Kuha lang ako ng tubig."],
+     ["Them", "Sige, hintayin kita. Bilisan mo!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "E ikaw nga, ang taba mo na, hindi ka na nga makatakbo sa court."],
+   ["Them", "Uy... grabe ka naman."],
+   ["You", "O bakit, nang-aasar ka di ba? Pikon ka pala e."]
+  ],
+  "why": "Gumanti gamit ang personal na bagay tulad ng katawan, kaya naging insulto na at hindi na asaran.",
+  "repair": "Sorry, sumobra ako dun. Hindi ko dapat sinabi yun. Biro ko lang sana yung sa laro."
+ },
+ {
+  "id": "dquietone",
+  "category": "deep",
+  "icon": "🤫",
+  "name": "The quiet one in a loud group",
+  "caption": "Everyone talks fast, you mostly listen",
+  "heart": "One well-timed question to a specific person shows you were truly listening, which counts more than talking a lot.",
+  "exit": "Ang saya ng kwentuhan niyo. Una na ’ko ha, pero tuloy niyo sa GC yung plano.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Napansin yung tanong mo",
+    "lines": [
+     ["Them", "Tapos ayun, nag-resign ako on the spot! Wala nang paalam!"],
+     ["You", "Teka [name], balik tayo. Sabi mo kanina may plano ka na bago ka nag-resign?"],
+     ["Them", "Uy, nakinig ka pala! Oo, yung online shop ko."],
+     ["You", "Yun nga. Ano’ng binebenta mo?"],
+     ["Them", "Mga halaman. Nagsimula lang sa balcony namin."],
+     ["You", "Kaya pala ang ganda ng background mo sa video call."],
+     ["Them", "Haha napansin mo yun? Wala pang nagsabi nun."],
+     ["You", "Tahimik lang ako pero nakatingin ako sa mga halaman haha."],
+     ["Them", "Haha ikaw talaga. Ikaw, may tanim ka?"],
+     ["You", "Isang basil. Buhay pa, himala."],
+     ["Them", "Bigyan kita ng madaling alagaan. Yung hindi namamatay."],
+     ["You", "Sige, yun ang kailangan ko. Magkano?"],
+     ["Them", "Libre na, basta kwento mo kung buhay pa after a month."],
+     ["You", "Deal. Message kita, may picture pa."],
+     ["Them", "Sige! O, sino pa may gusto ng halaman dito?"]
+    ]
+   },
+   {
+    "label": "Natabunan ka",
+    "lines": [
+     ["You", "Uy, yung sinabi mo kanina tungkol sa..."],
+     ["Them", "Ay teka teka, may naalala ako! Yung nangyari sa Tagaytay!"],
+     ["You", "Haha sige, ituloy mo muna yan."],
+     ["Them", "Grabe yun, naubusan kami ng gas sa paakyat!"],
+     ["You", "Naku. Paano kayo nakababa?"],
+     ["Them", "Tinulak namin! Limang tao! Ay sorry, may sasabihin ka kanina?"],
+     ["You", "Wala, maliit lang. Tatanong ko lang kung natuloy yung online shop mo."],
+     ["Them", "Ay oo! Natuloy. Kwento ko sa ’yo mamaya, maingay dito."],
+     ["You", "Sige, mamaya. Gusto ko talagang marinig yun."],
+     ["Them", "Sige. Buti naalala mo yun ha."],
+     ["You", "Oo naman. Kuha lang ako ng inumin, gusto mo?"],
+     ["Them", "Sige, iced tea. Salamat, [name]!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Ah. Oo. Hehe."],
+   ["Them", "Uy [name], ang tahimik mo. Okay ka lang? Bored ka ba?"],
+   ["You", "Hindi. Wala lang. Ganito lang talaga ako. Sige lang kayo."]
+  ],
+  "why": "Walang binigay kahit isang reaksyon kaya inakala nilang ayaw mong nandun.",
+  "repair": "Sorry, tahimik lang ako pero nag-e-enjoy ako. Uy, ano nga ulit nangyari dun sa kwento mo kanina?"
+ },
+ {
+  "id": "doneupper",
+  "category": "deep",
+  "icon": "🏔️",
+  "name": "Someone keeps one-upping you",
+  "caption": "Every story you tell, theirs is bigger",
+  "heart": "Letting them have the bigger story costs you nothing, and the person who does not compete is the one people feel easy around.",
+  "exit": "Ang dami mo palang napuntahan. Sige, una na ’ko. Send mo yung pangalan ng resort ha.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Binigyan mo ng entablado",
+    "lines": [
+     ["You", "Galing kaming Baguio nung weekend. Ang lamig, ang sarap."],
+     ["Them", "Baguio? Kami Sagada, mas malamig dun. Tsaka mas tahimik."],
+     ["You", "Uy Sagada! Hindi pa ’ko nakakarating dun. Ilang oras ang biyahe?"],
+     ["Them", "Labindalawa. Pero sulit, lalo na yung sunrise."],
+     ["You", "Gumising kayo nang madaling araw para dun?"],
+     ["Them", "Alas tres! Yung anak ko, tulog pa habang naglalakad haha."],
+     ["You", "Haha kawawa naman. Ilang taon na siya?"],
+     ["Them", "Walo. Pero siya pa yung unang nakaakyat."],
+     ["You", "Galing. Yung sa ’kin, sa strawberry farm pa lang pagod na."],
+     ["Them", "Haha ganyan din yung bunso ko dati. Kayo, saan kayo nag-stay sa Baguio?"],
+     ["You", "Sa maliit na transient lang. May fireplace, yun ang highlight."],
+     ["Them", "Uy gusto ko yan. Pa-send naman ng pangalan."],
+     ["You", "Sige, message ko sa ’yo mamaya. Ikaw, send mo yung sa Sagada."],
+     ["Them", "Sige, palitan tayo. Una na ’ko, [name]!"],
+     ["You", "Sige, ingat ka!"]
+    ]
+   },
+   {
+    "label": "Tuloy-tuloy pa rin sila",
+    "lines": [
+     ["You", "Nakabili na kami ng second-hand na kotse sa wakas."],
+     ["Them", "Ay kami brand new, last month lang. Top of the line pa."],
+     ["You", "Uy congrats! Ano’ng pinakagusto mo dun?"],
+     ["Them", "Yung camera sa paligid. Yung luma namin wala nun."],
+     ["You", "Malaking tulong yun sa parking. Ako, salamin at dasal pa rin haha."],
+     ["Them", "Haha. Dapat kasi brand new na kinuha mo, mas tipid in the long run."],
+     ["You", "Baka nga. Ito muna yung kasya sa ’min ngayon, masaya na kami."],
+     ["Them", "Sabagay. Kami rin dati nagsimula sa luma."],
+     ["You", "O di ba. Lahat tayo dumaan dun."],
+     ["Them", "Oo nga. Sige, sunduin ko pa yung anak ko."],
+     ["You", "Sige. Enjoy sa bagong kotse ha, ingat sa parking."],
+     ["Them", "Haha salamat. Bye, [name]!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "E kami nga nakapag-Japan na, dalawang beses pa. Mas malamig dun kaysa Sagada."],
+   ["Them", "Ah talaga. Kami Korea naman nung December, business class pa."],
+   ["You", "Business class lang? Yung pinsan ko first class, sinama pa ’ko."]
+  ],
+  "why": "Sinabayan mo yung payabangan kaya naging contest, at walang nakinig sa kahit sino.",
+  "repair": "Haha teka, nagpapayabangan na tayo. Kwento mo na lang yung Sagada, gusto ko talagang malaman."
+ },
+ {
+  "id": "dcoldcheckin",
+  "category": "deep",
+  "icon": "🧊",
+  "name": "They seem cold to you",
+  "caption": "Short replies lately, and you are overthinking",
+  "heart": "Checking in gently instead of assuming gives them room to answer honestly and shows the friendship is worth one awkward minute.",
+  "exit": "Sige, salamat sa pagsabi. Nandito lang ako ha. Kape pag gumaan na?",
+  "text": true,
+  "branches": [
+   {
+    "label": "Wala pala sa ’yo",
+    "lines": [
+     ["You", "Uy [name], kamusta ka? Parang ang tahimik mo lately, gusto ko lang i-check."],
+     ["Them", "Ay. Halata pala. Sorry ha."],
+     ["You", "Hindi, walang sorry. May nasabi ba akong mali? Sabihin mo lang."],
+     ["Them", "Wala, hindi ikaw. Si Mama kasi, may inaasikaso kami sa ospital."],
+     ["You", "Naku. Kamusta siya?"],
+     ["Them", "Okay naman na. Naghihintay lang kami ng resulta sa Huwebes."],
+     ["You", "Ang hirap ng naghihintay. Kaya pala."],
+     ["Them", "Oo e. Wala akong gana sumagot kahit kanino."],
+     ["You", "Gets na gets. Hindi mo kailangang mag-reply sa ’kin, okay lang."],
+     ["Them", "Salamat. Akala ko nga iniisip mo nang suplado ako."],
+     ["You", "Medyo nag-overthink ako, aaminin ko haha. Kaya nagtanong na lang."],
+     ["Them", "Haha buti nagtanong ka. Balitaan kita sa Huwebes."],
+     ["You", "Sige. Kung kailangan mo ng sundo o kahit ano, sabihin mo."],
+     ["Them", "Sige, salamat talaga, [name]."]
+    ]
+   },
+   {
+    "label": "May tampo pala",
+    "lines": [
+     ["You", "Uy [name], kamusta? Parang may iba lately. May nagawa ba ’ko?"],
+     ["Them", "Hmm. Sa totoo lang, oo, konti."],
+     ["You", "Sige, sabihin mo. Gusto kong malaman."],
+     ["Them", "Nung birthday ko kasi, hindi ka man lang nag-message."],
+     ["You", "Ay. Oo nga. Nakalimutan ko talaga, walang excuse."],
+     ["Them", "Maliit lang naman. Pero nagtampo ako."],
+     ["You", "Hindi maliit yun. Sorry, [name]. Dapat naalala ko."],
+     ["Them", "Okay na. Buti nagtanong ka kaysa nagkaiwasan tayo."],
+     ["You", "Kaya nga. Pwede ba ’kong bumawi? Lunch, libre ko, kahit late na."],
+     ["Them", "Haha sige. Pero ako mamimili ng lugar."],
+     ["You", "Deal. Kahit mahal, tanggap ko."],
+     ["Them", "Haha sige, Sabado. Message ko sa ’yo kung saan."],
+     ["You", "Sige. Salamat sa pagiging honest."]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Bakit ang suplado mo sa ’kin lately? Ano ba’ng ginawa ko sa ’yo?"],
+   ["Them", "Ha? Wala naman. Busy lang."],
+   ["You", "Busy? E nakikita kitang online. Kung ayaw mo na sa ’kin, sabihin mo."]
+  ],
+  "why": "Nag-akusa agad at nagbantay pa ng online status, kaya lalo silang lumayo.",
+  "repair": "Sorry, mali yung tono ko. Na-miss lang kita. Okay ka lang ba talaga?"
+ },
+ {
+  "id": "dgriefmonths",
+  "category": "deep",
+  "icon": "🕯️",
+  "name": "Months after their loss",
+  "caption": "Everyone else has stopped asking",
+  "heart": "Remembering their loss long after the wake, and saying the person’s name, tells them they are not grieving alone.",
+  "exit": "Hindi mo kailangang sumagot ha. Naalala lang kita. Nandito ako.",
+  "text": true,
+  "branches": [
+   {
+    "label": "Gusto nilang magkuwento",
+    "lines": [
+     ["You", "Uy [name], naalala kita ngayon. Tatlong buwan na pala mula kay Tatay mo. Kamusta ka?"],
+     ["Them", "Uy. Salamat, naalala mo. Ikaw lang nagtanong this month."],
+     ["You", "Naisip ko lang, baka mas tahimik na ngayon. Mas mahirap minsan yun."],
+     ["Them", "Oo e. Nung lamay ang daming tao. Ngayon, wala na."],
+     ["You", "Kamusta yung mga araw mo?"],
+     ["Them", "Okay naman pag may trabaho. Pag Linggo, dun ako tinatamaan."],
+     ["You", "Bakit pag Linggo?"],
+     ["Them", "Siya kasi nagluluto ng sinigang tuwing Linggo. Lagi."],
+     ["You", "Naaalala ko yun. Yung sobrang asim na pinagmamalaki niya."],
+     ["Them", "Haha oo! Yun nga. Walang makakagaya."],
+     ["You", "Sinubukan mo nang lutuin?"],
+     ["Them", "Hindi pa. Natatakot akong hindi kalasa."],
+     ["You", "Pag handa ka na, gusto mo samahan kita? Ako maghihiwa."],
+     ["Them", "Sige. Baka next month. Salamat, [name], kailangan ko pala ’to."],
+     ["You", "Anytime. Kumustahin kita ulit, okay lang ba?"],
+     ["Them", "Oo, okay na okay."]
+    ]
+   },
+   {
+    "label": "Ayaw pa nilang pag-usapan",
+    "lines": [
+     ["You", "Uy [name], naalala kita ngayon. Tatlong buwan na pala mula kay Tatay mo. Kamusta ka?"],
+     ["Them", "Okay lang. Salamat sa pag-alala."],
+     ["You", "Sige. Hindi mo kailangang magkuwento, gusto ko lang malaman mong naaalala ko siya."],
+     ["Them", "Salamat. Mahirap pa kasing pag-usapan."],
+     ["You", "Gets. Walang pilit."],
+     ["Them", "Pero salamat ha. Seryoso."],
+     ["You", "Wala yun. Uy, may sobra akong tinapay galing [place], dadaanan kita mamaya?"],
+     ["Them", "Haha sige. Hindi ako tatanggi sa tinapay."],
+     ["You", "Iiwan ko lang sa guard kung busy ka."],
+     ["Them", "Sige. Salamat, [name]."],
+     ["You", "Ingat ka. Nandito lang ako."]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Tatlong buwan na ah. Dapat naka-move on ka na, at least nasa better place na siya."],
+   ["Them", "Oo... siguro nga."],
+   ["You", "Ako nga nung namatay si Lola, isang linggo lang, balik na ’ko sa normal."]
+  ],
+  "why": "Minadali yung lungkot nila at ikinumpara pa sa sarili mo, kaya naramdaman nilang mali silang malungkot.",
+  "repair": "Sorry, mali yung sinabi ko. Walang deadline ang lungkot. Kamusta ka talaga?"
+ },
+ {
+  "id": "dappreciateyou",
+  "category": "deep",
+  "icon": "💛",
+  "name": "Tell a friend you appreciate them",
+  "caption": "No occasion, just saying it plainly",
+  "heart": "Naming one specific thing they did, and what it changed for you, lands as true instead of corny.",
+  "exit": "Yun lang, gusto ko lang masabi. Sige, balik na sa normal na asaran haha.",
+  "text": true,
+  "branches": [
+   {
+    "label": "Na-touch sila",
+    "lines": [
+     ["You", "Uy [name], random lang. Naalala ko nung sinamahan mo ’ko sa ospital last year. Malaking bagay yun sa ’kin."],
+     ["Them", "Uy, bakit bigla? Okay ka lang?"],
+     ["You", "Haha okay lang ako. Naisip ko lang na hindi ako nagpasalamat nang maayos."],
+     ["Them", "Naku, wala yun. Naupo lang naman ako dun."],
+     ["You", "Yun nga e. Naupo ka ng apat na oras. Hindi ako natakot kasi may kasama."],
+     ["Them", "Grabe, naaalala mo pa yung oras?"],
+     ["You", "Oo. Pati yung binili mong siopao na ikaw din ang kumain."],
+     ["Them", "Haha! Gutom ako nun e. Sorry."],
+     ["You", "Haha okay lang. Yun lang, gusto ko lang masabi."],
+     ["Them", "Salamat ha. Hindi ko alam na ganun pala yun sa ’yo."],
+     ["You", "Ganun. O sige, tama na, baka maiyak pa tayo."],
+     ["Them", "Haha oo nga. Kain tayo this week?"],
+     ["You", "Sige, Huwebes. Ako bibili ng siopao, hindi mo kakainin yung akin."],
+     ["Them", "Haha walang pangako. Kita tayo!"]
+    ]
+   },
+   {
+    "label": "Dinaan nila sa biro",
+    "lines": [
+     ["You", "Uy [name], random lang. Salamat sa pagtuturo mo sa ’kin mag-serve. Gumana na siya kagabi."],
+     ["Them", "Haha ano yan, may kailangan ka ba?"],
+     ["You", "Haha wala! Seryoso. Tatlong sunod na pasok, dahil dun sa sinabi mo sa pulso."],
+     ["Them", "Uy talaga? Sabi ko sa ’yo e."],
+     ["You", "Oo. Ang tiyaga mo sa ’kin nun, kahit paulit-ulit akong mali."],
+     ["Them", "Haha medyo masakit ka nga sa ulo nun."],
+     ["You", "Alam ko haha. Kaya nga nagpapasalamat."],
+     ["Them", "Sige na, sige na. Welcome. Wag ka nang drama."],
+     ["You", "Tapos na, isa lang yun. Laro tayo sa Martes?"],
+     ["Them", "Game. Tignan natin yang serve mo."],
+     ["You", "Wag kang masyadong umasa. Kita tayo!"],
+     ["Them", "Haha sige. Bye!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Alam mo, ikaw ang pinakamabait at pinaka-amazing na tao sa buong mundo. Blessing ka sa lahat."],
+   ["Them", "Haha... salamat? Ano’ng meron?"],
+   ["You", "Wala, totoo lang. Ang perfect mo talaga, wala kang kapintasan."]
+  ],
+  "why": "Sobrang laki at walang specific kaya parang bola, hindi nila alam kung paano tatanggapin.",
+  "repair": "Haha ang OA ko. Ang ibig ko lang sabihin: salamat nung tinulungan mo ’ko sa [place]. Naalala ko yun."
+ },
+ {
+  "id": "dawkwardrecover",
+  "category": "deep",
+  "icon": "😅",
+  "name": "You just said something awkward",
+  "caption": "It came out wrong, mid-conversation",
+  "heart": "Owning the slip in one light line and moving on shows you are easy to be around, and people forgive that fast.",
+  "exit": "Salamat sa pasensya sa bibig ko haha. Usap ulit tayo, mas maayos na next time.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Natawa sila",
+    "lines": [
+     ["Them", "Ayan, bagong gupit ako. First time kong magpaikli nang ganito."],
+     ["You", "Uy, mukha kang... mas matanda. Ay teka, mali yung lumabas!"],
+     ["Them", "Haha ano raw?!"],
+     ["You", "Sorry! Ang ibig kong sabihin, mukhang seryoso, parang boss. Bagay sa ’yo."],
+     ["Them", "Haha buti binawi mo. Kinabahan ako dun."],
+     ["You", "Ako rin. Minsan nauuna yung bibig ko sa utak."],
+     ["Them", "Haha okay lang, ganyan din ako."],
+     ["You", "Saan ka nagpagupit? Malinis yung gilid e."],
+     ["Them", "Dun sa bagong barber sa may [place]. Mura lang, mabilis pa."],
+     ["You", "Uy, naghahanap nga ako. Sino’ng barbero mo dun?"],
+     ["Them", "Si Kuya Jun. Sabihin mo galing ka sa ’kin."],
+     ["You", "Sige, pupunta ako this week. Sana hindi ako magmukhang mas matanda haha."],
+     ["Them", "Haha ikaw nagsabi niyan ha! Sige, una na ’ko."],
+     ["You", "Sige. Balitaan kita kung nagustuhan ko kay Kuya Jun."],
+     ["Them", "Sige, ingat ka!"]
+    ]
+   },
+   {
+    "label": "Medyo nasaktan sila",
+    "lines": [
+     ["Them", "Hindi na pala ako sa dati kong trabaho. Na-lay off ako last month."],
+     ["You", "Ay buti naman, pahinga ka muna. Teka, sorry, mali yung sinabi ko."],
+     ["Them", "Oo, hindi naman siya buti."],
+     ["You", "Hindi nga. Sorry, [name]. Nagulat ako kaya kung ano na lang yung lumabas."],
+     ["Them", "Okay lang. Sanay na ’ko sa ganyang reaksyon."],
+     ["You", "Hindi dapat. Kamusta ka mula nun?"],
+     ["Them", "Ayun, naghahanap. Nakakapagod din mag-apply."],
+     ["You", "Naiisip ko. Anong klaseng trabaho ang hinahanap mo?"],
+     ["Them", "Admin pa rin sana, o kahit accounting staff."],
+     ["You", "Sige. Wala akong maipapangako, pero itatanong ko sa dalawang kakilala ko."],
+     ["Them", "Uy, salamat. Kahit yun lang, malaking bagay."],
+     ["You", "Message kita bago mag-Friday, may balita man o wala."],
+     ["Them", "Sige. Salamat, [name]. Una na ’ko."]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Uy, mukha kang mas matanda sa gupit mo."],
+   ["Them", "Ah... ganun ba."],
+   ["You", "Hindi, I mean, hindi naman pangit. Ano lang, kasi dati... basta, okay lang naman, hindi ko sinasabing..."]
+  ],
+  "why": "Hindi inako yung mali at nagpaliwanag nang paikot-ikot, kaya lalong humaba yung awkward.",
+  "repair": "Teka, mali yung lumabas, sorry. Ang gusto kong sabihin: bagay sa ’yo, mukha kang seryoso."
+ },
+ {
+  "id": "dleavewanting",
+  "category": "deep",
+  "icon": "👋",
+  "name": "Leave while it is still good",
+  "caption": "A long chat, and they want more",
+  "heart": "Ending on a high point and naming what you enjoyed makes them look forward to the next conversation.",
+  "exit": "Ayoko pa sanang umalis, ang sarap ng kwentuhan. Ituloy natin sa Sabado ha.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Masaya silang nagpaalam",
+    "lines": [
+     ["Them", "Tapos alam mo ba, may part two pa yung kwento na yan!"],
+     ["You", "Haha naku, gusto ko marinig. Pero kailangan ko nang umalis, [name], susunduin ko pa si [child]."],
+     ["Them", "Ay, ngayon na? Kakaumpisa pa lang natin!"],
+     ["You", "Dalawang oras na tayo haha. Hindi ko namalayan, ganun kasarap kausap."],
+     ["Them", "Haha grabe, dalawang oras na pala?"],
+     ["You", "Oo. Yung kwento mo sa biyenan mo, tawa ako nang tawa."],
+     ["Them", "Wala pa yun! Mas malala yung part two."],
+     ["You", "Kaya nga wag mo munang sabihin. I-save mo para sa susunod."],
+     ["Them", "Haha sige, cliffhanger. Kailan ba?"],
+     ["You", "Sabado pagkatapos ng laro? Kape tayo dun sa tabi ng court."],
+     ["Them", "Game. Ikaw naman magkuwento nun ha, puro ako ngayon."],
+     ["You", "Sige, maghahanda ako ng isa. Hindi kasing ganda ng sa ’yo."],
+     ["Them", "Haha sige. Ingat sa pagsundo!"],
+     ["You", "Salamat. Kita tayo Sabado!"]
+    ]
+   },
+   {
+    "label": "Ayaw pa nilang bumitaw",
+    "lines": [
+     ["You", "Uy, kailangan ko na palang umalis. May hinahabol akong delivery sa shop."],
+     ["Them", "Sandali lang, isa pa. Yung tungkol sa kapitbahay namin..."],
+     ["You", "Haha sige, yung maikling version. Tapos alis na talaga ako."],
+     ["Them", "Okay okay. Nagpatayo sila ng bakod, sakop yung kalahati ng garahe namin!"],
+     ["You", "Ha?! Grabe naman. Kinausap niyo na?"],
+     ["Them", "Hindi pa. Yun nga yung gusto kong itanong sa ’yo."],
+     ["You", "Yan, hindi pwedeng madaliin. Ayokong sagutin nang nakatayo na."],
+     ["Them", "Sabagay. Mahaba nga yun."],
+     ["You", "Tawagan kita mamayang gabi, mga alas otso? Para buo yung atensyon ko."],
+     ["Them", "Sige, okay yun. Salamat ha, pasensya na sa daldal ko."],
+     ["You", "Wag kang mag-sorry, nag-enjoy ako. Alas otso ha."],
+     ["Them", "Sige, hihintayin ko. Ingat!"]
+    ]
+   }
+  ],
+  "bad": [
+   ["You", "Ay sige ha, late na ’ko, bye!"],
+   ["Them", "Ha? Teka, hindi pa tapos yung..."],
+   ["You", "Next time na lang, nagmamadali ako e. Ang haba kasi ng kwento mo."]
+  ],
+  "why": "Biglang umalis at sinisi pa sila sa haba ng kwento, kaya parang naistorbo ka lang nila.",
+  "repair": "Sorry kanina, bigla akong umalis. Nag-enjoy ako sa kwento mo. Pwede ituloy natin bukas?"
+ }
+]

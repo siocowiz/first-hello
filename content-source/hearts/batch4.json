@@ -1,0 +1,2100 @@
+[
+ {
+  "id": "psuki",
+  "category": "pinoy",
+  "icon": "🏪",
+  "name": "Become a suki at the sari-sari",
+  "caption": "Same store, a little chat each visit",
+  "heart": "Showing up regularly, remembering one small thing about the tindera, and paying without fuss makes you a face she is glad to see.",
+  "exit": "Sige po Ate, balik ako bukas. Salamat ulit!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Makuwento si Ate",
+    "lines": [
+     [
+      "You",
+      "Ate, pabili po. Isang toyo saka dalawang itlog."
+     ],
+     [
+      "Them",
+      "Uy, ikaw ulit. Araw-araw ka na dito ah."
+     ],
+     [
+      "You",
+      "Haha opo, kayo na po ang pinakamalapit. Ano nga po pangalan n’yo?"
+     ],
+     [
+      "Them",
+      "Ate [name]. Ikaw, bagong lipat ka diyan sa may kanto, ’no?"
+     ],
+     [
+      "You",
+      "Opo, mga dalawang buwan pa lang. Hindi pa ako marunong mamalengke, kaya dito ako lagi."
+     ],
+     [
+      "Them",
+      "Haha okay lang ’yan. Kumpleto naman ako dito, pati load."
+     ],
+     [
+      "You",
+      "Ay buti po. Kumusta na pala yung apo n’yo? Nilalagnat po yata last week."
+     ],
+     [
+      "Them",
+      "Ay naalala mo pa! Okay na, makulit na ulit. Balik-eskuwela na bukas."
+     ],
+     [
+      "You",
+      "Buti naman po. Mahirap pag bata ang may sakit, lahat puyat."
+     ],
+     [
+      "Them",
+      "Sinabi mo pa. Ito sukli mo. May barya ka bang piso?"
+     ],
+     [
+      "You",
+      "Meron po, ito. Ate [name], ano pong oras kayo nagsasara?"
+     ],
+     [
+      "Them",
+      "Mga alas-nuwebe. Katok ka lang pag may kailangan ka."
+     ],
+     [
+      "You",
+      "Sige po, salamat. Balik ako bukas, mauubos na rin kape ko."
+     ],
+     [
+      "Them",
+      "Sige, ingat. Itatabi kita ng 3-in-1 na gusto mo."
+     ]
+    ]
+   },
+   {
+    "label": "Maraming bumibili",
+    "lines": [
+     [
+      "You",
+      "Ate, pabili po. Isang sachet ng shampoo saka yelo."
+     ],
+     [
+      "Them",
+      "Sandali lang ha, marami pa dito."
+     ],
+     [
+      "You",
+      "Sige po, hindi po ako nagmamadali."
+     ],
+     [
+      "Them",
+      "O, ito na. Ano pa?"
+     ],
+     [
+      "You",
+      "’Yan lang po. Ito po, sakto na para walang sukli."
+     ],
+     [
+      "Them",
+      "Ay salamat, kulang ako sa barya ngayon eh."
+     ],
+     [
+      "You",
+      "Kaya nga po, napansin ko kahapon. Magdadala na po ako lagi."
+     ],
+     [
+      "Them",
+      "Haha sige. Ikaw yung taga-[place], ’di ba?"
+     ],
+     [
+      "You",
+      "Opo, ako po yun. Sige po Ate, ang dami n’yo pang customer."
+     ],
+     [
+      "Them",
+      "Sige, salamat. Balik ka ha."
+     ],
+     [
+      "You",
+      "Opo, bukas po ulit. Ingat po!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Ate, ang mahal naman dito. Sa grocery mas mura ’to ng dalawang piso."
+   ],
+   [
+    "Them",
+    "Eh di sa grocery ka bumili."
+   ],
+   [
+    "You",
+    "Joke lang po. Pautang na lang, bayaran ko next week."
+   ]
+  ],
+  "why": "Nagreklamo sa presyo tapos nangutang agad kahit hindi pa kilala. Walang tiwala pang naipon.",
+  "repair": "Sorry po Ate, mali yung biro ko. Babayaran ko po ngayon, saka salamat kasi bukas kayo lagi."
+ },
+ {
+  "id": "ppalengke",
+  "category": "pinoy",
+  "icon": "🥬",
+  "name": "Your regular palengke vendor",
+  "caption": "The stall that knows your usual order",
+  "heart": "Trusting their recommendation and telling them how the last one turned out makes a vendor treat you like their own customer, not just a buyer.",
+  "exit": "Salamat po, Nay. Sa Sabado po ulit, kayo pa rin ang pupuntahan ko.",
+  "text": false,
+  "branches": [
+   {
+    "label": "May dagdag at kuwento",
+    "lines": [
+     [
+      "Them",
+      "O suki! Yung dati ba? Kalahating kilong galunggong?"
+     ],
+     [
+      "You",
+      "Opo Nay, pero kayo na po bahala. Ano pong maganda ngayon?"
+     ],
+     [
+      "Them",
+      "Ay ito, bangus. Kaka-deliver lang kaninang madaling-araw."
+     ],
+     [
+      "You",
+      "Sige po, isa niyan. Masarap po yung tilapia n’yo last week, naubos agad sa bahay."
+     ],
+     [
+      "Them",
+      "Talaga? Pinrito mo ba o sinigang?"
+     ],
+     [
+      "You",
+      "Prito lang po. Hindi pa ako ganoon kagaling magluto, haha."
+     ],
+     [
+      "Them",
+      "Itong bangus, i-sinigang mo sa miso. Madali lang ’yan, hindi ka mapapahiya."
+     ],
+     [
+      "You",
+      "Sige po, susubukan ko. Papalinis ko na rin po sana, okay lang?"
+     ],
+     [
+      "Them",
+      "Oo naman. Hiwain ko na pang-sinigang para hindi ka na mahirapan."
+     ],
+     [
+      "You",
+      "Salamat po, Nay. Kumusta po pala yung anak n’yong nag-board exam?"
+     ],
+     [
+      "Them",
+      "Ay pumasa! Nurse na. Kaya masaya ako ngayong linggo."
+     ],
+     [
+      "You",
+      "Uy congrats po! Ang galing. Ilang taon din po niyang pinaghirapan ’yon?"
+     ],
+     [
+      "Them",
+      "Apat na taon, anak. Puro isda ang nagpaaral diyan. O, dagdagan ko na ng kamatis."
+     ],
+     [
+      "You",
+      "Naku salamat po! Ikukuwento ko sa Sabado kung pumasa rin ang sinigang ko."
+     ],
+     [
+      "Them",
+      "Haha sige, hihintayin ko ’yan. Ingat pauwi."
+     ]
+    ]
+   },
+   {
+    "label": "Abala si Nanay",
+    "lines": [
+     [
+      "You",
+      "Good morning po, Nay. Yung dati po sana."
+     ],
+     [
+      "Them",
+      "Kalahating kilong galunggong? Sandali ha, tatlo pa kayong nauna."
+     ],
+     [
+      "You",
+      "Sige po, dito lang ako sa gilid para hindi nakaharang."
+     ],
+     [
+      "Them",
+      "O ito na, suki. Linisin ko pa ba?"
+     ],
+     [
+      "You",
+      "Huwag na po, ako na sa bahay. Ang dami n’yo pong tao ngayon."
+     ],
+     [
+      "Them",
+      "Oo nga eh, Sabado kasi. Singkuwenta lahat."
+     ],
+     [
+      "You",
+      "Ito po, sakto. Nay, magtatabi po ba kayo ng pusit next week?"
+     ],
+     [
+      "Them",
+      "Sige, sabihan mo lang ako nang maaga. Agahan mo punta."
+     ],
+     [
+      "You",
+      "Opo, mga alas-sais nandito na ako. Salamat po!"
+     ],
+     [
+      "Them",
+      "Salamat din, suki. Sa susunod ulit."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Magkano po ’to? Ang mahal naman. Doon sa kabila, isang daan lang."
+   ],
+   [
+    "Them",
+    "Iba kasi ang klase nito, sariwa pa. Tingnan mo ang mata."
+   ],
+   [
+    "You",
+    "Sigurado po kayo? Baka naman kahapon pa ’yan. Otsenta na lang."
+   ]
+  ],
+  "why": "Pinagdudahan ang paninda at binarat nang sobra. Nainsulto si Nanay imbes na matuwa.",
+  "repair": "Sorry po Nay, hindi ko po minamaliit. Sige po, kukunin ko na, kayo naman po ang laging tama sa isda."
+ },
+ {
+  "id": "pcarinderia",
+  "category": "pinoy",
+  "icon": "🍛",
+  "name": "The carinderia ate who feeds you",
+  "caption": "Lunch at the same turo-turo",
+  "heart": "Naming the exact dish you liked and asking what she recommends tells her that her cooking matters to somebody.",
+  "exit": "Salamat po Ate, busog na naman. Bukas po ulit!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Kilala ka na ni Ate",
+    "lines": [
+     [
+      "Them",
+      "O, nandito ka na. Menudo ulit?"
+     ],
+     [
+      "You",
+      "Haha kabisado n’yo na po ako. Pero ano pong bagong luto ngayon?"
+     ],
+     [
+      "Them",
+      "May ginataang kalabasa saka adobong pusit. Kakaahon lang ng pusit."
+     ],
+     [
+      "You",
+      "Pusit po, saka isang kanin. Yung laing n’yo po kahapon, grabe, napa-extra rice ako."
+     ],
+     [
+      "Them",
+      "Ay talaga? Akala ko sobrang anghang, may nagreklamo eh."
+     ],
+     [
+      "You",
+      "Sakto lang po sa akin. Kayo po ba mismo nagluluto lahat?"
+     ],
+     [
+      "Them",
+      "Ako saka kapatid ko. Alas-kuwatro pa lang gising na kami."
+     ],
+     [
+      "You",
+      "Ang aga po pala. Kaya pala mainit pa lahat pagdating ko."
+     ],
+     [
+      "Them",
+      "Kailangan eh. Ikaw, diyan ka ba sa opisina sa tapat nagtatrabaho?"
+     ],
+     [
+      "You",
+      "Opo. Hindi po ako marunong magbaon, kaya kayo ang sumasagip sa akin araw-araw."
+     ],
+     [
+      "Them",
+      "Haha buti naman. Bukas may kare-kare, Biyernes kasi."
+     ],
+     [
+      "You",
+      "Ay gusto ko po ’yan. Puwede po bang magpatabi ng isang order?"
+     ],
+     [
+      "Them",
+      "Sige, itatabi kita. Mga alas-dose ka ba ulit?"
+     ],
+     [
+      "You",
+      "Opo, alas-dose. Salamat po, Ate [name]!"
+     ],
+     [
+      "Them",
+      "Sige, kain ka na habang mainit."
+     ]
+    ]
+   },
+   {
+    "label": "Lunch rush",
+    "lines": [
+     [
+      "You",
+      "Ate, isang menudo po saka kanin. Dito lang po kakain."
+     ],
+     [
+      "Them",
+      "Menudo, kanin. Sabaw gusto mo?"
+     ],
+     [
+      "You",
+      "Opo, kung meron. Salamat po."
+     ],
+     [
+      "Them",
+      "O, ito. Sitenta lahat."
+     ],
+     [
+      "You",
+      "Ito po bayad. Ang dami n’yo pong tao, kaya ko na pong kunin ang kutsara."
+     ],
+     [
+      "Them",
+      "Ay salamat, nandiyan lang sa gilid."
+     ],
+     [
+      "You",
+      "Ate, ako na rin po magbabalik ng plato ko mamaya."
+     ],
+     [
+      "Them",
+      "Naku, bait naman. Sige, diyan lang sa may planggana."
+     ],
+     [
+      "You",
+      "Sige po. Ang sarap po ng menudo, ha. Bukas po ulit."
+     ],
+     [
+      "Them",
+      "Salamat, balik ka. May kare-kare bukas."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Ate, bakit ang konti ng ulam ngayon? Dati ang dami n’yong lagay."
+   ],
+   [
+    "Them",
+    "Tumaas kasi ang baboy. Ganyan na talaga ang takal."
+   ],
+   [
+    "You",
+    "Ganun po? Sa kabila mas marami eh. Dagdagan n’yo naman, suki naman ako."
+   ]
+  ],
+  "why": "Ginamit ang pagiging suki para manghingi at ikinumpara pa sa iba. Parang reklamo, hindi lambing.",
+  "repair": "Sorry po Ate, alam ko pong mahal na lahat. Okay na po ’to, masarap pa rin naman."
+ },
+ {
+  "id": "ptrike",
+  "category": "pinoy",
+  "icon": "🛺",
+  "name": "Your regular tricycle or jeep driver",
+  "caption": "Same route, same driver most mornings",
+  "heart": "A greeting by name, exact fare, and remembering one thing he mentioned turns a daily ride into a friendly face on both sides.",
+  "exit": "Dito na lang po, Kuya. Salamat, ingat po sa biyahe!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Makuwento si Kuya",
+    "lines": [
+     [
+      "You",
+      "Good morning po, Kuya [name]. Sa may [place] po ulit."
+     ],
+     [
+      "Them",
+      "Uy, ikaw pala. Sakay na. Maaga ka ngayon ah."
+     ],
+     [
+      "You",
+      "Opo, may hinahabol na meeting. Buti kayo ang nasa pila."
+     ],
+     [
+      "Them",
+      "Suwerte mo, pangatlong biyahe ko pa lang. Matumal kanina."
+     ],
+     [
+      "You",
+      "Dahil po ba sa ulan kagabi? Baha pa sa may kanto eh."
+     ],
+     [
+      "Them",
+      "Oo, kaya umiikot kami sa likod. Mas mahaba pero walang lubak."
+     ],
+     [
+      "You",
+      "Mas okay nga po dito. Kumusta na po pala yung motor n’yo? Pinaayos n’yo raw."
+     ],
+     [
+      "Them",
+      "Ay oo, napalitan na ang kadena. Tahimik na, pakinggan mo."
+     ],
+     [
+      "You",
+      "Oo nga po, hindi na umiingit. Magkano po inabot?"
+     ],
+     [
+      "Them",
+      "Mga walong daan din. Pero kailangan, hanapbuhay eh."
+     ],
+     [
+      "You",
+      "Tama po. Ako nga po, payong lang hindi ko pa mapalitan, haha."
+     ],
+     [
+      "Them",
+      "Haha bumili ka na, tag-ulan na. O, dito ka na ’di ba?"
+     ],
+     [
+      "You",
+      "Opo, dito na. Ito po, sakto. Mga alas-sais po ba nandoon pa kayo?"
+     ],
+     [
+      "Them",
+      "Nandoon ako hanggang alas-siyete. Kaway ka lang."
+     ],
+     [
+      "You",
+      "Sige po, hahanapin ko kayo. Ingat po, Kuya [name]!"
+     ]
+    ]
+   },
+   {
+    "label": "Tahimik ang biyahe",
+    "lines": [
+     [
+      "You",
+      "Good morning po, Kuya. Sa may [place] po."
+     ],
+     [
+      "Them",
+      "Sige, sakay na."
+     ],
+     [
+      "You",
+      "Kuya, okay lang po ba sa likod tayo dumaan? Baha raw sa kanto."
+     ],
+     [
+      "Them",
+      "Oo, doon talaga ako dadaan."
+     ],
+     [
+      "You",
+      "Sige po, salamat. Kayo na po bahala."
+     ],
+     [
+      "Them",
+      "Dito ka na ba sa gate o sa loob pa?"
+     ],
+     [
+      "You",
+      "Dito na lang po sa gate para hindi na kayo umikot."
+     ],
+     [
+      "Them",
+      "Sige. Bente lang."
+     ],
+     [
+      "You",
+      "Ito po, sakto na. Salamat po, Kuya. Ingat po sa biyahe."
+     ],
+     [
+      "Them",
+      "Salamat din. Ingat."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Kuya, magkano ba kinikita n’yo sa isang araw sa ganito?"
+   ],
+   [
+    "Them",
+    "Depende. Minsan sakto lang pang-boundary."
+   ],
+   [
+    "You",
+    "Ang liit pala. Bakit hindi kayo mag-Grab na lang? Sayang oras n’yo dito."
+   ]
+  ],
+  "why": "Nagtanong tungkol sa kita tapos minaliit pa ang hanapbuhay niya. Payo na hindi hinihingi.",
+  "repair": "Pasensya na po Kuya, hindi ko dapat tinanong ’yon. Malaking tulong po kayo sa aming mga taga-rito."
+ },
+ {
+  "id": "pulam",
+  "category": "pinoy",
+  "icon": "🍲",
+  "name": "Neighbor sends ulam, return the plate",
+  "caption": "Never send the plate back empty",
+  "heart": "Thanking them for the exact dish and returning the plate with a little something shows you noticed the gesture and want to keep the exchange going.",
+  "exit": "Salamat po ulit, Tita. Katok lang po kayo pag may kailangan kayo.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Natuwa si Tita",
+    "lines": [
+     [
+      "You",
+      "Tao po! Tita [name], isasauli ko lang po yung plato n’yo."
+     ],
+     [
+      "Them",
+      "Ay, ikaw pala. Naku, hindi mo na sana minadali."
+     ],
+     [
+      "You",
+      "Baka po hanapin n’yo eh. Ang sarap po ng kaldereta, naubos namin isang kainan."
+     ],
+     [
+      "Them",
+      "Talaga? Hindi ba masyadong maanghang para sa mga bata?"
+     ],
+     [
+      "You",
+      "Hindi po, si [child] nga po ang nagpa-second rice."
+     ],
+     [
+      "Them",
+      "Haha buti naman. Teka, bakit may laman ’to?"
+     ],
+     [
+      "You",
+      "Kaunting turon lang po. Ako nagluto, kaya pasensya na kung medyo sunog ang iba."
+     ],
+     [
+      "Them",
+      "Naku, nag-abala ka pa! Paborito ’to ng asawa ko."
+     ],
+     [
+      "You",
+      "Buti po pala. Tita, ano pong sikreto n’yo sa kaldereta? Ang lambot ng karne."
+     ],
+     [
+      "Them",
+      "Pinapakuluan ko muna nang matagal, tapos may kaunting peanut butter."
+     ],
+     [
+      "You",
+      "Ay kaya pala! Susubukan ko po ’yan sa Linggo."
+     ],
+     [
+      "Them",
+      "Sige, sabihan mo ako kung anong lasa. Patikim din ha."
+     ],
+     [
+      "You",
+      "Opo, kayo po ang unang huhusga. Salamat po ulit, Tita."
+     ],
+     [
+      "Them",
+      "Walang anuman. Salamat din sa turon, ha!"
+     ]
+    ]
+   },
+   {
+    "label": "Nahihiya si Tita",
+    "lines": [
+     [
+      "You",
+      "Tao po! Tita, isasauli ko lang po yung plato."
+     ],
+     [
+      "Them",
+      "Ay sige, salamat. Pakipatong na lang diyan."
+     ],
+     [
+      "You",
+      "Ito po. May kaunting saging po diyan, galing sa probinsya."
+     ],
+     [
+      "Them",
+      "Naku, nag-abala ka pa. Hindi na kailangan."
+     ],
+     [
+      "You",
+      "Maliit na bagay lang po. Ang sarap po kasi ng kaldereta n’yo."
+     ],
+     [
+      "Them",
+      "Ay salamat. Sobra lang kasi luto ko noon."
+     ],
+     [
+      "You",
+      "Suwerte po namin kung ganoon. Naubos po agad."
+     ],
+     [
+      "Them",
+      "Buti naman nagustuhan n’yo."
+     ],
+     [
+      "You",
+      "Opo, sobra. Sige po Tita, hindi ko na po kayo aabalahin."
+     ],
+     [
+      "Them",
+      "Sige, salamat sa saging ha."
+     ],
+     [
+      "You",
+      "Wala pong anuman. Ingat po kayo!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Tita, ito na po yung plato. Hinugasan ko na po ’yan."
+   ],
+   [
+    "Them",
+    "Ay salamat. Nagustuhan n’yo ba yung ulam?"
+   ],
+   [
+    "You",
+    "Okay naman po, medyo maalat lang. Sa susunod po bawasan n’yo ang toyo."
+   ]
+  ],
+  "why": "Walang laman ang plato, tapos pinintasan pa ang bigay. Ang regalo, pinasasalamatan, hindi nire-review.",
+  "repair": "Ay sorry po Tita, mali ang dating ko. Naubos po namin, salamat talaga sa pag-alala sa amin."
+ },
+ {
+  "id": "ppasalubong",
+  "category": "pinoy",
+  "icon": "🎁",
+  "name": "Pasalubong after a trip",
+  "caption": "A small treat for neighbors or officemates",
+  "heart": "A small pasalubong given without a big story says you thought of them while away, and then asking about their week keeps it from being about your trip.",
+  "exit": "Sige, balik muna ako sa desk. Kuha lang kayo diyan ha!",
+  "text": true,
+  "branches": [
+   {
+    "label": "Nagkakuwentuhan kayo sandali",
+    "lines": [
+     [
+      "You",
+      "Uy [name], may pasalubong ako galing [place]. Kuha ka, nasa pantry."
+     ],
+     [
+      "Them",
+      "Uy, nakabalik ka na! Ano ’yan, piaya?"
+     ],
+     [
+      "You",
+      "Oo, saka kaunting butterscotch. Ikaw agad naisip ko sa piaya."
+     ],
+     [
+      "Them",
+      "Haha naalala mo pa! Sinabi ko lang ’yon minsan ah."
+     ],
+     [
+      "You",
+      "Tumatak eh. Kuha ka na ng dalawa bago maubos ng iba."
+     ],
+     [
+      "Them",
+      "Salamat ha. Kumusta biyahe? Mainit ba doon?"
+     ],
+     [
+      "You",
+      "Sobra, nangitim ako. Pero masarap ang pagkain, tumaba rin ako, haha."
+     ],
+     [
+      "Them",
+      "Sulit naman pala. Dito, ang gulo nung wala ka."
+     ],
+     [
+      "You",
+      "Ha, bakit? Anong nangyari sa report?"
+     ],
+     [
+      "Them",
+      "Naayos din naman. Si [name] ang sumalo, magaling pala siya doon."
+     ],
+     [
+      "You",
+      "Ay buti. Pasasalamatan ko siya, bibigyan ko rin ng isang kahon."
+     ],
+     [
+      "Them",
+      "Matutuwa ’yon. Uy, ang sarap nito ha, malutong pa."
+     ],
+     [
+      "You",
+      "Buti nagustuhan mo. Sabihan mo ako kung alin ang mas masarap, yun ang iuuwi ko ulit."
+     ],
+     [
+      "Them",
+      "Deal. Salamat ulit, ha. Welcome back!"
+     ]
+    ]
+   },
+   {
+    "label": "Busy ang kausap",
+    "lines": [
+     [
+      "You",
+      "Uy [name], may pasalubong ako galing [place]. Kuha ka, nasa pantry."
+     ],
+     [
+      "Them",
+      "Ay salamat! Mamaya na ako, may tinatapos lang."
+     ],
+     [
+      "You",
+      "Sige lang, walang problema. Itatabi kita ng isa."
+     ],
+     [
+      "Them",
+      "Uy thank you. Deadline kasi mamayang hapon."
+     ],
+     [
+      "You",
+      "Gets, hindi na kita guguluhin. Dito ko na lang ilalagay sa tabi ng monitor mo."
+     ],
+     [
+      "Them",
+      "Sige, salamat talaga. Kumusta naman ang biyahe?"
+     ],
+     [
+      "You",
+      "Okay naman, pagod pero masaya. Kuwento ko na lang pag maluwag ka na."
+     ],
+     [
+      "Them",
+      "Sige, mamayang merienda siguro."
+     ],
+     [
+      "You",
+      "Game. Good luck sa deadline!"
+     ],
+     [
+      "Them",
+      "Salamat, kailangan ko ’yan. Welcome back!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "May pasalubong ako ha. Mahal ’yan, sa airport ko pa binili."
+   ],
+   [
+    "Them",
+    "Uy salamat. Kumusta ang bakasyon?"
+   ],
+   [
+    "You",
+    "Grabe, ang ganda ng hotel namin, five-star. Dapat makapunta ka rin kahit minsan lang."
+   ]
+  ],
+  "why": "Ipinagmalaki ang presyo at ang biyahe. Naging pagyayabang ang pasalubong imbes na pag-alala.",
+  "repair": "Ay, ang yabang ng dating ko, sorry. Maliit na bagay lang ’yan, naalala lang kita. Ikaw, kumusta dito?"
+ },
+ {
+  "id": "pkaintayo",
+  "category": "pinoy",
+  "icon": "🍚",
+  "name": "Answer kain tayo the right way",
+  "caption": "A polite offer, not always an invitation",
+  "heart": "Answering the offer warmly, without ignoring it or taking it too literally, shows you know the custom and appreciate being included.",
+  "exit": "Sige po, kain lang po kayo. Salamat sa alok!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Totoong inaaya ka",
+    "lines": [
+     [
+      "Them",
+      "Uy, kain tayo! Sakto dating mo."
+     ],
+     [
+      "You",
+      "Ay salamat po! Sige lang po, kakakain ko lang. Mukhang masarap ’yan ah."
+     ],
+     [
+      "Them",
+      "Pancit lang, birthday ni [child] kahapon. Halika, tikman mo kahit kaunti."
+     ],
+     [
+      "You",
+      "Ay happy birthday sa kanya! Ilang taon na po siya?"
+     ],
+     [
+      "Them",
+      "Pito na. Sige na, ikukuha kita ng plato. Marami pa ’to."
+     ],
+     [
+      "You",
+      "Sige po, hindi na ako tatanggi sa pangalawang alok. Kaunti lang po ha."
+     ],
+     [
+      "Them",
+      "Ayan. May puto pa diyan, kuha ka lang."
+     ],
+     [
+      "You",
+      "Salamat po. Uy, ang sarap. Kayo po ba ang nagluto?"
+     ],
+     [
+      "Them",
+      "Nanay ko. Espesyalidad niya ’yan pag may okasyon."
+     ],
+     [
+      "You",
+      "Pakisabi po masarap. Hindi ako marunong mag-pancit, laging malabsa ang gawa ko."
+     ],
+     [
+      "Them",
+      "Haha, sa sabaw ’yan. Ituturo niya sa ’yo pag nandito siya."
+     ],
+     [
+      "You",
+      "Ay gusto ko po ’yan. Sige po, tatapusin ko lang ’to tapos aalis na ako."
+     ],
+     [
+      "Them",
+      "Walang problema. Magbalot ka pa para sa bahay."
+     ],
+     [
+      "You",
+      "Naku, sobra na po. Salamat talaga, babawi ako sa susunod!"
+     ],
+     [
+      "Them",
+      "Sige, ingat ka. Daan ka ulit."
+     ]
+    ]
+   },
+   {
+    "label": "Alok lang, pagbati",
+    "lines": [
+     [
+      "Them",
+      "Uy, kain tayo!"
+     ],
+     [
+      "You",
+      "Salamat po! Sige lang po, kain lang kayo."
+     ],
+     [
+      "Them",
+      "Sigurado ka? Marami pa dito."
+     ],
+     [
+      "You",
+      "Opo, busog pa po ako. Ang bango po ng ulam n’yo, ano po ’yan?"
+     ],
+     [
+      "Them",
+      "Sinigang na baboy. Mainit kasi, masarap ang maasim."
+     ],
+     [
+      "You",
+      "Tama po, pampagana. Hindi ko na po kayo aabalahin habang mainit pa."
+     ],
+     [
+      "Them",
+      "Sige. Saan ka ba papunta?"
+     ],
+     [
+      "You",
+      "Diyan lang po sa tindahan, bibili ng load."
+     ],
+     [
+      "Them",
+      "Ah sige. Ingat ka."
+     ],
+     [
+      "You",
+      "Salamat po. Kain po kayo nang mabuti!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Ay, ayoko po. Hindi ako kumakain ng ganyan, mamantika."
+   ],
+   [
+    "Them",
+    "Ah, ganun ba. Sige."
+   ],
+   [
+    "You",
+    "Dapat po bawasan n’yo rin ’yan, masama sa cholesterol."
+   ]
+  ],
+  "why": "Tinanggihan ang alok na parang pinintasan ang pagkain, tapos nagsermon pa tungkol sa kalusugan.",
+  "repair": "Sorry po, mali ang pagkakasabi ko. Salamat po sa alok, busog lang talaga ako. Kain lang po kayo."
+ },
+ {
+  "id": "phandaan",
+  "category": "pinoy",
+  "icon": "🎉",
+  "name": "Guest at a fiesta or handaan",
+  "caption": "You only know one person there",
+  "heart": "Greeting the hosts first, praising one real dish, and offering a small hand makes you the guest people are happy they invited.",
+  "exit": "Mauna na po ako, Tita. Salamat po sa handa, ang sarap po ng lahat!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Tinanggap ka agad",
+    "lines": [
+     [
+      "You",
+      "Magandang tanghali po! Ako po si [name], kaibigan ni [name] sa trabaho."
+     ],
+     [
+      "Them",
+      "Ay, ikaw pala ’yon! Pasok, pasok. Kumain ka na ba?"
+     ],
+     [
+      "You",
+      "Hindi pa po. May dala po akong kaunting leche flan, pandagdag lang sa mesa."
+     ],
+     [
+      "Them",
+      "Naku, nag-abala ka pa! Ilagay natin doon. Kuha ka na ng plato."
+     ],
+     [
+      "You",
+      "Salamat po. Ang dami po ng handa, kayo po ba lahat nagluto?"
+     ],
+     [
+      "Them",
+      "Kami ng mga kapatid ko. Kagabi pa kami hindi natutulog, haha."
+     ],
+     [
+      "You",
+      "Halata po, ang sarap ng embutido. Lutong-bahay talaga ang lasa."
+     ],
+     [
+      "Them",
+      "Ay recipe pa ’yan ng nanay namin. Taon-taon ’yan ang hinahanap."
+     ],
+     [
+      "You",
+      "Hindi po ako magtataka. First time ko po sa fiesta dito, ganito po ba lagi kasaya?"
+     ],
+     [
+      "Them",
+      "Mas marami pa mamaya pag may prusisyon. Taga-saan ka ba?"
+     ],
+     [
+      "You",
+      "Sa [place] po. Tahimik sa amin, kaya naninibago ako sa ingay, pero masaya."
+     ],
+     [
+      "Them",
+      "Haha masasanay ka rin. Doon ka maupo sa mga pinsan ni [name]."
+     ],
+     [
+      "You",
+      "Sige po. Tita, pag kailangan n’yo ng tagabuhat ng silya, tawagin n’yo lang ako."
+     ],
+     [
+      "Them",
+      "Naku, bisita ka! Pero sige, salamat. Kain ka nang marami ha."
+     ],
+     [
+      "You",
+      "Opo, hindi po ako mahihiya. Salamat po ulit!"
+     ]
+    ]
+   },
+   {
+    "label": "Abala ang may-ari ng bahay",
+    "lines": [
+     [
+      "You",
+      "Magandang tanghali po! Ako po si [name], kaibigan ni [name]."
+     ],
+     [
+      "Them",
+      "Ay sige, pasok ka. Kuha ka lang ng pagkain diyan ha."
+     ],
+     [
+      "You",
+      "Salamat po. May kaunti po akong dalang leche flan, saan ko po ilalagay?"
+     ],
+     [
+      "Them",
+      "Diyan na lang sa mesa. Salamat, ha. Sandali, may dumating pa."
+     ],
+     [
+      "You",
+      "Sige po, asikasuhin n’yo po sila. Okay lang po ako dito."
+     ],
+     [
+      "Them",
+      "Kumain ka lang, huwag kang mahihiya."
+     ],
+     [
+      "You",
+      "Opo. Ang sarap po ng embutido, nakadalawa na ako."
+     ],
+     [
+      "Them",
+      "Ay buti naman! Kuha ka pa."
+     ],
+     [
+      "You",
+      "Salamat po. Mauna na rin po ako maya-maya, hahanapin ko lang si [name]."
+     ],
+     [
+      "Them",
+      "Sige, nandoon siya sa likod. Salamat sa pagpunta!"
+     ],
+     [
+      "You",
+      "Salamat din po sa handa. Happy fiesta po!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Ang dami n’yo palang handa. Magkano po nagastos n’yo dito?"
+   ],
+   [
+    "Them",
+    "Naku, hindi ko na binilang. Basta may maihain."
+   ],
+   [
+    "You",
+    "Sa amin kasi catering lagi, mas sosyal. Wala po bang lechon?"
+   ]
+  ],
+  "why": "Nagtanong ng gastos, nagkumpara, at naghanap pa ng wala. Bisita ka, hindi inspector.",
+  "repair": "Pasensya na po, ang bastos ng tanong ko. Ang sarap po ng handa n’yo, salamat sa pag-imbita."
+ },
+ {
+  "id": "phiram",
+  "category": "pinoy",
+  "icon": "🪜",
+  "name": "Borrow from a neighbor, return it well",
+  "caption": "Ladder, drill, or extension cord",
+  "heart": "Asking with an easy out, returning it early and clean, and saying exactly how it helped makes you someone neighbors are glad to lend to.",
+  "exit": "Salamat po ulit, Kuya. Kung may kailangan din kayo, katok lang kayo.",
+  "text": true,
+  "branches": [
+   {
+    "label": "Pinahiram agad",
+    "lines": [
+     [
+      "You",
+      "Kuya [name], good morning po! May hagdan po ba kayong puwedeng mahiram sandali?"
+     ],
+     [
+      "Them",
+      "Meron naman. Para saan ba?"
+     ],
+     [
+      "You",
+      "Papalitan ko lang po yung ilaw sa garahe. Isasauli ko rin po bago mag-tanghali."
+     ],
+     [
+      "Them",
+      "Sige, kunin mo diyan sa gilid. Medyo maalikabok lang."
+     ],
+     [
+      "You",
+      "Okay lang po, pupunasan ko na rin. Okay lang po kung hindi puwede ha."
+     ],
+     [
+      "Them",
+      "Hindi, sige lang. Marunong ka bang magpalit? Mataas ’yan."
+     ],
+     [
+      "You",
+      "Kaya naman po siguro. Sa YouTube lang po ako natuto, haha."
+     ],
+     [
+      "Them",
+      "Haha ingat ka. Patayin mo muna ang switch bago mo hawakan."
+     ],
+     [
+      "You",
+      "Ay opo, buti sinabi n’yo. Gagawin ko po ’yan."
+     ],
+     [
+      "Them",
+      "Sige, isauli mo na lang pag tapos ka na."
+     ],
+     [
+      "You",
+      "Kuya, ito na po yung hagdan. Pinunasan ko na po, saka hinigpitan ko yung isang turnilyo."
+     ],
+     [
+      "Them",
+      "Uy, ang bilis. Umilaw ba?"
+     ],
+     [
+      "You",
+      "Opo! Tama po kayo sa switch, muntik ko nang makalimutan. May dala po akong kaunting pandesal."
+     ],
+     [
+      "Them",
+      "Naku, hindi na kailangan. Pero salamat, mainit pa ah."
+     ],
+     [
+      "You",
+      "Maliit na bagay po. Kung kailangan n’yo ng drill, meron po ako sa bahay."
+     ],
+     [
+      "Them",
+      "Ay sige, tatandaan ko ’yan. Salamat ha."
+     ]
+    ]
+   },
+   {
+    "label": "Hindi puwede ngayon",
+    "lines": [
+     [
+      "You",
+      "Kuya [name], good morning po! May hagdan po ba kayong puwedeng mahiram sandali?"
+     ],
+     [
+      "Them",
+      "Ay, gamit ng pintor namin ngayon eh. Hanggang hapon pa."
+     ],
+     [
+      "You",
+      "Ay sige po, walang problema. Hindi naman po nagmamadali."
+     ],
+     [
+      "Them",
+      "Pasensya ka na ha. Bukas siguro puwede na."
+     ],
+     [
+      "You",
+      "Okay lang po talaga. Nagpapapintura po pala kayo? Ang ganda ng kulay."
+     ],
+     [
+      "Them",
+      "Oo, matagal na ring plano. Ngayon lang nagkabudget."
+     ],
+     [
+      "You",
+      "Bagay po sa bahay. Sige po, bukas na lang po ako kakatok kung libre na."
+     ],
+     [
+      "Them",
+      "Sige, sabihan kita pag tapos na sila."
+     ],
+     [
+      "You",
+      "Salamat po, Kuya. Good luck po sa pintura!"
+     ],
+     [
+      "Them",
+      "Salamat. Sige, ingat."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Kuya, pahiram ng hagdan. Kunin ko na ha, nandiyan lang naman."
+   ],
+   [
+    "Them",
+    "Ha? Teka, gagamitin ko pa ’yan mamaya."
+   ],
+   [
+    "You",
+    "Sandali lang naman. Isasauli ko next week pag naalala ko."
+   ]
+  ],
+  "why": "Hindi nagpaalam nang maayos at walang malinaw na oras ng sauli. Parang inutusan, hindi hiniram.",
+  "repair": "Sorry po Kuya, ang bastos ng dating ko. Kayo po muna ang gumamit, hihiram na lang ako pag libre na."
+ },
+ {
+  "id": "pliga",
+  "category": "pinoy",
+  "icon": "🏀",
+  "name": "Weekend liga or zumba at the court",
+  "caption": "Regulars at the barangay covered court",
+  "heart": "Showing up again, crediting other people’s moves, and laughing at your own mistakes makes the group count you in.",
+  "exit": "Sige, una na ako. Salamat sa laro, next Sabado ulit!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Kasali ka na sa grupo",
+    "lines": [
+     [
+      "You",
+      "Ate, dito po ba yung zumba tuwing Sabado? Puwede po bang sumali?"
+     ],
+     [
+      "Them",
+      "Oo, dito! Libre lang, bente lang ambag sa tubig. First time mo?"
+     ],
+     [
+      "You",
+      "Opo. Pasensya na po kung maliligaw ako sa steps, dalawa ang kaliwang paa ko."
+     ],
+     [
+      "Them",
+      "Haha lahat kami ganyan nung una. Dito ka sa tabi ko, sundan mo lang ako."
+     ],
+     [
+      "You",
+      "Salamat po. Ano po pangalan n’yo?"
+     ],
+     [
+      "Them",
+      "[name]. Ikaw, taga-saan ka dito?"
+     ],
+     [
+      "You",
+      "Sa may [place] po, yung malapit sa bakery. Ang galing n’yo po kanina sa ikot."
+     ],
+     [
+      "Them",
+      "Naku, tatlong taon ko nang ginagawa ’yan, ngayon lang tumama, haha."
+     ],
+     [
+      "You",
+      "Kita po sa galaw. Ako, muntik nang mabangga yung katabi ko."
+     ],
+     [
+      "Them",
+      "Nakita ko! Okay lang ’yan, si [name] nga dati nadapa pa."
+     ],
+     [
+      "You",
+      "Haha buti hindi ako nag-iisa. Lagi po ba kayong ganitong oras?"
+     ],
+     [
+      "Them",
+      "Alas-sais lagi. May GC kami, isasali kita para alam mo kung tuloy."
+     ],
+     [
+      "You",
+      "Ay sige po, salamat! Magdadala ako ng saging next week, pang-share."
+     ],
+     [
+      "Them",
+      "Uy, gusto namin ’yan. Sige, kita-kits sa Sabado!"
+     ],
+     [
+      "You",
+      "Sige po, Ate [name]. Salamat sa pag-alalay!"
+     ]
+    ]
+   },
+   {
+    "label": "Hindi pa masyadong pinapansin",
+    "lines": [
+     [
+      "You",
+      "Kuya, puwede pa po bang sumali sa laro? Kulang po yata kayo ng isa."
+     ],
+     [
+      "Them",
+      "Sige, doon ka sa kabila. Depensa ka lang muna."
+     ],
+     [
+      "You",
+      "Sige po. Sino pong babantayan ko?"
+     ],
+     [
+      "Them",
+      "Yung naka-pula. Mabilis ’yan ha."
+     ],
+     [
+      "You",
+      "Kopya po. Uy, ganda ng pasa mo kanina, Kuya."
+     ],
+     [
+      "Them",
+      "Salamat. O, tapos na, talo tayo."
+     ],
+     [
+      "You",
+      "Oo nga po, sorry sa dalawang mintis ko. Kinalawang na."
+     ],
+     [
+      "Them",
+      "Okay lang, laro lang naman."
+     ],
+     [
+      "You",
+      "Salamat po sa pagpapasali. Tuwing Linggo po ba kayo dito?"
+     ],
+     [
+      "Them",
+      "Oo, mga alas-singko ng hapon."
+     ],
+     [
+      "You",
+      "Sige po, babalik ako. Mag-eensayo muna ako ng tira, haha."
+     ],
+     [
+      "Them",
+      "Sige, pare. Ingat."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Bakit hindi mo pinasa sa akin? Libre ako sa kanto, tatlong beses na."
+   ],
+   [
+    "Them",
+    "Hindi kita nakita eh. Laro lang ’to, relax."
+   ],
+   [
+    "You",
+    "Kaya tayo natalo eh. Sa dati kong liga, marunong magpasa ang mga tao."
+   ]
+  ],
+  "why": "Sinisi ang kakampi at ikinumpara sa dating grupo. Sa barangay liga, mas mahalaga ang pakikisama kaysa panalo.",
+  "repair": "Sorry pare, uminit lang ulo ko. Ganda ng depensa mo kanina. Laro pa tayo next week?"
+ },
+ {
+  "id": "pmisa",
+  "category": "pinoy",
+  "icon": "⛪",
+  "name": "Chat after mass or simbang gabi",
+  "caption": "Familiar faces outside the church",
+  "heart": "A simple greeting and a question about something you can both see, not about their faith or family plans, makes you a friendly regular.",
+  "exit": "Sige po, mauna na kami. Kita-kits po bukas ng madaling-araw!",
+  "text": false,
+  "branches": [
+   {
+    "label": "Sabay sa puto bumbong",
+    "lines": [
+     [
+      "You",
+      "Good morning po! Kayo rin po pala, kumpleto pa rin sa simbang gabi?"
+     ],
+     [
+      "Them",
+      "Uy, oo! Pang-apat na araw na. Ikaw rin, nakikita kita sa may likod."
+     ],
+     [
+      "You",
+      "Opo, doon ako para malapit sa electric fan, haha. Ako po si [name]."
+     ],
+     [
+      "Them",
+      "Ako si [name]. Taga-[place] ka ’di ba? Yung may asong puti?"
+     ],
+     [
+      "You",
+      "Opo, ako po yun! Pasensya na po kung maingay siya minsan."
+     ],
+     [
+      "Them",
+      "Naku hindi, cute nga eh. Bibili ka rin ba ng puto bumbong?"
+     ],
+     [
+      "You",
+      "Opo sana. Alin po ang mas masarap dito, yung sa kaliwa o sa kanan?"
+     ],
+     [
+      "Them",
+      "Sa kaliwa. Mas maraming niyog, saka mainit pa lagi."
+     ],
+     [
+      "You",
+      "Sige po, doon ako. Buti nagtanong ako, kahapon sa kabila ako, matigas."
+     ],
+     [
+      "Them",
+      "Haha natuto ka na. Kumpletuhin mo ba hanggang siyam?"
+     ],
+     [
+      "You",
+      "Susubukan po. Hirap gumising, tatlong alarm na ang gamit ko."
+     ],
+     [
+      "Them",
+      "Ako rin! Anak ko ang gumigising sa akin."
+     ],
+     [
+      "You",
+      "Buti pa po kayo may alarm na tao. Sige po, pila na ako."
+     ],
+     [
+      "Them",
+      "Sige. Bukas ulit ha, itatabi kita ng upuan sa harap ng electric fan."
+     ],
+     [
+      "You",
+      "Ay salamat po! Kita po tayo bukas."
+     ]
+    ]
+   },
+   {
+    "label": "Nagmamadali sila",
+    "lines": [
+     [
+      "You",
+      "Good morning po! Ang lamig po ngayong umaga, ’no?"
+     ],
+     [
+      "Them",
+      "Oo nga eh. Good morning din."
+     ],
+     [
+      "You",
+      "Kayo po yung laging nasa may kanan, ’di ba? Ako po si [name], taga-[place]."
+     ],
+     [
+      "Them",
+      "Ah oo. [name] ako. Pasensya ha, hinahabol ko ang pasok."
+     ],
+     [
+      "You",
+      "Ay sige po, hindi ko na po kayo aabalahin. Ingat po sa biyahe."
+     ],
+     [
+      "Them",
+      "Salamat. Bukas ulit siguro."
+     ],
+     [
+      "You",
+      "Opo, nandito po ulit ako. Good luck po sa trabaho!"
+     ],
+     [
+      "Them",
+      "Salamat, ikaw rin. Sige!"
+     ],
+     [
+      "You",
+      "Sige po, ingat po!"
+     ],
+     [
+      "Them",
+      "Ingat din, bye!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Uy, bakit ngayon lang kita nakita dito? Hindi ka ba nagsisimba tuwing Linggo?"
+   ],
+   [
+    "Them",
+    "Ha? Nagsisimba naman, iba lang ang oras ko."
+   ],
+   [
+    "You",
+    "Ah, akala ko pa-simbang gabi ka lang para sa wish. Dapat linggo-linggo."
+   ]
+  ],
+  "why": "Hinusgahan ang pananampalataya niya. Personal ’yon, at hindi mo trabahong bantayan.",
+  "repair": "Sorry, hindi ko dapat sinabi ’yon. Natuwa lang ako na may kakilala ako dito. Bili tayo ng bibingka?"
+ },
+ {
+  "id": "pbrownout",
+  "category": "pinoy",
+  "icon": "🕯️",
+  "name": "Brownout or baha chika outside",
+  "caption": "Everyone is out on the street",
+  "heart": "Checking on people and sharing what you have, a fan, a power bank, an update, bonds neighbors faster than any planned hello.",
+  "exit": "Sige po, pasok muna ako. Katok lang po kayo pag may kailangan kayo ha.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Tambayan sa labas",
+    "lines": [
+     [
+      "You",
+      "Brownout din po sa inyo? Akala ko sa amin lang."
+     ],
+     [
+      "Them",
+      "Buong street yata. Kanina pa mga alas-siyete."
+     ],
+     [
+      "You",
+      "May nabasa po ako sa page ng Meralco, baka hanggang alas-diyes daw."
+     ],
+     [
+      "Them",
+      "Naku, ang tagal. Paano na ang isda ko sa ref."
+     ],
+     [
+      "You",
+      "Huwag n’yo na lang po buksan ang ref, tatagal pa ’yon. Kayo po ba, okay lang kayo diyan?"
+     ],
+     [
+      "Them",
+      "Okay naman. Si Nanay lang, mainit sa kuwarto niya."
+     ],
+     [
+      "You",
+      "May rechargeable fan po ako, hindi ko naman gamit. Ipahiram ko po muna sa kanya."
+     ],
+     [
+      "Them",
+      "Naku, nakakahiya naman. Sigurado ka?"
+     ],
+     [
+      "You",
+      "Opo, dalawa naman po ’yon. Kukunin ko lang sandali."
+     ],
+     [
+      "Them",
+      "Salamat ha. Ang bait mo naman. Ano nga ulit pangalan mo?"
+     ],
+     [
+      "You",
+      "[name] po. Ilang taon na po kaming magkapitbahay, ngayon lang tayo nagkausap, haha."
+     ],
+     [
+      "Them",
+      "Oo nga! Kailangan pa pala ng brownout. Ako si [name]."
+     ],
+     [
+      "You",
+      "Nice to meet you po, sa wakas. O, ito po yung fan, fully charged ’yan."
+     ],
+     [
+      "Them",
+      "Salamat talaga. Isasauli ko bukas ng umaga."
+     ],
+     [
+      "You",
+      "Walang problema po. Kumustahin ko po ulit si Nanay bukas."
+     ]
+    ]
+   },
+   {
+    "label": "Maikli lang ang usapan",
+    "lines": [
+     [
+      "You",
+      "Brownout din po sa inyo?"
+     ],
+     [
+      "Them",
+      "Oo, kanina pa. Nakakainis."
+     ],
+     [
+      "You",
+      "Kaya nga po. Baka hanggang alas-diyes daw, sabi sa page ng Meralco."
+     ],
+     [
+      "Them",
+      "Ganun? Sige, salamat sa info."
+     ],
+     [
+      "You",
+      "Wala pong anuman. May kandila po ba kayo? May sobra po ako."
+     ],
+     [
+      "Them",
+      "Meron naman kami, salamat."
+     ],
+     [
+      "You",
+      "Sige po. Kung kailangan n’yo mag-charge, may power bank po ako."
+     ],
+     [
+      "Them",
+      "Okay pa naman battery ko. Salamat ha."
+     ],
+     [
+      "You",
+      "Sige po, dito lang po ako sa tapat kung sakali."
+     ],
+     [
+      "Them",
+      "Sige, salamat. Ingat."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Grabe ’no, brownout na naman. Kasalanan ’to nung kabilang bahay, ang daming aircon."
+   ],
+   [
+    "Them",
+    "Ha? Hindi naman siguro, buong street eh."
+   ],
+   [
+    "You",
+    "Basta, sila ’yon. Alam mo ba, hindi rin sila nagbabayad ng association dues."
+   ]
+  ],
+  "why": "Ginawang tsismis ang brownout. Kung kaya mong siraan ang isang kapitbahay, iisipin niyang siya ang susunod.",
+  "repair": "Ay, huwag mo na pansinin yung sinabi ko, wala naman akong alam. Kayo, okay lang ba kayo diyan?"
+ },
+ {
+  "id": "pvideoke",
+  "category": "pinoy",
+  "icon": "🎤",
+  "name": "Invited to videoke but shy to sing",
+  "caption": "You can join without taking the mic",
+  "heart": "Staying, cheering by name, and helping pick songs shows you want to be with them even if you are not ready to sing.",
+  "exit": "Uwi na ako, salamat sa pag-aya! Sa susunod, isang kanta, promise.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Napakanta rin kahit isa",
+    "lines": [
+     [
+      "Them",
+      "Uy, halika dito! Ikaw na ang susunod, ito ang songbook."
+     ],
+     [
+      "You",
+      "Naku, hindi ako marunong kumanta. Pero dito lang ako, taga-palakpak n’yo."
+     ],
+     [
+      "Them",
+      "Walang ganyan dito! Lahat kami sintunado."
+     ],
+     [
+      "You",
+      "Haha sige, mamaya, pag nakaipon ng lakas ng loob. Sino yung kumanta ng Aegis kanina?"
+     ],
+     [
+      "Them",
+      "Si [name]! Laging ’yan ang kanta niya, hanggang sa birit."
+     ],
+     [
+      "You",
+      "Ang galing niya, abot yung mataas. Ako, hanggang banyo lang ang boses ko."
+     ],
+     [
+      "Them",
+      "Haha e di dito ang banyo mo ngayon. Ano bang trip mong kanta?"
+     ],
+     [
+      "You",
+      "Mga Eraserheads lang, yung hindi kailangang bumirit."
+     ],
+     [
+      "Them",
+      "Ayan! May Ang Huling El Bimbo dito. Sabayan kita para hindi ka mag-isa."
+     ],
+     [
+      "You",
+      "Sige, pero ikaw sa mataas ha. Sa chorus lang ako papasok."
+     ],
+     [
+      "Them",
+      "Deal. O, ipapasok ko na ang numero. Walang atrasan!"
+     ],
+     [
+      "You",
+      "Patay. Sige, pero walang video ha, parang awa n’yo na."
+     ],
+     [
+      "Them",
+      "Haha walang video. Uy, 85 ang score natin!"
+     ],
+     [
+      "You",
+      "Dahil sa ’yo ’yon. Salamat sa pagsabay, hindi ko kaya ’yon mag-isa."
+     ],
+     [
+      "Them",
+      "Sa susunod solo ka na. Tuwing huling Sabado kami dito ha."
+     ]
+    ]
+   },
+   {
+    "label": "Hindi kumanta, okay pa rin",
+    "lines": [
+     [
+      "Them",
+      "Uy, kanta ka naman! Ikaw na lang ang hindi pa."
+     ],
+     [
+      "You",
+      "Pass muna ako sa mic, pero ako na ang taga-hanap ng kanta n’yo."
+     ],
+     [
+      "Them",
+      "Sayang naman. Isa lang!"
+     ],
+     [
+      "You",
+      "Next time talaga. Ngayon, audience muna, kailangan n’yo rin ng papalakpak."
+     ],
+     [
+      "Them",
+      "Haha sige na nga. Hanapin mo yung My Way, kay Tito [name] ’yon."
+     ],
+     [
+      "You",
+      "Ito, nakita ko na. Ipapasok ko na ha."
+     ],
+     [
+      "Them",
+      "Ayan, salamat. Kumain ka na ba? May pancit pa."
+     ],
+     [
+      "You",
+      "Opo, nakadalawang balik na ako. Ang galing pala ni Tito, buo ang boses."
+     ],
+     [
+      "Them",
+      "Dating bandista ’yan eh. Tuwang-tuwa ’yan pag may nakikinig."
+     ],
+     [
+      "You",
+      "Halata. Sige, isa pang kanta niya tapos uuwi na ako."
+     ],
+     [
+      "Them",
+      "Sige. Salamat sa pagpunta ha, kahit hindi ka kumanta."
+     ],
+     [
+      "You",
+      "Salamat sa pag-aya. Sa susunod, isang kanta, promise."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Ayoko, hindi ako mahilig sa ganyan. Ang ingay eh."
+   ],
+   [
+    "Them",
+    "Ay, sige. Kumain ka na lang diyan."
+   ],
+   [
+    "You",
+    "Uuwi na lang siguro ako. Hanggang anong oras ba ’yang ingay n’yo?"
+   ]
+  ],
+  "why": "Tinanggihan ang aya na parang minaliit ang saya nila. Puwedeng humindi sa mic nang hindi humihindi sa tao.",
+  "repair": "Sorry, nahiya lang talaga akong kumanta kaya ganoon ang sagot ko. Puwede bang makinig na lang muna?"
+ },
+ {
+  "id": "pdelivery",
+  "category": "pinoy",
+  "icon": "💧",
+  "name": "Water, LPG, and laundry regulars",
+  "caption": "The kuya and ate who keep the house running",
+  "heart": "Using their name, making their job a little easier, and thanking them for one specific thing makes you the customer they look after first.",
+  "exit": "Salamat po, Kuya. Ingat po sa biyahe, mainit pa naman.",
+  "text": true,
+  "branches": [
+   {
+    "label": "Kuya sa tubig, may kaunting kuwento",
+    "lines": [
+     [
+      "You",
+      "Kuya [name], good morning po! Pa-deliver po ng dalawang gallon pag may biyahe na kayo."
+     ],
+     [
+      "Them",
+      "Sige po, mga alas-diyes nandiyan na ako."
+     ],
+     [
+      "You",
+      "Salamat po. Walang problema kung ma-late, nasa bahay lang ako."
+     ],
+     [
+      "Them",
+      "Tao po! Tubig po, dalawang gallon."
+     ],
+     [
+      "You",
+      "Uy Kuya, salamat. Bukas na po ang gate, saka nilabas ko na yung mga walang laman."
+     ],
+     [
+      "Them",
+      "Ay salamat po, malaking tulong. Saan ko po ilalagay?"
+     ],
+     [
+      "You",
+      "Diyan na lang po sa may pinto, ako na magpapasok. Mabigat na ’yan sa init."
+     ],
+     [
+      "Them",
+      "Sanay na po. Pang-labinlima ko na ’to ngayong umaga."
+     ],
+     [
+      "You",
+      "Labinlima! Kaya pala lagi kayong on time. Tubig po muna, malamig ’yan."
+     ],
+     [
+      "Them",
+      "Naku salamat po. Uhaw na nga ako kanina pa, haha."
+     ],
+     [
+      "You",
+      "Nagtitinda ng tubig pero walang mainom, haha. Ito po bayad, sakto na."
+     ],
+     [
+      "Them",
+      "Haha totoo po ’yan. Salamat po. Sa Huwebes po ulit?"
+     ],
+     [
+      "You",
+      "Opo, Huwebes. Ite-text ko po kayo sa umaga para hindi kayo maghintay."
+     ],
+     [
+      "Them",
+      "Sige po, salamat. Ingat po kayo."
+     ],
+     [
+      "You",
+      "Kayo po ang mag-ingat. Salamat ulit, Kuya [name]!"
+     ]
+    ]
+   },
+   {
+    "label": "Sa laundry shop, mabilisan",
+    "lines": [
+     [
+      "You",
+      "Good afternoon po, Ate. Kukunin ko lang po yung labada, kay [name] po."
+     ],
+     [
+      "Them",
+      "Sandali lang po. Ito, walong kilo. May isa pong medyas na walang kapares."
+     ],
+     [
+      "You",
+      "Ay, sa akin po ’yon, lagi akong nawawalan. Salamat po sa pag-check."
+     ],
+     [
+      "Them",
+      "Haha sige po. Dalawang daan at kuwarenta lahat."
+     ],
+     [
+      "You",
+      "Ito po. Ate, ang ayos po ng tupi n’yo last time, kasya agad sa cabinet."
+     ],
+     [
+      "Them",
+      "Ay salamat po. Si [name] po ang nagtutupi niyan."
+     ],
+     [
+      "You",
+      "Pakisabi po salamat. Ano pong oras kayo pinakamaluwag, para doon ako magdadala?"
+     ],
+     [
+      "Them",
+      "Mga umaga po ng Martes at Miyerkoles."
+     ],
+     [
+      "You",
+      "Sige po, Martes ako magdadala. Hindi ko na po mamadaliin."
+     ],
+     [
+      "Them",
+      "Salamat po, ma’am. Ingat po!"
+     ],
+     [
+      "You",
+      "Salamat din po. Sa Martes po ulit!"
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Kuya, bakit ngayon lang kayo? Sabi n’yo alas-diyes, alas-onse na."
+   ],
+   [
+    "Them",
+    "Pasensya na po, ang daming deliver ngayong umaga."
+   ],
+   [
+    "You",
+    "Dapat inuna n’yo ako, matagal na akong customer. Ipasok n’yo na ’yan sa kusina, bilis."
+   ]
+  ],
+  "why": "Pinagalitan at inutusan nang walang po o salamat. Tao rin si Kuya, hindi lang serbisyo.",
+  "repair": "Pasensya na po Kuya, nainip lang ako. Salamat po sa pagdala, alam kong marami kayong ruta."
+ },
+ {
+  "id": "pbarangay",
+  "category": "pinoy",
+  "icon": "🏛️",
+  "name": "Ask the kapitan or tanod for help",
+  "caption": "A clearance, a streetlight, or a noise complaint",
+  "heart": "Greeting first, stating one clear request, and thanking them for something they already did makes officials want to help you, not avoid you.",
+  "exit": "Maraming salamat po, Kap. Babalik po ako sa Huwebes para mag-follow up.",
+  "text": false,
+  "branches": [
+   {
+    "label": "Inasikaso agad",
+    "lines": [
+     [
+      "You",
+      "Magandang umaga po, Kap. Ako po si [name], taga-[place] street. May isa lang po sana akong ilalapit."
+     ],
+     [
+      "Them",
+      "Magandang umaga. Sige, ano ’yon?"
+     ],
+     [
+      "You",
+      "Yung poste po ng ilaw sa kanto namin, dalawang linggo nang patay. Madilim po pag gabi."
+     ],
+     [
+      "Them",
+      "Ah, sa may tindahan ni Aling [name]? May nag-report na rin niyan."
+     ],
+     [
+      "You",
+      "Opo, doon nga po. May mga estudyante po kasing dumadaan pag gabi."
+     ],
+     [
+      "Them",
+      "Sige, ipapa-follow up ko sa munisipyo. Baka sa Huwebes may dumating."
+     ],
+     [
+      "You",
+      "Salamat po. May picture po ako dito at numero ng poste, kung makakatulong."
+     ],
+     [
+      "Them",
+      "Ay maganda ’yan. I-send mo kay Sec, siya ang gumagawa ng request."
+     ],
+     [
+      "You",
+      "Sige po, ngayon din. Salamat din po pala sa paglilinis ng kanal last month, hindi na bumaha sa amin."
+     ],
+     [
+      "Them",
+      "Uy, napansin mo pala! Ang tagal naming hinintay ang budget diyan."
+     ],
+     [
+      "You",
+      "Ramdam po namin. Kung kailangan po ng pipirma na residente, isasama ko ang kapitbahay ko."
+     ],
+     [
+      "Them",
+      "Maganda ’yan, mas mabilis pag marami. Dalhin mo kay Sec."
+     ],
+     [
+      "You",
+      "Sige po, Kap. Babalik po ako sa Huwebes para kumustahin."
+     ],
+     [
+      "Them",
+      "Sige, hanapin mo lang ako dito. Salamat sa pag-report."
+     ]
+    ]
+   },
+   {
+    "label": "Busy si Kap, tanod ang kausap",
+    "lines": [
+     [
+      "You",
+      "Magandang gabi po, Kuya. Nandiyan po ba si Kap? May ilalapit lang po sana."
+     ],
+     [
+      "Them",
+      "May meeting pa si Kap. Ano ba ’yon?"
+     ],
+     [
+      "You",
+      "Yung videoke po sa tapat namin, lampas alas-dose na po lagi. May baby po kasi sa bahay."
+     ],
+     [
+      "Them",
+      "Ah, sa [place] street ba? May nagreklamo na rin diyan dati."
+     ],
+     [
+      "You",
+      "Opo. Ayoko naman po silang awayin, kaya dito na lang po ako lumapit."
+     ],
+     [
+      "Them",
+      "Tama ’yan. Dadaanan namin mamaya sa ronda."
+     ],
+     [
+      "You",
+      "Salamat po. Puwede po bang hindi na mabanggit kung sino ang nagsabi?"
+     ],
+     [
+      "Them",
+      "Oo, hindi namin sasabihin. Ordinansa naman talaga ’yon."
+     ],
+     [
+      "You",
+      "Salamat po, Kuya. Ano pong pangalan n’yo para alam ko kung sino ang hahanapin?"
+     ],
+     [
+      "Them",
+      "[name]. Ako ang naka-duty tuwing gabi."
+     ],
+     [
+      "You",
+      "Sige po, Kuya [name]. Ingat po sa ronda, salamat ulit."
+     ],
+     [
+      "Them",
+      "Sige, kami na bahala."
+     ]
+    ]
+   }
+  ],
+  "bad": [
+   [
+    "You",
+    "Kap, ano ba naman ’yang ilaw sa kanto? Ang tagal na, wala kayong ginagawa."
+   ],
+   [
+    "Them",
+    "Teka lang, may proseso kasi ’yan sa munisipyo."
+   ],
+   [
+    "You",
+    "Puro kayo proseso. Saan ba napupunta ang buwis namin? Kilala ko si Mayor ha."
+   ]
+  ],
+  "why": "Sinimulan sa paninisi at nagbanta pa ng koneksyon. Lalong tatamarin ang tao pag inaway mo muna.",
+  "repair": "Pasensya na po Kap, pagod lang ako. Ano po bang puwede kong ipasa para mapabilis ang request?"
+ }
+]

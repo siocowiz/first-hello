@@ -1,0 +1,743 @@
+[
+{
+"id": "mparents",
+"category": "kin",
+"icon": "🚪",
+"name": "Meet your partner’s parents",
+"caption": "First visit, first dinner at their house",
+"heart": "Parents warm up to someone who is respectful, eats their food gladly, and already knows a small detail about them.",
+"exit": "Salamat po sa hapunan, Tita, Tito. Ang sarap po talaga ng sinigang. Ingat po kayo.",
+"text": false,
+"branches": [
+{"label": "Warm at makuwento sila", "lines": [
+["You", "Magandang gabi po, Tito, Tita. Mano po."],
+["Them", "Kaawaan ka ng Diyos. Ikaw pala yung kinukuwento ni [name]. Pasok, pasok."],
+["You", "Opo. May dala po akong kaunting [food] galing [place], sana po magustuhan n’yo."],
+["Them", "Naku, nag-abala ka pa. Paborito ’yan ng Tito mo."],
+["You", "Buti po! Nabanggit po kasi ni [name] na mahilig si Tito sa matamis."],
+["Them", "Haha, sinumbong na pala ako. O, upo ka, may sinigang."],
+["You", "Ang bango po. Kayo po ba ang nagluto, Tita?"],
+["Them", "Oo, sa bayabas ’yan, hindi sampalok. Recipe pa ng nanay ko."],
+["You", "Ay, first time ko po sa bayabas. Sa amin po laging sampalok, minsan yung nasa sachet lang, haha."],
+["Them", "Haha! Tikman mo muna. Taga-saan ba ang pamilya mo?"],
+["You", "Taga-[place] po. Doon pa rin po nakatira ang parents ko."],
+["Them", "Ah, may pinsan ako diyan dati. O sige, kain na, lalamig."],
+["You", "Salamat po. Tita, ang sarap po. Pwede po bang humingi pa ng sabaw?"],
+["Them", "Aba, oo naman! Balik ka ha, magluluto ako ng kare-kare."]
+]},
+{"label": "Tahimik at nagmamasid sila", "lines": [
+["You", "Magandang gabi po, Tito, Tita. Mano po."],
+["Them", "Magandang gabi. Upo ka."],
+["You", "Salamat po. May dala po akong kaunting [food], pang-meryenda po."],
+["Them", "Salamat. Ilagay mo na lang diyan."],
+["You", "Opo. Ang ganda po ng mga halaman n’yo sa labas, Tita. Kayo po ang nag-aalaga?"],
+["Them", "Oo. Yung iba, galing pa sa probinsya."],
+["You", "Ang lulusog po. Yung sa amin po, isang linggo lang, patay na, haha."],
+["Them", "Sobra siguro sa dilig."],
+["You", "Ay, baka nga po. Araw-araw ko po kasing dinidiligan."],
+["Them", "Dalawang beses lang sa isang linggo. O, kain na tayo."],
+["You", "Sige po, susubukan ko po ’yan. Tulungan ko na po kayong maghain?"],
+["Them", "Hindi na, bisita ka. Upo ka lang diyan."],
+["You", "Salamat po sa pagtanggap sa akin, Tita, Tito."],
+["Them", "Sige. Mag-ingat kayo pauwi mamaya."]
+]}
+],
+"bad": [
+["You", "Tito, magkano po kaya bili n’yo sa bahay na ’to? Ang laki po eh."],
+["Them", "Ah... matagal na ’yan."],
+["You", "Sa amin po mas malaki pa, tapos may dalawang kotse pa po kami."]
+],
+"why": "Pera agad ang tanong, tapos nagyabang pa. Unang kita pa lang, sinusukat mo na sila.",
+"repair": "Pasensya po, Tito, kinakabahan lang po ako. Ang gusto ko pong sabihin, ang presko po dito sa bahay n’yo."
+},
+{
+"id": "mbiyenan",
+"category": "kin",
+"icon": "🔧",
+"name": "The quiet father-in-law or tito",
+"caption": "He says little; find his thing",
+"heart": "A quiet man opens up when you ask him to teach you the one thing he knows best.",
+"exit": "Salamat po sa turo, Pa. Babalitaan ko po kayo kung gumana.",
+"text": false,
+"branches": [
+{"label": "Napakuwento sa hilig niya", "lines": [
+["You", "Pa, kayo po ba ang nag-ayos nitong gripo sa labas? Hindi na tumutulo ah."],
+["Them", "Oo. Goma lang pala ang sira."],
+["You", "Goma lang po? Akala ko papalitan na yung buong gripo."],
+["Them", "Hindi. Sampung piso lang yung goma sa hardware."],
+["You", "Grabe. Ako po, tumawag ng tubero sa amin, siningil ako ng limang daan."],
+["Them", "Haha. Naloko ka. Madali lang ’yon."],
+["You", "Oo nga po eh. Paano n’yo po natutunan lahat ’yan?"],
+["Them", "Sa barko dati. Walang tubero doon, ikaw lahat."],
+["You", "Ay, nag-barko po pala kayo! Ilang taon po?"],
+["Them", "Labing-walo. Makina ang hawak ko. Mas mahirap pa sa gripo ’yon."],
+["You", "Kaya pala. Pa, may tumutulo rin po sa lababo namin. Pwede ko po bang ipakita yung picture?"],
+["Them", "Patingin. Ah, teflon lang ’yan. Dalhin mo, turuan kita sa Linggo."],
+["You", "Talaga po? Sige po, dadalhin ko. Ako na po bahala sa meryenda."],
+["Them", "Sige. Pandesal lang, ayos na."]
+]},
+{"label": "Maikli pa rin ang sagot", "lines": [
+["You", "Pa, ang ganda po ng laban kagabi. Napanood n’yo po?"],
+["Them", "Oo, napanood ko."],
+["You", "Akala ko po talo na sa third quarter eh."],
+["Them", "Hmm. Mahina depensa."],
+["You", "Sino po sa tingin n’yo ang dapat nagbantay?"],
+["Them", "Yung bagong pasok. Mas mabilis."],
+["You", "Ay, oo nga po. Hindi ko napansin ’yon."],
+["Them", "Hmm. Ganun talaga."],
+["You", "Kape po, Pa? Magtitimpla po ako, isasabay ko na kayo."],
+["Them", "Sige. Walang asukal."],
+["You", "Opo, walang asukal. Eto po. Sa Linggo po yung Game 3, dito po ako manonood kung okay lang."],
+["Them", "Sige. Alas-siyete ’yon."]
+]}
+],
+"bad": [
+["You", "Pa, ba’t ang tahimik n’yo po? May problema po ba? Galit po ba kayo sa akin?"],
+["Them", "Wala."],
+["You", "Kasi po parang ayaw n’yo sa akin eh. Sabihin n’yo lang po."]
+],
+"why": "Ginawa mong problema ang pagiging tahimik niya. Lalo siyang nailang at napilitang magpaliwanag.",
+"repair": "Pasensya po, Pa, ako lang po ’yon. Timpla ko na lang po kayo ng kape?"
+},
+{
+"id": "mlola",
+"category": "kin",
+"icon": "👵",
+"name": "Sit with Lola’s old stories",
+"caption": "Ask about the old days, then listen",
+"heart": "Elders light up when someone sits down, asks about their youth, and lets them tell it at their own pace.",
+"exit": "Salamat po sa kuwento, La. Sa susunod po, yung tungkol naman kay Lolo.",
+"text": false,
+"branches": [
+{"label": "Ang haba ng kuwento ni Lola", "lines": [
+["You", "La, mano po. Dito po muna ako sa tabi n’yo ha."],
+["Them", "O, apo. Buti naman, walang kumakausap sa akin dito."],
+["You", "La, kayo po ba ’to sa picture? Ang ganda n’yo po, ilang taon kayo dito?"],
+["Them", "Disinuwebe. Sa plaza ’yan, pista ng [place]."],
+["You", "Pista po? Ano pong ginagawa n’yo noon pag pista?"],
+["Them", "Sayawan! Hanggang madaling-araw. Doon ko nakilala ang Lolo mo."],
+["You", "Ay! Paano po siya lumapit sa inyo?"],
+["Them", "Hindi lumapit. Pinadaan sa pinsan ko ang sulat. Torpe ’yon."],
+["You", "Haha! Si Lolo, torpe? Mana po pala ako sa kanya."],
+["Them", "Haha! Ikaw talaga. Tatlong sulat bago ko sinagot."],
+["You", "Tatlo po! Nasa inyo pa po ba yung mga sulat?"],
+["Them", "Nasa baul, sa kuwarto. Ipapakita ko sa ’yo minsan."],
+["You", "Gusto ko pong makita, La. Sa Linggo po, pagbalik ko, dala ako ng puto."],
+["Them", "Sige, apo. Yung may keso ha."]
+]},
+{"label": "Pagod o malilimutin si Lola", "lines": [
+["You", "La, mano po. Si [name] po ito, anak ni [name]."],
+["Them", "Ah... oo. Kumain ka na?"],
+["You", "Opo, La, tapos na po. Kayo po, nag-meryenda na?"],
+["Them", "Hindi ko alam. Siguro."],
+["You", "Sige po. La, taga-[place] po kayo dati, ’di ba? Maganda po ba doon?"],
+["Them", "May ilog doon. Malinaw."],
+["You", "Naliligo po kayo doon nung bata kayo?"],
+["Them", "Oo. Kasama mga kapatid ko. Ang lamig."],
+["You", "Ang sarap po siguro. Dito po, puro aircon lang ang lamig namin, haha."],
+["Them", "Inaantok na ako, apo."],
+["You", "Sige po, La, pahinga po kayo. Aayusin ko lang po ang kumot n’yo."],
+["Them", "Salamat. Balik ka ha."],
+["You", "Opo, babalik po ako. Kuwento n’yo po ulit yung ilog."]
+]}
+],
+"bad": [
+["You", "La, naaalala n’yo po ba ako? Sino po ako? Sige nga po, hulaan n’yo."],
+["Them", "Ah... ikaw si..."],
+["You", "Hala, nakalimutan n’yo na po ako! Ilang beses na po akong pumunta dito eh."]
+],
+"why": "Na-test mo ang memorya niya sa harap ng iba. Napahiya siya imbes na natuwa.",
+"repair": "Okay lang po ’yon, La. Si [name] po ako, apo n’yo. Kuwentuhan n’yo na lang po ako tungkol sa [place]."
+},
+{
+"id": "mpamangkin",
+"category": "kin",
+"icon": "🎧",
+"name": "Talk to a teenage pamangkin",
+"caption": "Curious, not cringe, no sermon",
+"heart": "Teens like the adult who asks about their world like a beginner and never turns it into a lecture.",
+"exit": "Sige, hindi na kita guguluhin. Send mo sa akin yung kanta ha.",
+"text": false,
+"branches": [
+{"label": "Nag-open up siya", "lines": [
+["You", "Uy, [name]. Ano ’yang pinapakinggan mo? Mukhang seryoso ka diyan."],
+["Them", "Wala po, tito. Banda lang."],
+["You", "Anong banda? Baka kilala ko. O baka hindi, matanda na ako."],
+["Them", "Haha. [band] po. Hindi n’yo po yata alam."],
+["You", "Hindi nga. Ano yung isang kanta na dapat kong pakinggan muna?"],
+["Them", "Hmm. Yung [song] po siguro. Yun yung pinaka-chill."],
+["You", "Sige, ise-save ko. Tumutugtog ka rin ba o nakikinig lang?"],
+["Them", "Nag-gigitara po ako konti. Self-study lang sa YouTube."],
+["You", "Uy, mahirap ’yon ah. Ako, sinubukan ko dati, sumuko ako sa F chord."],
+["Them", "Haha, lahat po sumusuko doon. Masakit sa daliri."],
+["You", "Buti nalampasan mo. Anong kanta na kaya mo ngayon?"],
+["Them", "Dalawa pa lang po. Gusto n’yo po marinig mamaya?"],
+["You", "Oo naman, pag ready ka. Walang pilitan."],
+["Them", "Sige po, tito. After kumain."]
+]},
+{"label": "Tipid ang sagot niya", "lines": [
+["You", "Uy, [name]. Anong nilalaro mo?"],
+["Them", "ML lang po."],
+["You", "Ah. Panalo ba?"],
+["Them", "Talo po. Bano yung kakampi."],
+["You", "Aray. Sa badminton, ako yung banong kakampi, kaya gets ko sila, haha."],
+["Them", "Haha. Okay po."],
+["You", "Sige, laro ka lang. May lechon na pala sa mesa, baka maubusan ka ng balat."],
+["Them", "Ay, sige po. Tapusin ko lang ’to."],
+["You", "Sige. Itatabi kita ng konti."],
+["Them", "Thank you po, tito."],
+["You", "No problem. Good luck sa next game."],
+["Them", "Sige po, tito."]
+]}
+],
+"bad": [
+["You", "Lagi ka na lang naka-cellphone. May jowa ka na ba? Kumusta grades mo?"],
+["Them", "Okay lang po."],
+["You", "Nung panahon namin, walang ganyan. Kaya kayo ngayon, ang hihina n’yo eh."]
+],
+"why": "Sermon at usisa agad. Parang interrogation, kaya nagsara na siya.",
+"repair": "Joke lang, sorry, tunog-matanda ako. Ano ba yang nilalaro mo, maganda ba?"
+},
+{
+"id": "minaanak",
+"category": "kin",
+"icon": "🎁",
+"name": "Time with your inaanak",
+"caption": "More than the Christmas envelope",
+"heart": "A godchild remembers the ninong or ninang who knew what they were into, not the amount in the ampao.",
+"exit": "Sige, [child]. Sa Sabado ha, ikaw ang magtuturo sa akin.",
+"text": false,
+"branches": [
+{"label": "Excited ang bata", "lines": [
+["Them", "Mano po, Ninong. Merry Christmas po."],
+["You", "Merry Christmas, [child]! Ang tangkad mo na. Eto, para sa ’yo."],
+["Them", "Thank you po!"],
+["You", "Sabi ng mama mo, nasa swimming team ka na raw. Totoo?"],
+["Them", "Opo! Freestyle po. May meet po kami sa January."],
+["You", "Wow. Anong pinakamahirap sa training?"],
+["Them", "Yung gising po ng 5 a.m. Ang lamig ng tubig."],
+["You", "Naku, hindi ko kaya ’yon. Ako, lumulubog pa nga sa pool."],
+["Them", "Haha! Hindi po kayo marunong lumangoy, Ninong?"],
+["You", "Langoy-aso lang. Turuan mo nga ako minsan."],
+["Them", "Sige po! Madali lang po yung floating."],
+["You", "Deal. Kailan ulit yung meet mo? Gusto kong manood."],
+["Them", "January 18 po, sa [place]. Punta po kayo ha!"],
+["You", "Ilalagay ko na sa calendar. Mag-cheer ako nang malakas."],
+["Them", "Yehey! Sasabihin ko po kay Mama."]
+]},
+{"label": "Mahiyain ang bata", "lines": [
+["You", "Hi, [child]. Merry Christmas. Eto, para sa ’yo."],
+["Them", "Thank you po."],
+["You", "Ang ganda ng drawing sa bag mo. Ikaw gumawa?"],
+["Them", "Opo, ako po."],
+["You", "Ang galing ng kulay. Dragon ba ’yan?"],
+["Them", "Hindi po. Axolotl po."],
+["You", "Ay, sorry, axolotl pala. Hindi ko alam ’yon. Saan sila nakatira?"],
+["Them", "Sa tubig po. Sa Mexico."],
+["You", "Uy, may natutunan ako ngayon. Salamat ha."],
+["Them", "Opo, wala pong anuman."],
+["You", "Sige, laro ka na ulit. Next time, dalhan kita ng drawing pad."],
+["Them", "Sige po. Thank you po, Ninong."]
+]}
+],
+"bad": [
+["You", "O, eto aguinaldo mo. Malaki ’yan ha, wag mong sasabihin sa ibang inaanak ko."],
+["Them", "Thank you po."],
+["You", "Kiss ka muna kay Ninong. Sige na, ang arte naman, binigyan na nga kita eh."]
+],
+"why": "Naging bayaran ang lambing. Pinilit mo ang bata, kaya takot na lang ang naiwan.",
+"repair": "Joke lang, kahit hindi na. Apir na lang tayo, okay ba?"
+},
+{
+"id": "mbalikbayan",
+"category": "kin",
+"icon": "🧳",
+"name": "Welcome a balikbayan relative",
+"caption": "First days home after years abroad",
+"heart": "Someone long away feels at home when you ask what they missed and help them get it, not what they brought.",
+"exit": "Pahinga ka muna, Tita. Bukas, ako bahala sa taho mo.",
+"text": false,
+"branches": [
+{"label": "Sabik siyang magkuwento", "lines": [
+["You", "Tita [name]! Welcome home po. Kumusta ang biyahe, nakatulog ba kayo?"],
+["Them", "Naku, hindi! Labing-anim na oras, tapos may umiiyak na baby sa likod."],
+["You", "Aray. Upo po muna kayo. Anong unang gusto n’yong kainin dito?"],
+["Them", "Taho! Limang taon akong walang taho, alam mo ba?"],
+["You", "Limang taon! May dumadaan po dito tuwing umaga, mga alas-sais."],
+["Them", "Talaga? Gisingin mo ako ha. Doon kasi, puro tinapay at salad."],
+["You", "Opo, ako na bibili. Ano pong pinaka-na-miss n’yo bukod sa pagkain?"],
+["Them", "Yung ingay. Doon, ang tahimik, nakakalungkot minsan."],
+["You", "Dito po, sobra naman. May videoke pa yung kapitbahay hanggang hatinggabi, haha."],
+["Them", "Haha! Okay lang, na-miss ko rin ’yon."],
+["You", "Tita, may gusto po ba kayong puntahan? Free po ako sa Sabado, pwede ko kayong samahan."],
+["Them", "Gusto ko sanang dalawin ang puntod ni Nanay."],
+["You", "Sige po, samahan ko kayo. Dadaan tayo ng bulaklak."],
+["Them", "Salamat, anak. Ang bait mo pa rin."]
+]},
+{"label": "Pagod at may jet lag", "lines": [
+["You", "Tita [name], welcome home po! Kumusta ang biyahe?"],
+["Them", "Pagod. Parang lumulutang pa ako."],
+["You", "Jet lag po ’yan. Gusto n’yo po ng tubig o mainit na sabaw?"],
+["Them", "Tubig lang muna. Salamat."],
+["You", "Eto po. Naka-aircon na po yung kuwarto n’yo, tulog po muna kayo kung gusto n’yo."],
+["Them", "Ay, salamat. Pasensya na, hindi ako makakuwento."],
+["You", "Wala po ’yon. Mamaya na ang kuwentuhan, andito lang kami."],
+["Them", "Gisingin n’yo ako pag hapunan ha."],
+["You", "Opo. May gusto po ba kayong ulam? Sasabihin ko kay Mama."],
+["Them", "Kahit ano. Basta may kanin."],
+["You", "Haha, maraming kanin dito, Tita. Pahinga po kayo."],
+["Them", "Sige. Salamat, ha."]
+]}
+],
+"bad": [
+["You", "Tita! Asan na pasalubong ko? Yung sapatos na sinabi ko sa chat ha."],
+["Them", "Ay, nasa maleta pa..."],
+["You", "Dollar naman sahod n’yo doon eh. Magkano po ba kinikita n’yo sa isang buwan?"]
+],
+"why": "Pasalubong at sahod agad ang hanap. Parang ATM ang turing, hindi kamag-anak.",
+"repair": "Biro lang po ’yon, Tita, sorry. Ang totoo, masaya lang ako na nandito na kayo. Kumusta po ang biyahe?"
+},
+{
+"id": "mofwcall",
+"category": "kin",
+"icon": "📱",
+"name": "Video call with an OFW relative",
+"caption": "Beyond kumusta and okay lang",
+"heart": "A relative far away feels close when you ask about their ordinary day and bring them small news from home.",
+"exit": "Sige po, Tita, tulog na kayo. Send ko yung picture ng mga halaman n’yo bukas.",
+"text": true,
+"branches": [
+{"label": "Mahaba ang kuwentuhan", "lines": [
+["You", "Tita, gising pa po kayo? Video call tayo saglit, may ipapakita ako."],
+["Them", "O, sige! Kakauwi ko lang galing duty. Ano ’yon?"],
+["You", "Eto po, tingnan n’yo. Namunga na yung kalamansi n’yo sa likod."],
+["Them", "Ay! Ang dami! Akala ko patay na ’yan nung umalis ako."],
+["You", "Buhay na buhay po. Si Mama, araw-araw kinakausap pa."],
+["Them", "Haha! Mana talaga sa lola mo. Kumusta kayo diyan?"],
+["You", "Okay naman po. Kayo, anong kinain n’yo ngayong araw?"],
+["Them", "Naku, nag-adobo ako! Pero iba ang toyo dito, matamis."],
+["You", "Matamis na adobo, haha. Nagustuhan po ba ng mga ka-flat n’yo?"],
+["Them", "Ubos! Yung taga-India, humingi pa ng recipe."],
+["You", "Uy, sikat na kayo diyan. Day off n’yo po ba bukas?"],
+["Them", "Sa Biyernes pa. Pupunta kami sa dagat, first time ko."],
+["You", "Ang saya! Picture-an n’yo po ha, gusto kong makita."],
+["Them", "Sige, sige. O, antok na ako. Salamat sa tawag, ha."],
+["You", "Opo, tulog na kayo. Tawag ulit ako sa Biyernes ng gabi."]
+]},
+{"label": "Pagod siya, maikli lang", "lines": [
+["You", "Tita, gising pa po kayo? Tawag sana ako saglit."],
+["Them", "Gising pa, pero pagod. Double shift kanina."],
+["You", "Ay, grabe. Sige po, dalawang minuto lang ako. Kumain na po kayo?"],
+["Them", "Tinapay lang. Tinatamad na akong magluto."],
+["You", "Gets po. May ipapakita lang ako, tapos pahinga na kayo. Eto, yung kalamansi n’yo."],
+["Them", "Uy, may bunga na! Salamat, natuwa naman ako."],
+["You", "Yun lang po talaga. Kailan po day off n’yo?"],
+["Them", "Sa Biyernes pa."],
+["You", "Sige po, Biyernes na lang ako tatawag, mas mahaba. Tulog na po kayo."],
+["Them", "Salamat, ha. Pakisabi sa Mama mo, miss ko na siya."],
+["You", "Sasabihin ko po. Ingat po kayo diyan, Tita."],
+["Them", "Sige. Bye, anak."]
+]}
+],
+"bad": [
+["You", "Tita, kumusta? Okay lang? Ah okay. Siya nga pala, may hihingin sana ako."],
+["Them", "Ano ’yon?"],
+["You", "Nasira kasi phone ko. Baka pwedeng padalhan n’yo ako, kahit yung mura lang na iPhone."]
+],
+"why": "Tumawag ka lang pala para humingi. Ramdam niyang hindi siya ang kinukumusta.",
+"repair": "Sorry po, Tita, mali yung dating ko. Kalimutan n’yo na ’yon. Kumusta po talaga kayo, kumakain ba kayo nang maayos?"
+},
+{
+"id": "mkapatid",
+"category": "kin",
+"icon": "🧩",
+"name": "Reconnect with a distant sibling",
+"caption": "You drifted; start small and specific",
+"heart": "A shared childhood memory with no blame attached makes it easy for a sibling to come back.",
+"exit": "Sige, hindi na kita aabalahin. Masaya lang ako na nakausap kita.",
+"text": true,
+"branches": [
+{"label": "Bumalik ang dating kulitan", "lines": [
+["You", "Uy, [name]. Dumaan ako sa dating tindahan ni Aling [name]. Naalala kita, yung utang nating ice candy."],
+["Them", "Hahaha! Buhay pa pala ’yon? Hindi pa natin nabayaran yata."],
+["You", "Sarado na, kaya ligtas tayo. Pero andun pa yung puno ng aratilis."],
+["Them", "Yung inakyat mo tapos nahulog ka? Umiyak ka nun eh."],
+["You", "Hindi ako umiyak. Napuwing lang ako. Sa buong mukha."],
+["Them", "Haha, sige, kunwari. Ba’t ka napadpad doon?"],
+["You", "May client lang ako malapit. Kumusta ka? Kumusta si [child]?"],
+["Them", "Okay naman. Grade 2 na, ang kulit, mana sa ’yo."],
+["You", "Grade 2 na?! Ang tagal ko na palang hindi nakakadalaw. Sorry ha."],
+["Them", "Ako rin naman. Busy lang tayong pareho."],
+["You", "Pwede ba akong dumaan sa Linggo? Dala ako ng ice candy, bayad-utang."],
+["Them", "Haha, sige. Dito ka na mag-lunch. Magluluto ako ng pansit."],
+["You", "Game. Mga 11 ako diyan. Anong gusto ni [child], para may dala ako?"],
+["Them", "Kahit ano, basta may dinosaur. Sige, kita tayo."]
+]},
+{"label": "Malamig pa ang sagot", "lines": [
+["You", "Uy, [name]. Dumaan ako sa dating tindahan ni Aling [name]. Naalala kita."],
+["Them", "Ah. Okay. Ikaw pala."],
+["You", "Andun pa yung puno ng aratilis. Natawa lang ako, kaya nag-message ako."],
+["Them", "Matagal na ’yon."],
+["You", "Oo nga. Matagal na rin tayong hindi nag-uusap. Kasalanan ko rin ’yon."],
+["Them", "Busy lang ako lagi."],
+["You", "Gets. Walang pressure ha. Gusto ko lang malaman mong naaalala kita."],
+["Them", "Sige. Salamat sa message."],
+["You", "Kumusta si [child]?"],
+["Them", "Okay naman. Malaki na."],
+["You", "Buti naman. Pag may time ka, kape tayo, libre ko. Kahit kailan."],
+["Them", "Tingnan natin. Ingat."],
+["You", "Ingat din kayo diyan."]
+]}
+],
+"bad": [
+["You", "Uy, buhay ka pa pala. Ni hindi ka man lang nangumusta kahit kailan."],
+["Them", "Ikaw rin naman ah."],
+["You", "Ako na naman? Ikaw yung hindi pumunta nung birthday ni Mama. Tanda ko pa ’yon."]
+],
+"why": "Sumbat ang pambungad. Imbes na magkalapit, binuksan ulit ang lumang away.",
+"repair": "Sorry, mali yung simula ko. Na-miss lang talaga kita, hindi ko lang alam paano sabihin."
+},
+{
+"id": "mbagongsalta",
+"category": "kin",
+"icon": "🪑",
+"name": "Welcome a cousin’s new partner",
+"caption": "They know no one at the handaan",
+"heart": "The person who saves a nervous newcomer from standing alone is the one they remember and trust.",
+"exit": "Iwan muna kita kay [name] ha. Kung may kailangan ka, nasa kusina lang ako.",
+"text": false,
+"branches": [
+{"label": "Naging komportable siya", "lines": [
+["You", "Hi! Ikaw si [name], ’di ba? Ako si [name], pinsan ni [name]. Welcome!"],
+["Them", "Ay, hello po! Opo. Medyo kinakabahan nga po ako, ang dami n’yo."],
+["You", "Haha, oo, maingay kami. Wag kang mag-alala, hindi ko rin kabisado lahat ng pangalan."],
+["Them", "Haha, talaga po? Buti na lang."],
+["You", "Kumain ka na? Mauubos na yung lumpia, tara, kuha tayo."],
+["Them", "Sige po! Kanina ko pa nga tinitingnan, nahihiya lang ako."],
+["You", "Dito, walang hiya-hiya sa pagkain. Paano kayo nagkakilala ni [name]?"],
+["Them", "Sa climbing gym po. Tinuruan niya ako, tapos siya yung nahulog."],
+["You", "Hahaha! Hindi niya kinuwento ’yan sa amin. Matagal ka nang nagka-climb?"],
+["Them", "Mga isang taon po. Kayo po, may sport?"],
+["You", "Badminton, pero pang-pawis lang, hindi pang-medal."],
+["Them", "Uy, gusto ko rin pong subukan ’yon."],
+["You", "Sama kayo ni [name] minsan. Tara, ipakilala kita kay Tita [name], mabait ’yon."],
+["Them", "Sige po. Salamat po talaga, ha."]
+]},
+{"label": "Mahiyain, kaunti lang ang salita", "lines": [
+["You", "Hi! Ikaw si [name], ’di ba? Ako si [name], pinsan ni [name]."],
+["Them", "Hello po. Opo, ako po."],
+["You", "Welcome ha. Maingay kami, pasensya na."],
+["Them", "Okay lang po."],
+["You", "Kumain ka na ba? May lumpia pa doon."],
+["Them", "Mamaya na lang po, hintayin ko po si [name]."],
+["You", "Sige. Eto na lang, juice muna. Malamig pa."],
+["Them", "Ay, thank you po."],
+["You", "Kung gusto mo ng tahimik, may upuan sa may garahe, presko doon."],
+["Them", "Sige po, salamat po."],
+["You", "No problem. Andito lang ako kung may kailangan ka."],
+["Them", "Opo. Thank you po ulit."]
+]}
+],
+"bad": [
+["You", "Ikaw pala yung bago ni [name]! Mas maganda ka sa ex niya, promise."],
+["Them", "Ah... thank you po?"],
+["You", "Kailan kasal? Ilang taon ka na ba? Ano trabaho ng parents mo?"]
+],
+"why": "Kinumpara sa ex tapos inusisa agad. Lalo siyang kinabahan sa pamilya.",
+"repair": "Sorry, ang daldal ko, excited lang kami. Kumain ka na ba? Tara, samahan kita."
+},
+{
+"id": "mkusina",
+"category": "kin",
+"icon": "🍲",
+"name": "Help in the handaan kitchen",
+"caption": "Bond with the titas while working",
+"heart": "Titas warm to the one who picks up a knife, follows their way of doing it, and asks for the recipe.",
+"exit": "Tita, ilalabas ko na po ’to. Salamat po sa turo, gagawin ko ’to sa bahay.",
+"text": false,
+"branches": [
+{"label": "Tinanggap ka sa kusina", "lines": [
+["You", "Tita, may maitutulong po ba ako? Marunong po akong maghiwa."],
+["Them", "O, sige. Hiwain mo ’tong sibuyas. Manipis ha, hindi yung pang-inihaw."],
+["You", "Opo, manipis. Ganito po ba kanipis?"],
+["Them", "Ayan, pwede na. Marunong ka pala. Sinong nagturo sa ’yo?"],
+["You", "Si Mama po. Pero pag umiiyak na ako sa sibuyas, sumusuko na ako."],
+["Them", "Haha! Ibabad mo muna sa tubig, hindi ka na iiyak."],
+["You", "Ay, ganun po pala? Ang tagal ko nang umiiyak nang walang dahilan."],
+["Them", "Hahaha! Ikaw talaga. O, tikman mo nga ’tong menudo. Kulang ba sa alat?"],
+["You", "Hmm. Sakto na po sa alat. Ano po yung medyo matamis? Ang sarap."],
+["Them", "Pasas at konting atsara. Sikreto ’yan, wag mong ikakalat."],
+["You", "Opo, sikreto. Pero pwede ko po bang gayahin sa bahay?"],
+["Them", "Oo naman. I-text mo ako pag nagluto ka, sasabihin ko ang sukat."],
+["You", "Salamat po, Tita! Ako na po maghuhugas nitong mga kaldero."],
+["Them", "Naku, salamat. Sa susunod na handaan, dito ka ulit sa akin ha."]
+]},
+{"label": "Abala sila, konti lang ang usap", "lines": [
+["You", "Tita, may maitutulong po ba ako?"],
+["Them", "Wala na, okay na kami. Doon ka na sa labas."],
+["You", "Sige po. Pero ako na po sa mga hugasin, para tuloy-tuloy kayo."],
+["Them", "O sige, kung gusto mo. Andiyan ang sabon."],
+["You", "Opo. Saan ko po ilalagay yung mga tapos na?"],
+["Them", "Diyan lang sa gilid. Wag sa mesa, mainit."],
+["You", "Sige po. Ang bango po ng niluluto n’yo, kanina ko pa naaamoy sa labas."],
+["Them", "Kaldereta ’yan. Mamaya tikman mo."],
+["You", "Opo, uunahin ko ’yan. Tapos na po yung mga plato."],
+["Them", "Salamat ha. Malaking tulong."],
+["You", "Wala po ’yon. Tawagin n’yo lang po ako pag may ilalabas na."],
+["Them", "Sige, sige, tatawagin kita."]
+]}
+],
+"bad": [
+["You", "Tita, mali po yata. Sa YouTube, ginigisa muna ang bawang bago ang sibuyas."],
+["Them", "Ganito na ang luto ko, tatlumpung taon na."],
+["You", "Try n’yo lang po yung way ko, mas masarap, promise. Ako na nga po diyan."]
+],
+"why": "Tinuruan mo ang beterana sa sarili niyang kusina. Tulong ang kailangan, hindi puna.",
+"repair": "Ay, sorry po, Tita, kayo po ang masusunod. Paano n’yo po gustong hiwain ’to?"
+},
+{
+"id": "mkumpare",
+"category": "kin",
+"icon": "🤝",
+"name": "More than just “pare”",
+"caption": "Your kumpare or kumare, beyond the title",
+"heart": "Friendship behind the title stays alive when you ask about them, not only about the inaanak.",
+"exit": "Sige, pare, balik ka na sa trabaho. Sabado ha, ako bahala sa kape.",
+"text": true,
+"branches": [
+{"label": "Natuloy ang plano", "lines": [
+["You", "Pare, kumusta yung tuhod mo? Naalala ko, magpapa-check ka raw last week."],
+["Them", "Uy, naalala mo pa! Okay naman, hindi raw kailangan ng opera. Therapy lang."],
+["You", "Buti naman! Kinabahan ako nung kinuwento mo. Ilang session?"],
+["Them", "Sampu. Tapos bawal muna basketball, dalawang buwan."],
+["You", "Aray. Ano na lang ang pampawis mo?"],
+["Them", "Lakad-lakad lang daw. Ang boring, pare."],
+["You", "Samahan kita. Kailangan ko rin, lumalaki na tiyan ko, haha."],
+["Them", "Haha! Sige ba. Sabado ng umaga, sa oval?"],
+["You", "Game. Mga 6? Tapos kape pagkatapos, libre ko."],
+["Them", "Ayos. Dalhin ko si [child], miss ka na raw ng inaanak mo."],
+["You", "Uy, sige! May utang pa akong kuwento sa kanya tungkol sa dinosaur."],
+["Them", "Haha, hindi niya nakakalimutan ’yon. Sige, pare, Sabado."],
+["You", "Sabado. Ingat sa tuhod, wag magmadali."]
+]},
+{"label": "Busy siya ngayon", "lines": [
+["You", "Pare, kumusta yung tuhod mo? Nagpa-check ka na ba?"],
+["Them", "Oo, okay naman. Therapy lang. Sorry, pare, nasa meeting ako."],
+["You", "Ay, sige, sige. Mabilis lang, natuwa lang ako na okay ka."],
+["Them", "Salamat, pare. Ikaw, kumusta?"],
+["You", "Okay lang, buhay pa. Mamaya na ang kuwento, balik ka na diyan."],
+["Them", "Sige. Chat kita mamayang gabi."],
+["You", "Walang problema. Kung hindi ka makaalala, ako na ang mangungulit sa weekend."],
+["Them", "Haha, sige. Kape tayo minsan."],
+["You", "Sabado ng umaga, pwede ako. Sabihan mo lang ako."],
+["Them", "Sige, tingnan ko sched. Salamat ulit, pare."],
+["You", "Ingat sa tuhod."]
+]}
+],
+"bad": [
+["You", "Pare, long time! May ino-offer sana ako sa ’yo, insurance, maganda ’to."],
+["Them", "Ah... ganun ba."],
+["You", "Kumpare naman kita eh. Suportahan mo naman ako, kahit isang plan lang."]
+],
+"why": "Ginamit ang pagiging kumpare para makabenta. Parang may bayad na ang pagkakaibigan.",
+"repair": "Sorry, pare, kalimutan mo na yung offer. Ikaw talaga ang kinukumusta ko. Kumusta kayo ni mare?"
+},
+{
+"id": "mkasambahay",
+"category": "kin",
+"icon": "🏠",
+"name": "Warm with the kasambahay or yaya",
+"caption": "Respect, thanks, and real interest",
+"heart": "People who work in your home feel valued when you thank them for specifics and remember their own family.",
+"exit": "Sige po, Ate, pahinga na kayo. Salamat po ulit sa araw na ’to.",
+"text": false,
+"branches": [
+{"label": "Nagkuwento si Ate", "lines": [
+["You", "Ate [name], salamat po sa tinola kanina. Naubos ni [child], dalawang beses pa kumuha."],
+["Them", "Ay, talaga po? Buti naman po, mapili pa naman ’yon."],
+["You", "Oo nga po eh. Ano pong ginawa n’yo? Sa akin, ayaw niyang kainin."],
+["Them", "Dinamihan ko lang po ng sayote, tapos hinimay ko na yung manok."],
+["You", "Ah, kaya pala. Gagayahin ko ’yan pag day off n’yo."],
+["Them", "Haha, sige po. Madali lang po ’yon."],
+["You", "Ate, kumusta na po pala yung anak n’yo? ’Di ba may exam siya nung isang linggo?"],
+["Them", "Ay, naalala n’yo pa po! Pasado po, with honors pa nga po."],
+["You", "Wow, congrats po! Anong grade na nga po siya?"],
+["Them", "Grade 6 po. Ga-graduate na sa March. Gusto raw pong mag-teacher."],
+["You", "Ang galing. Sa graduation po, sabihan n’yo ako nang maaga para makauwi kayo."],
+["Them", "Naku, salamat po. Matutuwa po ’yon."],
+["You", "Dapat lang po na nandoon kayo. Sige po, ako na po sa mga plato ngayong gabi."],
+["Them", "Ay, wag na po, ako na. Pero salamat po talaga."]
+]},
+{"label": "Nahihiya siya, tipid sumagot", "lines": [
+["You", "Ate [name], salamat po sa tinola kanina. Naubos ni [child]."],
+["Them", "Wala po ’yon."],
+["You", "Seryoso po, bihira ’yon kumain ng gulay. Salamat."],
+["Them", "Opo, sige po."],
+["You", "Okay naman po ba kayo dito? May kulang po ba sa kuwarto n’yo?"],
+["Them", "Okay naman po."],
+["You", "Yung electric fan po, umiingay na, ’di ba? Papalitan ko po sa Sabado."],
+["Them", "Ay, kahit hindi na po. Gumagana pa naman po."],
+["You", "Papalitan ko na po, mainit ngayon. Sabihin n’yo lang po pag may kailangan kayo ha."],
+["Them", "Sige po. Salamat po."],
+["You", "Salamat din po. Pahinga na po kayo, ako na magsasara ng ilaw."],
+["Them", "Sige po. Good night po."]
+]}
+],
+"bad": [
+["You", "Ate, ang swerte mo sa amin ha. Sa iba, hindi ganito kabait ang amo."],
+["Them", "Opo, salamat po."],
+["You", "Kaya sana wag kang aalis. Magkano ba offer nung kapitbahay sa ’yo? Sabihin mo."]
+],
+"why": "Pinagyabang ang kabaitan tapos inusisa pa. Utang na loob ang hinihingi, hindi respeto ang ibinigay.",
+"repair": "Pasensya po, Ate, mali yung sinabi ko. Ang gusto ko lang pong sabihin, malaking tulong po kayo sa amin."
+},
+{
+"id": "mmagulang",
+"category": "kin",
+"icon": "📷",
+"name": "Ask your parents about their youth",
+"caption": "Who they were before you",
+"heart": "Parents feel seen when their grown child gets curious about them as people, not just as Mama and Papa.",
+"exit": "Salamat sa kuwento, Ma. Hanapin natin yung ibang picture sa Linggo.",
+"text": false,
+"branches": [
+{"label": "Napakuwento si Mama", "lines": [
+["You", "Ma, ikaw ba ’to sa lumang picture? Yung naka-bell bottoms?"],
+["Them", "Hala, saan mo nakuha ’yan? Oo, ako ’yan! College pa ako niyan."],
+["You", "Ang porma mo, Ma! Saan ’to kinunan?"],
+["Them", "Sa Luneta. Kasama ko mga kaklase ko, nag-cutting kami."],
+["You", "Nag-cutting ka?! Ikaw na laging nagagalit pag late ako?"],
+["Them", "Haha! Isang beses lang ’yon. Wag mong sasabihin sa mga pamangkin mo."],
+["You", "Sikreto natin. Ano bang pangarap mo nun, nung ganyang edad ka?"],
+["Them", "Gusto ko sanang maging flight attendant. Kaso kulang ako sa height."],
+["You", "Talaga? Hindi ko alam ’yon. Nanghinayang ka ba?"],
+["Them", "Nung una. Pero nakilala ko naman ang Papa mo sa opisina."],
+["You", "Buti na lang, kung hindi, wala ako. Paano siya nanligaw?"],
+["Them", "Naku, mahaba ’yon. Araw-araw may dalang banana cue."],
+["You", "Banana cue, haha! Ma, ikuwento mo ’yan nang buo sa Linggo, magdadala ako ng banana cue."],
+["Them", "Haha, sige. Dalhin mo rin ang album, marami pa doon."]
+]},
+{"label": "Ayaw munang magkuwento", "lines": [
+["You", "Pa, ikaw ba ’to sa picture? Yung may motor?"],
+["Them", "Oo. Matagal na ’yan."],
+["You", "Ang astig ng motor. Sa ’yo ’yan?"],
+["Them", "Hiram lang. Sa tito mo."],
+["You", "Ah. Saan ka nagtatrabaho nung panahong ’yan?"],
+["Them", "Kung saan-saan. Mahirap ang buhay noon. Wag na nating pag-usapan."],
+["You", "Sige, Pa, okay lang. Hindi ko pipilitin."],
+["Them", "Hmm. Sige, salamat."],
+["You", "Gusto ko lang sabihin, ang pogi mo dito. Mana pala ako sa ’yo."],
+["Them", "Haha. Loko ka talaga."],
+["You", "Itatabi ko ’tong picture ha, ipapa-frame ko. Kape, Pa?"],
+["Them", "Sige. Yung barako."]
+]}
+],
+"bad": [
+["You", "Ma, bakit ba hindi kayo yumaman ni Papa? Yung mga kapatid mo, may bahay sa Alabang."],
+["Them", "Ginawa naman namin ang kaya namin."],
+["You", "Sana kasi nag-abroad kayo dati. Edi sana hindi ako nahihirapan ngayon."]
+],
+"why": "Naging sumbat ang tanong tungkol sa nakaraan. Nasaktan sila imbes na napakuwento.",
+"repair": "Sorry, Ma, mali yung pagkasabi ko. Alam kong nagsikap kayo. Kuwentuhan mo na lang ako nung bata ka."
+},
+{
+"id": "mteacher",
+"category": "kin",
+"icon": "🍎",
+"name": "Rapport with your child’s teacher",
+"caption": "Card day or a quick pickup chat",
+"heart": "Teachers appreciate the parent who thanks them for something specific and asks how to help at home.",
+"exit": "Salamat po sa oras, Teacher. Susubukan po namin ’yan, babalitaan ko po kayo.",
+"text": false,
+"branches": [
+{"label": "Maluwag ang oras ni Teacher", "lines": [
+["You", "Good afternoon po, Teacher [name]. Ako po ang magulang ni [child]."],
+["Them", "Ay, hello po! Upo po kayo. Si [child], ang bibo niyan sa klase."],
+["You", "Salamat po. Gusto ko lang pong magpasalamat, yung tinuro n’yong kanta sa multiplication, kinakanta niya sa bahay."],
+["Them", "Haha, talaga po? Buti naman po at tumatak."],
+["You", "Opo, pati ako po kabisado ko na ang table of 7, sa wakas."],
+["Them", "Haha! Maraming magulang ang nagsasabi niyan."],
+["You", "Teacher, saan po sa tingin n’yo siya kailangan pang tulungan?"],
+["Them", "Sa reading comprehension po. Mabilis magbasa, pero nilalaktawan ang detalye."],
+["You", "Ah, ganun po pala. Ano pong pwede naming gawin sa bahay?"],
+["Them", "Kahit sampung minuto po gabi-gabi. Tapos tanungin n’yo siya kung anong nangyari sa kuwento."],
+["You", "Sige po, kaya po namin ’yan. May libro po ba kayong mairerekomenda?"],
+["Them", "Padadalhan ko po kayo ng listahan sa group chat mamaya."],
+["You", "Salamat po. Alam ko pong marami kayong estudyante, kaya salamat sa tiyaga."],
+["Them", "Wala pong anuman. Salamat din po sa pagpunta."]
+]},
+{"label": "Mahaba ang pila, mabilisan", "lines": [
+["You", "Good afternoon po, Teacher. Magulang po ako ni [child]."],
+["Them", "Hello po. Eto po ang card niya. Okay naman po siya, walang problema."],
+["You", "Salamat po. Alam ko pong marami pang nakapila, isang tanong lang po."],
+["Them", "Sige po, ano po ’yon?"],
+["You", "May isang bagay po ba na dapat naming tutukan sa bahay?"],
+["Them", "Reading po siguro. Kaunting practice lang."],
+["You", "Sige po, reading. Gagawin po namin."],
+["Them", "Salamat po. Pasensya na po, madalian."],
+["You", "Okay lang po. Salamat po sa pag-aalaga sa kanya, masaya po siyang pumasok araw-araw."],
+["Them", "Ay, salamat po, nakakatuwa naman po ’yan."],
+["You", "Ingat po kayo, Teacher. Message na lang po ako kung may tanong."],
+["Them", "Sige po, anytime."]
+]}
+],
+"bad": [
+["You", "Teacher, bakit 85 lang si [child] sa Math? Sa bahay, ang galing niya eh."],
+["Them", "Base po ’yan sa quizzes at..."],
+["You", "Baka naman po may paborito kayo. Yung anak ng kumare ko, 95, eh mas magaling pa anak ko."]
+],
+"why": "Inakusahan agad si Teacher at ikinumpara ang bata. Naging depensa ang usapan, hindi tulungan.",
+"repair": "Pasensya po, Teacher, nadala lang po ako. Paano po kaya namin siya matutulungan sa Math sa bahay?"
+},
+{
+"id": "mkritiko",
+"category": "kin",
+"icon": "🌺",
+"name": "The critical tita",
+"caption": "Stay kind; find what she loves",
+"heart": "Even a sharp-tongued tita softens when you skip the fight and ask about the thing she is proud of.",
+"exit": "Sige po, Tita, kukuha lang po ako ng tubig. Salamat po sa tip sa orchids.",
+"text": false,
+"branches": [
+{"label": "Lumambot nang napunta sa hilig", "lines": [
+["Them", "O, [name]. Tumaba ka yata. At ganyan ba talaga ang buhok mo ngayon?"],
+["You", "Haha, opo, Tita, masarap po kasi ang ulam lately. Kayo po, kumusta?"],
+["Them", "Eto, masakit ang tuhod. Walang dumadalaw sa akin."],
+["You", "Ay, sorry po, Tita. Kumusta po pala yung mga orchids n’yo? Balita ko namulaklak."],
+["Them", "Aba, oo! Yung waling-waling ko, tatlong taon kong hinintay."],
+["You", "Tatlong taon! Paano n’yo po napamulaklak?"],
+["Them", "Tiyaga. At hindi dinidiligan araw-araw, hindi tulad ng ginagawa ng iba diyan."],
+["You", "Ako po yata ’yon, haha. Kaya po siguro namatay yung sa akin."],
+["Them", "Malamang. Lunod ’yon. Dapat umaga lang, tapos mahangin."],
+["You", "Ah, umaga lang po. May picture po ba kayo? Gusto kong makita."],
+["Them", "Meron, eto. Tingnan mo, kulay-ube. Ang ganda, ’di ba?"],
+["You", "Ang ganda po talaga. Hindi ko pa nakikita ’yan nang malapitan."],
+["Them", "Dumalaw ka sa bahay. Bibigyan kita ng isang paso, yung madaling buhayin."],
+["You", "Sige po, Tita, sa Sabado po. Dala ako ng pandesal."],
+["Them", "O sige. Wag mo lang lulunurin ha."]
+]},
+{"label": "Tuloy pa rin ang puna", "lines": [
+["Them", "O, [name]. Tumaba ka yata. Wala ka pa ring asawa, ano?"],
+["You", "Haha, wala pa po, Tita. Kumusta po ang orchids n’yo?"],
+["Them", "Okay naman. Ikaw ang inaalala ko, tumatanda ka na."],
+["You", "Salamat po sa pag-aalala. Okay naman po ako, masaya naman po."],
+["Them", "Yung anak ni [name], may dalawang anak na, mas bata pa sa ’yo."],
+["You", "Opo, nakita ko nga po, ang cute nila. Iba-iba lang po talaga ang takbo."],
+["Them", "Hmp. Basta, sinasabi ko lang."],
+["You", "Opo, alam ko pong concerned lang kayo. Kumain na po ba kayo, Tita?"],
+["Them", "Hindi pa. Ang layo ng mesa."],
+["You", "Ikukuha ko po kayo. Pansit at lumpia po, okay lang?"],
+["Them", "Sige. Wag masyadong maraming pansit."],
+["You", "Opo, konti lang. Saglit lang po."],
+["Them", "O sige. Salamat, ha."]
+]}
+],
+"bad": [
+["You", "Kayo rin naman po, Tita, tumaba. Ang dami n’yo pong puna, kaya walang dumadalaw sa inyo."],
+["Them", "Aba! Bastos ka na ngayon?"],
+["You", "Totoo naman po eh. Kayo po ang nauna, hindi ako."]
+],
+"why": "Gumanti ka ng insulto. Ikaw na ngayon ang masama sa mata ng buong pamilya.",
+"repair": "Pasensya po, Tita, hindi ko po dapat sinabi ’yon. Nasaktan lang po ako sa puna, pero mali po ako."
+}
+]
