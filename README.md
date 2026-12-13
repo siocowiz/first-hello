@@ -14,7 +14,7 @@ An offline Android helper for small talk and making friends. English interface; 
 - **Practice:** four drills: write your reply, pick the best follow-up, "Is this okay to say?" (is this line okay or risky), and reading exit cues.
 - **People:** notes on people you meet (where you met, details, what to ask next time) and a conversation journal.
 - **Saved:** every starred line, searchable.
-- **Stuck? button** on every screen: lines to start, keep going, fill a silence, recover and leave.
+- **Stuck? tab** on the right edge of every screen (tucks away while you scroll): lines to start, keep going, fill a silence, recover and leave.
 - Mango & Ink palette with light and dark themes, and a Hi bubble launcher icon.
 
 ## Layout

@@ -174,6 +174,9 @@ const header = h('header', { class: 'topbar' });
 const nav = h('nav', { class: 'tabbar', 'aria-label': 'Main' });
 const sosBtn = btn([icon('sos'), h('span', null, 'Stuck?')], () => openSOS(), 'sos-fab', { 'aria-label': 'Stuck? Lines you can use right now' });
 document.body.prepend(header); document.body.append(sosBtn, nav);
+// the Stuck? tab tucks into the edge while scrolling, then slides back
+let tuckTimer = 0;
+window.addEventListener('scroll', () => { sosBtn.classList.add('tucked'); clearTimeout(tuckTimer); tuckTimer = setTimeout(() => sosBtn.classList.remove('tucked'), 700); }, { passive: true });
 const rootTab = () => stack[0].v;
 
 function drawChrome(title) {
