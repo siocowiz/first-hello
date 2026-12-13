@@ -42,6 +42,66 @@ const tr = s => (lang === 'en' && s && EN[s]) || s;
 // L: hand-written [taglish, english] pairs in this file
 const L = pair => lang === 'en' ? pair[1] : pair[0];
 
+
+// ---------- fill-in blanks: [name], [child]… show as tappable sample names ----------
+const SAMPLE = { 'your name': 'Sam', name: 'Joy', name2: 'Carlo', name3: 'Bea', child: 'Bea', baby: 'Lia', partner: 'Paolo', host: 'Carla', groom: 'Paolo', bride: 'Carla',
+  place: 'SM North', area: 'Marikina', city: 'Cebu', province: 'Batangas', school: 'St. Paul', 'floor/street': '5th floor', 'public spot': 'the mall lobby', 'visible landmark': 'the 7-Eleven', counter: 'counter 3',
+  food: 'sisig', dish: 'kare-kare', 'local food': 'pastillas', drink: 'iced coffee', 'usual order': 'tapsilog',
+  thing: 'the lamp', 'specific thing': 'the playlist', item: 'rice cooker', accessory: 'bag', price: '1,500', number: '1043', link: 'link', time: '6 PM', day: 'Saturday', 'day/time': 'Saturday 3 PM', date: 'Dec 20',
+  issue: 'the leak', 'public issue': 'the traffic', topic: 'the trip', 'specific topic': 'the new project', part: 'the ending', detail: 'the new job', task: 'the report', 'small flaw': 'the font', 'next step': 'the site visit', offer: '10% off',
+  show: 'that new K-drama', series: 'One Piece', 'other series': 'Naruto', movie: 'that new movie', song: 'that song', band: 'Ben&Ben', title: 'that book', character: 'Luffy', team: 'Ginebra', game: 'Mobile Legends', player: 'June Mar',
+  hobby: 'pickleball', 'pet name': 'Mochi', pet: 'Mochi', event: 'the fun run', 'public event': 'the fiesta', news: 'the typhoon', class: 'Grade 3', ride: 'Grab', candidate: 'your candidate', work: 'the deck', 'work or thing': 'the deck', 'trip or plan': 'the Baguio trip',
+  'bagay na nakikita': 'halaman', 'thing you can see': 'plant', 'detalye na nabanggit nila': 'tumakbo sa marathon', 'detail they mentioned': 'ran the marathon', detalye: 'trabaho mo', usapan: 'recipe', 'what you talked about': 'the recipe' };
+const NAMES_KEY = 'firsthello.names.v1', FILL_KEY = 'firsthello.fill';
+let myNames = store.get(NAMES_KEY, {});
+let fillOn = store.get(FILL_KEY, true) !== false;
+const SELF = /(ako(?: po)? si|i'm|i am|my name is)\s$/i;
+// your own name, child and partner stay the same everywhere; other people's names belong to one scenario
+const GLOBAL_SLOTS = ['your name', 'child', 'baby', 'partner', 'pet', 'pet name', 'school', 'city', 'area', 'province'];
+let slotScope = '';
+const slotId = key => GLOBAL_SLOTS.includes(key) ? key : slotScope + '|' + key;
+// split a line into text and blanks; each blank gets a key (people named [name] in one line get name, name2…)
+function parseSlots(str) {
+  const parts = []; let last = 0, nth = 0; const re = /\[([^\]\n]+)\]/g; let m;
+  while ((m = re.exec(str))) {
+    if (m.index > last) parts.push(str.slice(last, m.index));
+    const inner = m[1], low = inner.toLowerCase();
+    if (/[.!?]$/.test(inner)) parts.push({ stage: inner });
+    else {
+      let key = low;
+      if (low === 'name') key = SELF.test(str.slice(Math.max(0, m.index - 14), m.index)) ? 'your name' : (++nth === 1 ? 'name' : 'name' + Math.min(nth, 3));
+      parts.push({ key, raw: m[0], cap: inner[0] !== inner[0].toLowerCase() });
+    }
+    last = re.lastIndex;
+  }
+  if (last < str.length) parts.push(str.slice(last));
+  return parts;
+}
+const slotValue = p => { const v = myNames[slotId(p.key)] || SAMPLE[p.key]; return v ? (p.cap ? v[0].toUpperCase() + v.slice(1) : v) : null; };
+// plain text with blanks filled (for copying, text boxes and buttons)
+const fill = str => !str || !str.includes('[') ? str : parseSlots(str).map(p => typeof p === 'string' ? p : p.stage ? '(' + p.stage + ')' : (fillOn && slotValue(p)) || p.raw).join('');
+// nodes with tappable blanks
+function rich(str) {
+  if (!str || !str.includes('[')) return [str];
+  return parseSlots(str).map(p => typeof p === 'string' ? p : p.stage ? h('em', { class: 'stage' }, p.stage)
+    : h('button', { type: 'button', class: 'slot' + (myNames[slotId(p.key)] ? ' mine' : ''), 'aria-label': 'Change ' + p.raw, onclick: (sc => e => { e.stopPropagation(); slotScope = sc; openSlot(p); })(slotScope) }, (fillOn && slotValue(p)) || p.raw));
+}
+function openSlot(p) {
+  const label = p.key === 'your name' ? 'your name' : p.raw.replace(/[\[\]]/g, '').toLowerCase().replace(/^name$/, 'this person');
+  const id = slotId(p.key), everywhere = GLOBAL_SLOTS.includes(p.key);
+  const input = h('input', { type: 'text', value: myNames[id] || '', placeholder: SAMPLE[p.key] ? 'e.g. ' + SAMPLE[p.key] : '', 'aria-label': 'Name for ' + label });
+  const done = () => { store.set(NAMES_KEY, myNames); closeSheet(); render(true); };
+  const form = h('form', { class: 'form' },
+    h('label', { class: 'field' }, h('span', null, p.key === 'your name' ? 'Your name' : 'Fill in ' + p.raw), input),
+    h('p', { class: 'muted small' }, (everywhere ? 'Used everywhere this blank appears.' : 'Used in this scenario.') + ' Saved on this phone only.'),
+    h('div', { class: 'row-actions' }, h('button', { type: 'submit', class: 'btn primary' }, 'Save'),
+      myNames[id] ? btn('Use sample again', () => { delete myNames[id]; done(); }, 'btn ghost') : null),
+    h('label', { class: 'toggle-row' }, h('input', { type: 'checkbox', checked: fillOn ? true : null, onchange: e => { fillOn = e.target.checked; store.set(FILL_KEY, fillOn); closeSheet(); render(true); } }), h('span', null, 'Show sample names in blanks')));
+  form.addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (v) myNames[id] = v; else delete myNames[id]; done(); });
+  openSheet(p.key === 'your name' ? 'What’s your name?' : 'Who’s ' + (p.key.startsWith('name') ? 'this?' : label + '?'), form);
+  input.focus();
+}
+
 // ---------- icons ----------
 const ICONS = {
   home: 'M3 11l9-7 9 7 M5 10v10h5v-6h4v6h5V10',
@@ -112,6 +172,12 @@ const catsOf = keys => keys.filter(k => scenes.some(s => s.category === k));
 const heartCats = catsOf(HEART_KEYS);
 const everydayCats = catsOf(Object.keys(groupNames).filter(k => !HEART_KEYS.includes(k)));
 const sceneById = id => scenes.find(s => s.id === id);
+// scenarios the user hid because they don't fit their life
+const HIDDEN_KEY = 'firsthello.hidden.v1';
+let hidden = store.get(HIDDEN_KEY, []);
+const isHidden = id => hidden.includes(id);
+const visible = () => scenes.filter(s => !isHidden(s.id));
+function setHidden(id, on) { hidden = on ? [...new Set([...hidden, id])] : hidden.filter(x => x !== id); store.set(HIDDEN_KEY, hidden); }
 const tint = k => 'tint' + ((Object.keys(SHORT).indexOf(k) % 5 + 5) % 5);
 const catName = k => (groupNames[k] || k).replace('Suki, kapitbahay & kanto', 'Suki, neighbors & the kanto');
 
@@ -136,11 +202,11 @@ function copyText(text) {
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('Select the text to copy it'));
   else toast('Select the text to copy it');
 }
-const copyBtn = text => btn(icon('copy'), () => copyText(text), 'icon-btn', { 'aria-label': 'Copy' });
+const copyBtn = text => btn(icon('copy'), () => copyText(fill(text)), 'icon-btn', { 'aria-label': 'Copy' });
 // a content line (Taglish key) with save + copy actions, shown in the chosen language
 function line(src, key, cls = 'line') {
-  const shown = tr(key);
-  return h('div', { class: cls }, h('p', null, shown), h('div', { class: 'line-actions' }, starBtn(src, key), copyBtn(shown)));
+  const shown = tr(key); if (src !== 'sos') slotScope = src.replace(/^prep:|^topic:/, '');
+  return h('div', { class: cls }, h('p', null, ...rich(shown)), h('div', { class: 'line-actions' }, starBtn(src, key), copyBtn(shown)));
 }
 
 // ---------- streak / practice stats ----------
@@ -205,6 +271,7 @@ function render(keepScroll) {
   const y = window.scrollY;
   const t = cur(); const view = VIEWS[t.v] || VIEWS.home;
   main.replaceChildren();
+  slotScope = t.id || t.label || t.v;
   const title = view(t) || 'First Hello';
   drawChrome(title);
   window.scrollTo(0, keepScroll ? y : 0);
@@ -218,12 +285,13 @@ function sceneRow(s) {
   return btn([h('span', { class: 'row-emoji', 'aria-hidden': 'true' }, s.icon), h('span', { class: 'row-text' }, h('strong', null, s.name), h('small', null, s.caption)), icon('chevron', 'ic chev')], () => go({ v: 'scene', id: s.id }), 'row');
 }
 function catTile(k) {
-  const n = scenes.filter(s => s.category === k).length;
+  const n = visible().filter(s => s.category === k).length;
   return btn([h('span', { class: 'tile-icon ' + tint(k) }, icon(CAT_ICON[k] || k)), h('strong', null, SHORT[k] || catName(k)), h('small', null, n + ' scenarios')], () => go({ v: 'category', key: k }), 'tile', { 'aria-label': catName(k) + ', ' + n + ' scenarios' });
 }
 function bubbleList(src, turns, opts = {}) {
+  slotScope = src.replace(/^prep:|^topic:/, '');
   return turns.map(([who, key]) => h('div', { class: 'bubble ' + (who === 'You' ? 'you' : 'them') + (opts.bad ? ' bad' : '') },
-    h('span', { class: 'who' }, who === 'You' ? 'You' : 'Them'), h('p', null, tr(key)), who === 'You' && !opts.noStar ? starBtn(src, key) : null));
+    h('span', { class: 'who' }, who === 'You' ? 'You' : 'Them'), h('p', null, ...rich(tr(key))), who === 'You' && !opts.noStar ? starBtn(src, key) : null));
 }
 function chatPlayer(src, turns, state) {
   const player = h('div', { class: 'player' });
@@ -255,7 +323,7 @@ VIEWS.home = () => {
       btn('Prep me', () => go({ v: 'prep', step: 1, event: null, who: [], names: [] }), 'btn primary'),
       prepFresh ? btn('Open my prep', () => go({ v: 'prep', step: 3, ...lastPrep.sel, seed: lastPrep.seed }), 'btn ghost') : null)));
 
-  const pool = scenes.filter(s => s.open && !s.open.includes('['));
+  const pool = visible().filter(s => s.open && !s.open.includes('['));
   const s = pool[dayNumber() % pool.length];
   const did = streak().last === today(), count = streakAlive();
   const doneBtn = btn(did ? [icon('check'), ' Done for today'] : 'I said it out loud', () => {
@@ -264,7 +332,7 @@ VIEWS.home = () => {
   }, did ? 'btn done' : 'btn secondary', { disabled: did ? true : null });
   main.append(card('daily',
     h('div', { class: 'card-head' }, eyebrow('LINE OF THE DAY'), h('span', { class: 'streak' + (count ? ' on' : '') }, icon('flame'), days(count))),
-    h('p', { class: 'big-quote' }, tr(s.open)),
+    h('p', { class: 'big-quote' }, ...(slotScope = s.id, rich(tr(s.open)))),
     h('p', { class: 'muted' }, 'For: ' + s.name + '. Say it out loud three times, like you’re talking to a real person.'),
     h('div', { class: 'row-actions' }, doneBtn, btn('See the conversation', () => go({ v: 'scene', id: s.id }), 'btn ghost'))));
 
@@ -285,22 +353,24 @@ VIEWS.home = () => {
 };
 
 // ---------- PREP (Before I go) ----------
+// hand-picked scenarios and topics per event (ids from scenes.js / hearts.js)
 const EVENTS = [
-  { k: 'party', label: 'Party or handaan', emoji: '🎉', cats: ['meet', 'friend', 'pinoy', 'tribe', 'style'], topics: ['Everyday', 'Seasons & occasions'] },
-  { k: 'family', label: 'Family gathering', emoji: '🏠', cats: ['kin', 'family'], topics: ['Seasons & occasions', 'Captive small talk'] },
-  { k: 'work', label: 'Work or client', emoji: '💼', cats: ['work', 'trust', 'business'], topics: ['Everyday'] },
-  { k: 'game', label: 'Sports or hobby group', emoji: '🏸', cats: ['tribe', 'meet', 'style'], topics: ['Everyday'] },
-  { k: 'reunion', label: 'Reunion', emoji: '🎓', cats: ['keep', 'connect', 'tribe'], topics: ['Seasons & occasions', 'Everyday'] },
-  { k: 'meetup', label: 'Meeting a new friend', emoji: '☕', cats: ['friend', 'warm', 'deep'], topics: ['Everyday'] },
-  { k: 'errands', label: 'Errands (mall, palengke)', emoji: '🛍️', cats: ['pinoy', 'service', 'market', 'meet'], topics: ['Everyday', 'Captive small talk'] },
-  { k: 'church', label: 'Church or community', emoji: '⛪', cats: ['pinoy', 'tribe', 'warm'], topics: ['Everyday', 'Seasons & occasions'] }
+  { k: 'party', label: 'Party or celebration', emoji: '🎉', ids: ['party', 'bump', 'name', 'strangerjoke', 'fdinner', 'ckidsparty', 'wkusina', 'whilig', 'pvideoke', 'outfit', 'scent', 'magnetic', 'wsali', 'fintro', 'newlook'], topics: ['Food & coffee', 'The place you’re in', 'Movies, shows & music', 'Congratulating (baby, promotion, new house)', 'Joining a conversation already going'] },
+  { k: 'family', label: 'Family gathering', emoji: '🏠', ids: ['relative', 'elder', 'mlola', 'mpamangkin', 'minaanak', 'mbalikbayan', 'mbagongsalta', 'mkusina', 'mkumpare', 'mmagulang', 'mparents', 'mbiyenan', 'wkusina', 'kbaby', 'newlook'], topics: ['Reunions (family or school)', 'Being a ninong or ninang', 'Your in-laws', 'Congratulating (baby, promotion, new house)', 'Being teased (asaran)'] },
+  { k: 'work', label: 'Work, client or business dinner', emoji: '💼', ids: ['coworker', 'partnersoffice', 'flunch', 'bnewclient', 'bsukicustomer', 'bsupplier', 'bnetworkalone', 'bcompetitor', 'baskelder', 'wpick', 'whatdo', 'businesscheck', 'wpuri'], topics: ['Your boss in the elevator', 'Office Christmas party', 'Places to eat nearby', 'Traffic & commute', 'Gadgets & phones'] },
+  { k: 'game', label: 'Sports, club or hobby group', emoji: '🏸', ids: ['sports', 'newtable', 'cregular', 'cuneven', 'cboardnight', 'crunpace', 'copenplay', 'ctrailday', 'centhusiast', 'drop', 'fit', 'fmerienda', 'fnod', 'callback'], topics: ['Basketball & volleyball', 'Running, gym & pickleball', 'Hobbies & games', 'Gadgets & phones'] },
+  { k: 'reunion', label: 'School reunion', emoji: '🎓', ids: ['batchmate', 'kamusta', 'newlook', 'cbatchtable', 'kyears', 'story', 'sharelight', 'businesscheck', 'whatdo', 'checkin', 'catchup', 'magnetic'], topics: ['Reunions (family or school)', 'Where you’re from', 'New Year plans', 'When it gets personal'] },
+  { k: 'meetup', label: 'Meeting a new friend', emoji: '☕', ids: ['fonline', 'fdinner', 'newfriend', 'fnumber', 'dsmalltoreal', 'dlittletrue', 'story', 'whilig', 'kamusta', 'whatdo', 'sharelight', 'dleavewanting', 'fsecond'], topics: ['Food & coffee', 'The place you’re in', 'Movies, shows & music', 'K-dramas & series', 'Pets', 'Hobbies & games', 'Where you’re from'] },
+  { k: 'wedding', label: 'Wedding, debut or big event', emoji: '💍', ids: ['party', 'name', 'fdinner', 'newlook', 'batchmate', 'outfit', 'magnetic', 'wsali', 'relative', 'elder', 'dleavewanting'], topics: ['Wedding table with strangers', 'Food & coffee', 'Joining a conversation already going', 'Restarting after an awkward silence'] },
+  { k: 'church', label: 'Church or community', emoji: '⛪', ids: ['pmisa', 'cvolunteer', 'wlolo', 'chomeowners', 'neighbor', 'fneighbor', 'walaga', 'cparentgc', 'parent', 'fparent'], topics: ['Weather, heat & typhoons', 'Where you’re from', 'Plants & gardening', 'Pets'] },
+  { k: 'out', label: 'Café, salon or a ride', emoji: '🛍️', ids: ['line', 'barista', 'guard', 'waiter', 'massage', 'grab', 'bguardbyname', 'wgumana', 'wname', 'bump'], topics: ['Grab or taxi driver', 'Barber or salon', 'Weather, heat & typhoons', 'Food & coffee', 'Doctor or dentist'] }
 ];
 const AUDIENCE = [
-  { k: 'new', label: 'New faces', cats: ['meet', 'friend'] },
-  { k: 'known', label: 'People I already know', cats: ['warm', 'keep'] },
-  { k: 'family', label: 'Family or in-laws', cats: ['kin'] },
-  { k: 'boss', label: 'Boss, staff or clients', cats: ['trust', 'business'] },
-  { k: 'elders', label: 'Elders', cats: ['kin', 'family'] }
+  { k: 'new', label: 'New faces', ids: ['bump', 'party', 'fdinner', 'name', 'strangerjoke'] },
+  { k: 'known', label: 'People I already know', ids: ['kamusta', 'checkin', 'newlook', 'story', 'kyears'] },
+  { k: 'family', label: 'Family or in-laws', ids: ['relative', 'mbiyenan', 'mparents', 'mpamangkin'] },
+  { k: 'boss', label: 'Boss, staff or clients', ids: ['bnewclient', 'coworker', 'wpick', 'baskelder'] },
+  { k: 'elders', label: 'Elders', ids: ['elder', 'mlola', 'wlolo', 'mparents'] }
 ];
 const MINDSET = [
   'You don’t have to be the most fun person in the room. One good question is enough.',
@@ -333,11 +403,13 @@ VIEWS.prep = t => {
   }
   const ev = EVENTS.find(e => e.k === t.event) || EVENTS[0];
   const rnd = seeded(t.seed || 7);
-  const cats = new Set([...ev.cats, ...t.who.flatMap(w => AUDIENCE.find(a => a.k === w)?.cats || [])]);
-  const pool = scenes.filter(s => cats.has(s.category) && s.open);
-  const openers = pick(pool, 3, rnd);
-  const tps = pick(topics.filter(x => ev.topics.includes(x.group)), 2, rnd);
-  const exitScene = pick(pool.filter(s => s.exit), 1, rnd)[0];
+  const ok = s => s && s.open && !isHidden(s.id);
+  const pool = ev.ids.map(sceneById).filter(ok);
+  const extra = [...new Set(t.who.flatMap(w => AUDIENCE.find(a => a.k === w)?.ids || []))].map(sceneById).filter(s => ok(s) && !pool.includes(s));
+  const fromWho = pick(extra, extra.length ? 1 : 0, rnd);
+  const openers = [...fromWho, ...pick(pool.filter(s => !fromWho.includes(s)), 3 - fromWho.length, rnd)];
+  const tps = pick(topics.filter(x => ev.topics.includes(x.label)), 2, rnd);
+  const exitScene = pick([...pool, ...extra].filter(s => s.exit), 1, rnd)[0];
   const ppl = people().filter(p => t.names.includes(p.id));
   const mind = MINDSET[Math.floor(rnd() * MINDSET.length)];
   store.set(PREP_KEY, { at: Date.now(), seed: t.seed, sel: { event: t.event, who: t.who, names: t.names } });
@@ -381,19 +453,21 @@ VIEWS.explore = t => {
       return;
     }
     if (terms.length) {
-      const list = scenes.filter(s => { const hs = haystack(s.name, s.caption, s.open, s.tip, s.variants, catName(s.category)); return terms.every(w => hs.includes(w)); });
+      const list = visible().filter(s => { const hs = haystack(s.name, s.caption, s.open, s.tip, s.variants, catName(s.category)); return terms.every(w => hs.includes(w)); });
       results.append(h('p', { class: 'muted count' }, list.length + ' found'), ...list.slice(0, 80).map(sceneRow));
       if (!list.length) results.append(h('p', { class: 'empty' }, 'No matches. Try a shorter word.'));
       return;
     }
     results.append(section('Win hearts', h('p', { class: 'muted' }, 'Get people to like you, make friends and stay close.'), h('div', { class: 'tiles' }, ...heartCats.map(catTile))));
     results.append(section('Everyday situations', h('div', { class: 'tiles' }, ...everydayCats.map(catTile))));
+    if (hidden.length) results.append(section('Hidden scenarios', h('p', { class: 'muted' }, 'You hid these because they don’t fit your life. Tap one to bring it back.'),
+      ...hidden.map(sceneById).filter(Boolean).map(s => btn([h('span', { class: 'row-emoji', 'aria-hidden': 'true' }, s.icon), h('span', { class: 'row-text' }, h('strong', null, s.name), h('small', null, 'Tap to show again')), icon('plus', 'ic chev')], () => { setHidden(s.id, false); toast('Back in the list'); render(true); }, 'row'))));
   }
   draw();
   return 'Explore';
 };
 VIEWS.category = t => {
-  const list = scenes.filter(s => s.category === t.key);
+  const list = visible().filter(s => s.category === t.key);
   main.append(h('div', { class: 'cat-head' }, h('span', { class: 'tile-icon big ' + tint(t.key) }, icon(CAT_ICON[t.key] || t.key)), h('div', null, h('h1', { class: 'page-title' }, catName(t.key)), h('p', { class: 'muted' }, list.length + ' scenarios'))));
   main.append(h('div', { class: 'list' }, ...list.map(sceneRow)));
   return SHORT[t.key] || 'Scenarios';
@@ -416,7 +490,7 @@ VIEWS.scene = t => {
   main.append(section('Watch the full conversation', h('p', { class: 'muted' }, 'Go line by line. Notice how each reply follows up on what they said.'), holder));
 
   if (s.text) {
-    const box = h('textarea', { 'aria-label': 'Text message draft', rows: '4' }); box.value = tr(s.text);
+    const box = h('textarea', { 'aria-label': 'Text message draft', rows: '4' }); box.value = fill(tr(s.text));
     main.append(section('As a text message', h('p', { class: 'muted' }, 'Fill in the [brackets], then copy.'), box, h('div', { class: 'row-actions' }, btn([icon('copy'), ' Copy'], () => copyText(box.value), 'btn primary'))));
   }
   const vars = (s.variants || []).filter(v => v && v !== s.open);
@@ -427,7 +501,9 @@ VIEWS.scene = t => {
   if (m) main.append(h('details', { class: 'card fold' }, h('summary', null, h('span', null, h('strong', null, 'What not to say'), h('small', null, 'The awkward version and how to recover')), icon('plus', 'ic fold-ic')),
     h('div', { class: 'fold-body' }, h('div', { class: 'chat' }, ...bubbleList(src, m.bad, { bad: true, noStar: true })),
       eyebrow('WHY IT WENT WRONG'), h('p', null, tr(m.why)), eyebrow('HOW TO RECOVER'), line(src, m.repair))));
-  main.append(h('div', { class: 'end-actions' }, btn([icon('practice'), ' Practice this'], () => go({ v: 'drill', kind: 'reply', id: s.id }), 'btn primary wide')));
+  main.append(h('div', { class: 'end-actions' }, btn([icon('practice'), ' Practice this'], () => go({ v: 'drill', kind: 'reply', id: s.id }), 'btn primary wide'),
+    isHidden(s.id) ? btn('Show this scenario again', () => { setHidden(s.id, false); toast('Back in the list'); render(true); }, 'link-btn')
+      : btn('Not my world? Hide this scenario', () => { setHidden(s.id, true); toast('Hidden. Bring it back from Explore.'); back(); }, 'link-btn')));
   return SHORT[s.category] || 'Scenario';
 };
 
@@ -521,7 +597,7 @@ VIEWS.drill = t => {
   if (t.kind === 'reply') {
     const usable = x => { const r = dialogues[x.id]; return r && promptFrom(r[0][1]); };
     let s = t.id ? sceneById(t.id) : null;
-    if (!s || !usable(s)) { s = pick(scenes.filter(usable), 1)[0]; t.id = s.id; }
+    if (!s || !usable(s)) { s = pick(visible().filter(usable), 1)[0]; t.id = s.id; }
     const pr = promptFrom(dialogues[s.id][0][1]);
     const box = h('textarea', { rows: '3', placeholder: 'Type what you’d actually say…', 'aria-label': 'Your reply' });
     const out = h('div', { 'aria-live': 'polite' });
@@ -538,37 +614,37 @@ VIEWS.drill = t => {
   if (t.kind === 'followup') {
     if (!t.item) {
       const cands = [];
-      for (const s of scenes) for (const [, turns] of dialogues[s.id] || []) for (let i = 1; i < turns.length - 1; i++) if (turns[i][0] === 'Them' && turns[i + 1][0] === 'You' && turns[i][1].length > 18 && turns[i + 1][1].includes('?')) cands.push([s.id, turns, i]);
+      for (const s of visible()) for (const [, turns] of dialogues[s.id] || []) for (let i = 1; i < turns.length - 1; i++) if (turns[i][0] === 'Them' && turns[i + 1][0] === 'You' && turns[i][1].length > 18 && turns[i + 1][1].includes('?')) cands.push([s.id, turns, i]);
       const [sid, turns, i] = pick(cands, 1)[0];
       t.item = { sid, ctx: turns.slice(Math.max(0, i - 2), i + 1), opts: pick([[turns[i + 1][1], null], ...pick(DISTRACT, 2)], 3), right: turns[i + 1][1] };
     }
     const it = t.item, s = sceneById(it.sid), out = h('div', { 'aria-live': 'polite' });
-    const shown = o => typeof o === 'string' ? tr(o) : L(o);
+    const shown = o => fill(typeof o === 'string' ? tr(o) : L(o));
     const opts = h('div', { class: 'options' }, ...it.opts.map(([o, why]) => btn(shown(o), e => {
       if (opts.dataset.done) return; opts.dataset.done = '1';
       const ok = why === null; credit(ok);
       opts.querySelectorAll('button').forEach((b, j) => b.classList.add(it.opts[j][1] === null ? 'right' : 'dim'));
       e.currentTarget.classList.add(ok ? 'right' : 'wrong');
-      out.replaceChildren(card(ok ? 'feedback good' : 'feedback', h('p', null, ok ? 'That’s it! You followed up on what they said, so they can tell you’re listening.' : why), ok ? null : h('p', { class: 'muted' }, 'Better: “' + tr(it.right) + '”')), h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
+      out.replaceChildren(card(ok ? 'feedback good' : 'feedback', h('p', null, ok ? 'That’s it! You followed up on what they said, so they can tell you’re listening.' : why), ok ? null : h('p', { class: 'muted' }, 'Better: “' + fill(tr(it.right)) + '”')), h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
     }, 'option')));
     wrap.append(h('p', { class: 'muted' }, s.icon + ' ' + s.name), h('div', { class: 'chat' }, ...bubbleList(it.sid, it.ctx, { noStar: true })), h('h2', { class: 'q' }, 'What’s the best reply?'), opts, out);
     return TITLES.followup;
   }
   if (t.kind === 'calibrate') {
     if (!t.item) {
-      const risky = Object.entries(missteps).filter(([id, m]) => sceneById(id) && m.bad[0]?.[0] === 'You').map(([id, m]) => ({ id, line: m.bad[0][1], ok: false, why: m.why, better: m.repair }));
-      const fine = scenes.filter(s => s.open && s.tip).map(s => ({ id: s.id, line: s.open, ok: true, why: s.tip }));
+      const risky = Object.entries(missteps).filter(([id, m]) => sceneById(id) && !isHidden(id) && m.bad[0]?.[0] === 'You').map(([id, m]) => ({ id, line: m.bad[0][1], ok: false, why: m.why, better: m.repair }));
+      const fine = visible().filter(s => s.open && s.tip).map(s => ({ id: s.id, line: s.open, ok: true, why: s.tip }));
       t.item = Math.random() < 0.5 ? pick(risky, 1)[0] : pick(fine, 1)[0];
     }
     const it = t.item, s = sceneById(it.id), out = h('div', { 'aria-live': 'polite' });
     const answer = guess => {
       if (out.childNodes.length) return;
       const right = guess === it.ok; credit(right);
-      out.append(card(right ? 'feedback good' : 'feedback', h('p', null, h('strong', null, it.ok ? 'This one’s fine. ' : 'This one’s a bit risky. '), tr(it.why)), it.better ? h('p', { class: 'muted' }, 'Better: “' + tr(it.better) + '”') : null),
+      out.append(card(right ? 'feedback good' : 'feedback', h('p', null, h('strong', null, it.ok ? 'This one’s fine. ' : 'This one’s a bit risky. '), tr(it.why)), it.better ? h('p', { class: 'muted' }, 'Better: “' + fill(tr(it.better)) + '”') : null),
         h('p', { class: 'muted small' }, 'Reminder: most lines you’re nervous to say are actually fine. People see you more kindly than you think.'),
         h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
     };
-    wrap.append(h('p', { class: 'muted' }, 'Situation: ' + s.name + ' · ' + s.caption), card('say', h('p', { class: 'big-quote' }, '“' + tr(it.line) + '”')),
+    wrap.append(h('p', { class: 'muted' }, 'Situation: ' + s.name + ' · ' + s.caption), card('say', h('p', { class: 'big-quote' }, '“', ...rich(tr(it.line)), '”')),
       h('h2', { class: 'q' }, 'Is this okay to say?'),
       h('div', { class: 'row-actions split' }, btn('👍 It’s fine', () => answer(true), 'btn secondary'), btn('😬 A bit risky', () => answer(false), 'btn secondary')), out);
     return TITLES.calibrate;
@@ -579,11 +655,11 @@ VIEWS.drill = t => {
     if (out.childNodes.length) return;
     const right = guess === leaving; credit(right);
     out.append(card(right ? 'feedback good' : 'feedback', h('p', null, h('strong', null, (right ? 'Right! ' : 'Not quite. ') + (leaving ? 'They’re ready to go.' : 'They want to keep talking.')), ' ' + why)),
-      exitLine ? eyebrow('YOU COULD SAY') : null, exitLine ? h('div', { class: 'line' }, h('p', null, L(exitLine)), h('div', { class: 'line-actions' }, copyBtn(L(exitLine)))) : null,
+      exitLine ? eyebrow('YOU COULD SAY') : null, exitLine ? h('div', { class: 'line' }, h('p', null, ...rich(L(exitLine))), h('div', { class: 'line-actions' }, copyBtn(L(exitLine)))) : null,
       h('div', { class: 'row-actions' }, nextBtn()), scoreLine());
   };
   wrap.append(h('p', { class: 'muted' }, 'You’ve been chatting for about 5 minutes. They say:'),
-    h('div', { class: 'chat' }, h('div', { class: 'bubble them' }, h('span', { class: 'who' }, 'Them'), h('p', null, L(cue)))),
+    h('div', { class: 'chat' }, h('div', { class: 'bubble them' }, h('span', { class: 'who' }, 'Them'), h('p', null, ...rich(L(cue))))),
     h('h2', { class: 'q' }, 'Do they want to end the conversation?'),
     h('div', { class: 'row-actions split' }, btn('Yes, wrap it up', () => answer(true), 'btn secondary'), btn('No, keep going', () => answer(false), 'btn secondary')), out);
   return TITLES.exit;
@@ -692,8 +768,9 @@ VIEWS.saved = t => {
     items.forEach(x => {
       const sid = x.scene.startsWith('prep:') ? x.scene.slice(5) : x.scene;
       const s = sceneById(sid), tp = x.scene.startsWith('topic:') ? x.scene.slice(6) : null;
-      list.append(card('saved-card', eyebrow(sourceName(x.scene).toUpperCase()), h('p', { class: 'saved-line' }, tr(x.line)), h('div', { class: 'row-actions' },
-        btn([icon('copy'), ' Copy'], () => copyText(tr(x.line)), 'btn ghost small'),
+      slotScope = s ? s.id : tp || x.scene;
+      list.append(card('saved-card', eyebrow(sourceName(x.scene).toUpperCase()), h('p', { class: 'saved-line' }, ...rich(tr(x.line))), h('div', { class: 'row-actions' },
+        btn([icon('copy'), ' Copy'], () => copyText(fill(tr(x.line))), 'btn ghost small'),
         s ? btn('Open', () => go({ v: 'scene', id: s.id }), 'btn ghost small') : tp ? btn('Open', () => go({ v: 'topic', label: tp }), 'btn ghost small') : null,
         btn('Remove', () => { toggleSave(x.scene, x.line); draw(); }, 'btn ghost small'))));
     });
@@ -713,18 +790,21 @@ const SOS = [
 // Saved SOS lines are stored in Taglish; give them English too
 for (const [, lines] of SOS) for (const [tl, en] of lines) if (!EN[tl]) EN[tl] = en;
 let sheet = null;
-function openSOS() {
+function openSheet(title, body) {
   closeSheet();
-  const body = h('div', { class: 'sheet-body' }, ...SOS.map(([title, lines]) => h('div', { class: 'sos-group' }, h('h3', null, title),
-    ...lines.map(pair => h('div', { class: 'line' }, h('p', null, L(pair)), h('div', { class: 'line-actions' }, starBtn('sos', pair[0]), copyBtn(L(pair))))))),
-    h('p', { class: 'muted small' }, 'Breathe. Smile. You only need one line.'));
   sheet = h('div', { class: 'sheet-wrap', onclick: e => { if (e.target === sheet) closeSheet(); } },
-    h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Lines you can use right now' },
-      h('div', { class: 'sheet-head' }, h('strong', null, 'Stuck? That’s okay.'), btn(icon('close'), closeSheet, 'icon-btn', { 'aria-label': 'Close' })), body));
+    h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      h('div', { class: 'sheet-head' }, h('strong', null, title), btn(icon('close'), closeSheet, 'icon-btn', { 'aria-label': 'Close' })), body));
   document.body.append(sheet); document.body.classList.add('locked');
+}
+function openSOS() {
+  const body = h('div', { class: 'sheet-body' }, ...SOS.map(([title, lines]) => h('div', { class: 'sos-group' }, h('h3', null, title),
+    ...lines.map(pair => h('div', { class: 'line' }, h('p', null, ...rich(L(pair))), h('div', { class: 'line-actions' }, starBtn('sos', pair[0]), copyBtn(L(pair))))))),
+    h('p', { class: 'muted small' }, 'Breathe. Smile. You only need one line.'));
+  openSheet('Stuck? That’s okay.', body);
   sheet.querySelector('.sheet-head .icon-btn').focus();
 }
-function closeSheet() { if (!sheet) return false; sheet.remove(); sheet = null; document.body.classList.remove('locked'); sosBtn.focus(); return true; }
+function closeSheet() { if (!sheet) return false; sheet.remove(); sheet = null; document.body.classList.remove('locked'); return true; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet) closeSheet(); });
 
 // ---------- RESEARCH ----------

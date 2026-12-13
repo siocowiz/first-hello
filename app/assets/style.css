@@ -245,3 +245,11 @@ textarea:focus,.field input:focus{border-color:var(--ink);outline:none}
 /* toast */
 #toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-10px);z-index:30;max-width:88%;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.show{opacity:1;transform:translateX(-50%)}
+
+/* fill-in blanks */
+.slot{display:inline;font:inherit;color:inherit;background:var(--mango-soft);border-bottom:2px dashed var(--mango);border-radius:6px;padding:0 4px;margin:0 1px;line-height:inherit;cursor:pointer}
+.slot.mine{border-bottom-style:solid}
+.bubble .slot{background:color-mix(in srgb,var(--mango) 28%,transparent)}
+.stage{color:var(--dim);font-style:italic}
+.toggle-row{display:flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;color:var(--dim)}
+.toggle-row input{width:22px;height:22px;accent-color:var(--ink)}

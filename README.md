@@ -2,6 +2,12 @@
 
 An offline Android helper for small talk and making friends. English interface; sample lines in Taglish, with an English switch. No login, no network, no AI.
 
+## What's in v2.2
+
+- **Hand-picked prep cards:** each event (family gathering, business dinner, wedding, club…) has its own openers and topics.
+- **Sample names in blanks:** [name], [child] and other blanks show sample names you can tap to change. Your own name, child and partner apply everywhere; other people's names stay within their scenario.
+- **Hide what doesn't fit:** "Not my world? Hide this scenario" on every scenario. Hidden ones leave lists, prep cards and drills, and can be restored from Explore.
+
 ## What's in v2.1
 
 - **English interface.** Menus, buttons, categories and tips are in English.
