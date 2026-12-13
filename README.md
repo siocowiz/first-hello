@@ -2,6 +2,12 @@
 
 An offline Android helper for small talk and making friends. English interface; sample lines in Taglish, with an English switch. No login, no network, no AI.
 
+## What's in v2.3
+
+- **Your family, Filchi style:** 32 new family scenarios (batch9-12 in `content-source/hearts/`): CNY and lauriat, Ama's house and cousins, family business talk, weddings and wakes. Uses Ama, Angkong, Ahia and Ache. Every line has an English version.
+- Retired the Filipino relative scenarios (sari-sari, utang, mano po, balikbayan, OFW call). Their sources stay in the batch files; `tools/assemble_hearts.py` skips them.
+- New prep event: Chinese New Year or lauriat. Sample names follow titles (Tito Ben, Tita Joy).
+
 ## What's in v2.2
 
 - **Hand-picked prep cards:** each event (family gathering, business dinner, wedding, club…) has its own openers and topics.

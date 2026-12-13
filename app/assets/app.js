@@ -44,7 +44,7 @@ const L = pair => lang === 'en' ? pair[1] : pair[0];
 
 
 // ---------- fill-in blanks: [name], [child]… show as tappable sample names ----------
-const SAMPLE = { 'your name': 'Sam', name: 'Joy', name2: 'Carlo', name3: 'Bea', child: 'Bea', baby: 'Lia', partner: 'Paolo', host: 'Carla', groom: 'Paolo', bride: 'Carla',
+const SAMPLE = { 'your name': 'Sam', name: 'Alex', name2: 'Kim', name3: 'Bea', he: 'Ben', she: 'Joy', child: 'Bea', baby: 'Lia', partner: 'Paolo', host: 'Carla', groom: 'Paolo', bride: 'Carla',
   place: 'SM North', area: 'Marikina', city: 'Cebu', province: 'Batangas', school: 'St. Paul', 'floor/street': '5th floor', 'public spot': 'the mall lobby', 'visible landmark': 'the 7-Eleven', counter: 'counter 3',
   food: 'sisig', dish: 'kare-kare', 'local food': 'pastillas', drink: 'iced coffee', 'usual order': 'tapsilog',
   thing: 'the lamp', 'specific thing': 'the playlist', item: 'rice cooker', accessory: 'bag', price: '1,500', number: '1043', link: 'link', time: '6 PM', day: 'Saturday', 'day/time': 'Saturday 3 PM', date: 'Dec 20',
@@ -69,15 +69,18 @@ function parseSlots(str) {
     if (/[.!?]$/.test(inner)) parts.push({ stage: inner });
     else {
       let key = low;
-      if (low === 'name') key = SELF.test(str.slice(Math.max(0, m.index - 14), m.index)) ? 'your name' : (++nth === 1 ? 'name' : 'name' + Math.min(nth, 3));
-      parts.push({ key, raw: m[0], cap: inner[0] !== inner[0].toLowerCase() });
+      const before = str.slice(Math.max(0, m.index - 14), m.index);
+      if (low === 'name') key = SELF.test(before) ? 'your name' : (++nth === 1 ? 'name' : 'name' + Math.min(nth, 3));
+      // a title in front decides the sample's gender: Tito Ben, Tita Joy
+      var title = low === 'name' && key !== 'your name' ? (/\b(tito|uncle|kuya|ahia|angkong|lolo|mr\.?|sir|pare|mang)\s$/i.test(before) ? 'he' : /\b(tita|auntie|ate|ache|ama|lola|ms\.?|mrs\.?|ma'am|aling|teacher)\s$/i.test(before) ? 'she' : null) : null;
+      parts.push({ key, raw: m[0], cap: inner[0] !== inner[0].toLowerCase(), title });
     }
     last = re.lastIndex;
   }
   if (last < str.length) parts.push(str.slice(last));
   return parts;
 }
-const slotValue = p => { const v = myNames[slotId(p.key)] || SAMPLE[p.key]; return v ? (p.cap ? v[0].toUpperCase() + v.slice(1) : v) : null; };
+const slotValue = p => { const v = myNames[slotId(p.key)] || SAMPLE[p.title || p.key]; return v ? (p.cap ? v[0].toUpperCase() + v.slice(1) : v) : null; };
 // plain text with blanks filled (for copying, text boxes and buttons)
 const fill = str => !str || !str.includes('[') ? str : parseSlots(str).map(p => typeof p === 'string' ? p : p.stage ? '(' + p.stage + ')' : (fillOn && slotValue(p)) || p.raw).join('');
 // nodes with tappable blanks
@@ -89,7 +92,7 @@ function rich(str) {
 function openSlot(p) {
   const label = p.key === 'your name' ? 'your name' : p.raw.replace(/[\[\]]/g, '').toLowerCase().replace(/^name$/, 'this person');
   const id = slotId(p.key), everywhere = GLOBAL_SLOTS.includes(p.key);
-  const input = h('input', { type: 'text', value: myNames[id] || '', placeholder: SAMPLE[p.key] ? 'e.g. ' + SAMPLE[p.key] : '', 'aria-label': 'Name for ' + label });
+  const input = h('input', { type: 'text', value: myNames[id] || '', placeholder: SAMPLE[p.title || p.key] ? 'e.g. ' + SAMPLE[p.title || p.key] : '', 'aria-label': 'Name for ' + label });
   const done = () => { store.set(NAMES_KEY, myNames); closeSheet(); render(true); };
   const form = h('form', { class: 'form' },
     h('label', { class: 'field' }, h('span', null, p.key === 'your name' ? 'Your name' : 'Fill in ' + p.raw), input),
@@ -163,8 +166,10 @@ const applyTheme = () => { document.documentElement.dataset.theme = theme; };
 applyTheme();
 
 // ---------- data ----------
+// v2.3: Filipino relative scenarios replaced by the Filchi family pack
+for (const id of ['relative', 'elder']) { const i = scenes.findIndex(x => x.id === id); if (i >= 0) scenes.splice(i, 1); }
 const HEART_KEYS = ['warm', 'friend', 'keep', 'pinoy', 'kin', 'trust', 'tribe', 'deep'];
-const SHORT = { warm: 'Be liked', friend: 'Make friends', keep: 'Keep friends', pinoy: 'Suki & neighbors', kin: 'Family', trust: 'Staff & clients', tribe: 'Your people', deep: 'Go deeper',
+const SHORT = { warm: 'Be liked', friend: 'Make friends', keep: 'Keep friends', pinoy: 'Suki & neighbors', kin: 'Your family', trust: 'Staff & clients', tribe: 'Your people', deep: 'Go deeper',
   meet: 'Quick hellos', connect: 'Stay in touch', family: 'Family & school', work: 'Work', chat: 'Chats & calls', market: 'Marketplace', awk: 'Boundaries', help: 'Help', travel: 'Travel',
   style: 'Compliments', service: 'Small talk', direct: 'Hard talks', business: 'Clients & vendors' };
 const CAT_ICON = { chat: 'chat2' };
@@ -355,22 +360,23 @@ VIEWS.home = () => {
 // ---------- PREP (Before I go) ----------
 // hand-picked scenarios and topics per event (ids from scenes.js / hearts.js)
 const EVENTS = [
-  { k: 'party', label: 'Party or celebration', emoji: '🎉', ids: ['party', 'bump', 'name', 'strangerjoke', 'fdinner', 'ckidsparty', 'wkusina', 'whilig', 'pvideoke', 'outfit', 'scent', 'magnetic', 'wsali', 'fintro', 'newlook'], topics: ['Food & coffee', 'The place you’re in', 'Movies, shows & music', 'Congratulating (baby, promotion, new house)', 'Joining a conversation already going'] },
-  { k: 'family', label: 'Family gathering', emoji: '🏠', ids: ['relative', 'elder', 'mlola', 'mpamangkin', 'minaanak', 'mbalikbayan', 'mbagongsalta', 'mkusina', 'mkumpare', 'mmagulang', 'mparents', 'mbiyenan', 'wkusina', 'kbaby', 'newlook'], topics: ['Reunions (family or school)', 'Being a ninong or ninang', 'Your in-laws', 'Congratulating (baby, promotion, new house)', 'Being teased (asaran)'] },
+  { k: 'party', label: 'Party or celebration', emoji: '🎉', ids: ['party', 'bump', 'name', 'strangerjoke', 'fdinner', 'ckidsparty', 'wredegg', 'whilig', 'pvideoke', 'outfit', 'scent', 'magnetic', 'wsali', 'fintro', 'newlook'], topics: ['Food & coffee', 'The place you’re in', 'Movies, shows & music', 'Congratulating (baby, promotion, new house)', 'Joining a conversation already going'] },
+  { k: 'family', label: 'Family gathering', emoji: '🏠', ids: ['zsundaylunch', 'zangkong', 'zahia', 'zabroad', 'ycousin', 'yuncle', 'ytikoy', 'ysalary', 'ychinese', 'yboard', 'zauntie', 'quncle', 'qoldfriend', 'mparents'], topics: ['Reunions (family or school)', 'Your in-laws', 'Congratulating (baby, promotion, new house)', 'Being teased (asaran)'] },
+  { k: 'cny', label: 'Chinese New Year or lauriat', emoji: '🧧', ids: ['yangpao', 'ysalary', 'ychinese', 'yboard', 'ycousin', 'ytoast', 'ytikoy', 'yuncle', 'quncle', 'qcousins', 'qsetup'], topics: ['New Year plans', 'Food & coffee', 'Being teased (asaran)'] },
   { k: 'work', label: 'Work, client or business dinner', emoji: '💼', ids: ['coworker', 'partnersoffice', 'flunch', 'bnewclient', 'bsukicustomer', 'bsupplier', 'bnetworkalone', 'bcompetitor', 'baskelder', 'wpick', 'whatdo', 'businesscheck', 'wpuri'], topics: ['Your boss in the elevator', 'Office Christmas party', 'Places to eat nearby', 'Traffic & commute', 'Gadgets & phones'] },
   { k: 'game', label: 'Sports, club or hobby group', emoji: '🏸', ids: ['sports', 'newtable', 'cregular', 'cuneven', 'cboardnight', 'crunpace', 'copenplay', 'ctrailday', 'centhusiast', 'drop', 'fit', 'fmerienda', 'fnod', 'callback'], topics: ['Basketball & volleyball', 'Running, gym & pickleball', 'Hobbies & games', 'Gadgets & phones'] },
   { k: 'reunion', label: 'School reunion', emoji: '🎓', ids: ['batchmate', 'kamusta', 'newlook', 'cbatchtable', 'kyears', 'story', 'sharelight', 'businesscheck', 'whatdo', 'checkin', 'catchup', 'magnetic'], topics: ['Reunions (family or school)', 'Where you’re from', 'New Year plans', 'When it gets personal'] },
   { k: 'meetup', label: 'Meeting a new friend', emoji: '☕', ids: ['fonline', 'fdinner', 'newfriend', 'fnumber', 'dsmalltoreal', 'dlittletrue', 'story', 'whilig', 'kamusta', 'whatdo', 'sharelight', 'dleavewanting', 'fsecond'], topics: ['Food & coffee', 'The place you’re in', 'Movies, shows & music', 'K-dramas & series', 'Pets', 'Hobbies & games', 'Where you’re from'] },
-  { k: 'wedding', label: 'Wedding, debut or big event', emoji: '💍', ids: ['party', 'name', 'fdinner', 'newlook', 'batchmate', 'outfit', 'magnetic', 'wsali', 'relative', 'elder', 'dleavewanting'], topics: ['Wedding table with strangers', 'Food & coffee', 'Joining a conversation already going', 'Restarting after an awkward silence'] },
+  { k: 'wedding', label: 'Wedding, debut or big event', emoji: '💍', ids: ['wbanquet', 'wtinghun', 'wgolden', 'wpartner', 'party', 'name', 'fdinner', 'newlook', 'batchmate', 'outfit', 'magnetic', 'wsali', 'dleavewanting'], topics: ['Wedding table with strangers', 'Food & coffee', 'Joining a conversation already going', 'Restarting after an awkward silence'] },
   { k: 'church', label: 'Church or community', emoji: '⛪', ids: ['pmisa', 'cvolunteer', 'wlolo', 'chomeowners', 'neighbor', 'fneighbor', 'walaga', 'cparentgc', 'parent', 'fparent'], topics: ['Weather, heat & typhoons', 'Where you’re from', 'Plants & gardening', 'Pets'] },
   { k: 'out', label: 'Café, salon or a ride', emoji: '🛍️', ids: ['line', 'barista', 'guard', 'waiter', 'massage', 'grab', 'bguardbyname', 'wgumana', 'wname', 'bump'], topics: ['Grab or taxi driver', 'Barber or salon', 'Weather, heat & typhoons', 'Food & coffee', 'Doctor or dentist'] }
 ];
 const AUDIENCE = [
   { k: 'new', label: 'New faces', ids: ['bump', 'party', 'fdinner', 'name', 'strangerjoke'] },
   { k: 'known', label: 'People I already know', ids: ['kamusta', 'checkin', 'newlook', 'story', 'kyears'] },
-  { k: 'family', label: 'Family or in-laws', ids: ['relative', 'mbiyenan', 'mparents', 'mpamangkin'] },
+  { k: 'family', label: 'Family or in-laws', ids: ['zahia', 'zsundaylunch', 'mparents', 'ycousin'] },
   { k: 'boss', label: 'Boss, staff or clients', ids: ['bnewclient', 'coworker', 'wpick', 'baskelder'] },
-  { k: 'elders', label: 'Elders', ids: ['elder', 'mlola', 'wlolo', 'mparents'] }
+  { k: 'elders', label: 'Elders', ids: ['yangpao', 'zangkong', 'zamaphone', 'ytikoy', 'yuncle'] }
 ];
 const MINDSET = [
   'You don’t have to be the most fun person in the room. One good question is enough.',

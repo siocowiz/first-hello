@@ -1,0 +1,411 @@
+[
+{
+ "id": "quncle",
+ "category": "kin",
+ "icon": "🏢",
+ "name": "Uncle asks when you'll join",
+ "caption": "At lauriat, in front of the whole table",
+ "heart": "You honor what the family built while staying honest about your own path, so Uncle feels respected, not rejected.",
+ "exit": "Uncle, I'll take you up on that warehouse tour ha. Kain na tayo.",
+ "text": false,
+ "branches": [
+  {"label": "Uncle gets curious", "lines": [
+   ["Them","So [name], when are you joining the business? Your dad's not getting younger, ha."],
+   ["You","Haha, he reminds me every Sunday, Uncle. Honestly, I'm still figuring it out."],
+   ["Them","What's there to figure out? Ahia mo nga, he started at twenty-two."],
+   ["You","True, and he's really good at it. Right now I'm learning a lot at [place]."],
+   ["Them","Ano bang ginagawa mo dun? Marketing?"],
+   ["You","Operations, mostly inventory. Funny, it's the same headache as Dad's bodega."],
+   ["Them","Haha, inventory! That's the real business. Everything else is talk."],
+   ["You","Uncle, how did you handle it when you first took over your dad's company?"],
+   ["Them","Ay, disaster. I counted sacks of rice by hand for one whole year."],
+   ["You","One whole year? So that's why you can spot a missing box from far away."],
+   ["Them","Exactly. You learn by suffering a bit. Your Angkong knew that."],
+   ["You","I'll remember that. Can I visit your warehouse sometime? I'd love to see your system."],
+   ["Them","Of course! Just call me. I'll have Mike show you around."],
+   ["You","Deal, Uncle. I'll message you next week. Ho-chiak itong lapu-lapu, try mo."]
+  ]},
+  {"label": "Uncle keeps pushing", "lines": [
+   ["Them","[name], ilang taon ka na? Dapat nasa business ka na, sayang."],
+   ["You","Haha, I hear you, Uncle. Dad and I talk about it a lot actually."],
+   ["Them","Talk, talk. Your dad built that from nothing. Who will continue it?"],
+   ["You","That's a fair question. I really respect what he built."],
+   ["Them","Respect is not enough. Kids now, all want to work for other people."],
+   ["You","Medyo totoo, haha. I want to bring something useful when I do join."],
+   ["Them","Useful? You learn inside, not outside. That's how we did it."],
+   ["You","That makes sense for your time. How old were you when you started?"],
+   ["Them","Sixteen! Weekends at the store, carrying boxes. No allowance, ha."],
+   ["You","Sixteen, wow. I could barely carry my own school bag then."],
+   ["Them","See? Too soft. Anyway, think about it seriously."],
+   ["You","I will, Uncle, promise. Thank you for caring about Dad's business."],
+   ["Them","Hmp. Okay. Pass me the soy sauce."],
+   ["You","Here, Uncle. Next time tell me more about the store at sixteen ha."]
+  ]}
+ ],
+ "bad": [
+  ["You","Uncle, it's my life. I don't have to join anything."],
+  ["Them","Wah, ganyan ka pala sumagot sa matanda."],
+  ["You","I'm just being honest. Not everyone wants to run a bodega."]
+ ],
+ "why": "Sinagot mo si Uncle in front of everyone, tapos minaliit mo pa yung business na bumuhay sa family.",
+ "repair": "Sorry, Uncle, mali yung pagkasabi ko. I really do respect what Dad built."
+},
+{
+ "id": "qbookkeeper",
+ "category": "kin",
+ "icon": "📒",
+ "name": "Dad's bookkeeper who knew you young",
+ "caption": "Visiting the office, she's been there forever",
+ "heart": "Treating her like family, not staff, and asking about her life shows you value the people who kept the business running.",
+ "exit": "Auntie Baby, I'll bring you ensaymada ulit next time ha. Ingat pauwi.",
+ "text": false,
+ "branches": [
+  {"label": "She's happy to see you", "lines": [
+   ["Them","Ay, [name]! Ang laki mo na! Dati you were sleeping under my desk."],
+   ["You","Auntie Baby! Haha, I remember your desk. You always had White Rabbit candy."],
+   ["Them","Still have! Here, kuha ka. Your dad still eats them all."],
+   ["You","Some things don't change. How long have you been with Dad now?"],
+   ["Them","Thirty-one years this March. Since the small office in Binondo."],
+   ["You","Thirty-one years. You've seen everything, the good years and the scary ones."],
+   ["Them","Ay, oo. Nineteen ninety-seven, your dad didn't sleep for months."],
+   ["You","He never talks about that. What happened?"],
+   ["Them","Clients couldn't pay. We called each one, one by one, every morning."],
+   ["You","So you two basically saved the company with a phone and a ledger."],
+   ["Them","Haha, don't tell him I said that. He'll ask me for a discount."],
+   ["You","Haha, secret. How's [child], by the way? Wasn't she taking the CPA board?"],
+   ["Them","She passed! Last month. I was so proud, I cried in the CR."],
+   ["You","Congrats, Auntie! Tell her congrats from me. Lunch on me next week, both of you?"]
+  ]},
+  {"label": "She's swamped at month-end", "lines": [
+   ["You","Hi Auntie Baby! I brought you some ensaymada."],
+   ["Them","Ay, thank you, anak. Sorry ha, month-end, I'm buried here."],
+   ["You","No worries, I'll be quick. I just wanted to say hi."],
+   ["Them","Sweet mo talaga. Your dad said you might help with the new system?"],
+   ["You","Yes, a little. Honestly, I'm scared I'll mess up your files."],
+   ["Them","Haha, don't worry, I have backups of my backups."],
+   ["You","Of course you do. You taught me how to staple papers properly, remember?"],
+   ["Them","Ay, oo! You were eight, you stapled your finger."],
+   ["You","Still have the scar. Anyway, I'll let you work."],
+   ["Them","Sige, anak. Come back Thursday, mas maluwag ako."],
+   ["You","Thursday it is. Can you teach me how you do the reconciliation?"],
+   ["Them","Of course. Bring coffee, I'll bring the patience."],
+   ["You","Deal. Ensaymada for you, coffee for both of us."]
+  ]}
+ ],
+ "bad": [
+  ["You","Auntie, I'm handling the new system now, so just follow the process."],
+  ["Them","Ah... okay. Ikaw bahala."],
+  ["You","Thanks. Also, please don't call me anak here in the office."]
+ ],
+ "why": "Tinrato mo siyang parang tauhan lang, pero siya yung nag-alaga ng books ni Dad for decades.",
+ "repair": "Sorry, Auntie, ang yabang ko dun. Can you show me how you do it first?"
+},
+{
+ "id": "qdinner",
+ "category": "kin",
+ "icon": "🥢",
+ "name": "Disagree with Dad over dinner",
+ "caption": "He wants a new branch; you have doubts",
+ "heart": "Asking questions and giving Dad face lets you disagree without making him feel challenged.",
+ "exit": "Thanks for hearing me out, Dad. Pass the tofu, please.",
+ "text": false,
+ "branches": [
+  {"label": "Dad hears you out", "lines": [
+   ["Them","I'm thinking of opening a branch in Cebu next year. What do you think?"],
+   ["You","Wow, Cebu. That's big, Dad. What made you think of it?"],
+   ["Them","Many of our Visayas clients order from here. Shipping is killing us."],
+   ["You","Makes sense. How much of our sales are from Visayas now?"],
+   ["Them","Maybe twenty percent. Growing every year."],
+   ["You","That's a lot. Can I ask something? Medyo worried lang ako."],
+   ["Them","Sige, go ahead, ask."],
+   ["You","Would a partner warehouse there work first? Less risk while we test demand."],
+   ["Them","Hmm. Your Angkong would say, if you don't own it, you don't control it."],
+   ["You","That's true. Maybe a one-year trial, then we buy if the numbers hold?"],
+   ["Them","Hm. Not bad. Ahia mo said the same thing, actually."],
+   ["You","Haha, so we're both just copying you. You taught us to test first."],
+   ["Them","Ay, bola. Okay, make me a simple comparison. Nothing fancy."],
+   ["You","I'll have it by Sunday. Can we go over it after church?"],
+   ["Them","Sige. Now eat, the fish is getting cold."]
+  ]},
+  {"label": "Dad gets defensive", "lines": [
+   ["Them","I'm opening a Cebu branch. Already talked to the broker."],
+   ["You","Oh, already moving. That's exciting, Dad."],
+   ["Them","You don't look excited."],
+   ["You","Haha, sorry. I'm just thinking about the costs. Is that okay to ask?"],
+   ["Them","I've been in business for thirty years. I know the costs."],
+   ["You","You do, definitely. I'm just trying to learn how you decide."],
+   ["Them","You look at the clients. The clients are there. That's it."],
+   ["You","Okay. I'd love to see the numbers sometime, just to understand."],
+   ["Them","Hmp. Maybe. Not now, we're eating."],
+   ["You","Fair. Sorry, Dad. Ma, this soup is really good."],
+   ["Them","Hm. That's your mom's recipe. Ama's original."],
+   ["You","It tastes like Ama's house. Dad, can I ride with you to the broker?"],
+   ["Them","Why, you'll argue with me there too?"],
+   ["You","Haha, no. I'll just listen and carry your folder."],
+   ["Them","Okay. Saturday, eight. Don't be late."]
+  ]}
+ ],
+ "bad": [
+  ["You","Dad, honestly that's a bad idea. Everyone knows Cebu is saturated."],
+  ["Them","Everyone? Who's everyone? You run a company now?"],
+  ["You","I'm just saying, I read about it. You're not updated."]
+ ],
+ "why": "Kinontra mo si Dad sa harap ng lahat and called him outdated, kaya naging tungkol sa face, hindi sa idea.",
+ "repair": "Sorry, Dad, that was rude. Can you tell me why you chose Cebu?"
+},
+{
+ "id": "qahia",
+ "category": "kin",
+ "icon": "🍵",
+ "name": "Ahia and the unspoken succession",
+ "caption": "Relatives keep hinting at who takes over",
+ "heart": "Naming the tension lightly and backing Ahia in front of Dad shows you're on his side, not competing with him.",
+ "exit": "Thanks, Ahia. Coffee's on me next week, ha?",
+ "text": false,
+ "branches": [
+  {"label": "Ahia opens up", "lines": [
+   ["You","Ahia, Uncle Ben's comment earlier was a bit much, no?"],
+   ["Them","Which one? Who's the real boss now? Haha, he says that every year."],
+   ["You","Yeah. I just want you to know I'm not trying to take anything."],
+   ["Them","I know. But sometimes Dad asks your opinion and not mine."],
+   ["You","Really? I didn't notice that. Sorry, Ahia."],
+   ["Them","It's fine. It's small. I'm just tired lately."],
+   ["You","You've been carrying the whole Laguna plant. How's it going there?"],
+   ["Them","New machine broke twice. I was there until midnight Thursday."],
+   ["You","Midnight? Grabe. Does Dad know you fixed it yourself?"],
+   ["Them","No. I don't want to sound like I'm complaining."],
+   ["You","Then I'll tell him. He should hear it from someone else."],
+   ["Them","Haha, okay. Just don't make it dramatic."],
+   ["You","Promise, just facts. And next time Dad asks me, I'll say ask Ahia."],
+   ["Them","Thanks. Coffee after Sunday lunch? Just us."],
+   ["You","Sige. I'll bring the good beans, not the 3-in-1."]
+  ]},
+  {"label": "Ahia brushes it off", "lines": [
+   ["You","Ahia, can I talk to you for a bit? About earlier."],
+   ["Them","If it's about Uncle Ben, don't bother. I'm used to it."],
+   ["You","Okay. I just felt weird, like we were being compared."],
+   ["Them","Everybody gets compared. That's this family."],
+   ["You","Haha, true. Ama even compares how much rice we eat."],
+   ["Them","And you always lose. You eat like a bird."],
+   ["You","I know. Anyway, I'm on your side, Ahia. That's all."],
+   ["Them","Okay. Thanks. I have a call in five."],
+   ["You","Sure, go. Is it the Laguna supplier?"],
+   ["Them","Yeah. They're late again. Third time this month."],
+   ["You","Ugh. Good luck. Text me if you need anything."],
+   ["Them","Will do. Tell Mom I'll be late for dinner."],
+   ["You","Got it. I'll save you a plate of lechon macau."]
+  ]}
+ ],
+ "bad": [
+  ["You","Honestly, Ahia, Dad trusts me more with the new projects."],
+  ["Them","Ah, ganun? Then you run it."],
+  ["You","I'm just saying what everyone already thinks."]
+ ],
+ "why": "Ginawa mong contest yung tension, kaya naramdaman ni Ahia na inaagawan mo siya ng puwesto.",
+ "repair": "Sorry, Ahia, that was dumb. You've carried this way more than me."
+},
+{
+ "id": "qoldfriend",
+ "category": "kin",
+ "icon": "🍷",
+ "name": "Dad's old friend asks about you",
+ "caption": "Wedding lauriat, he knew Dad since Binondo",
+ "heart": "Letting him tell stories about Dad and speaking well of your parents gives your dad face in front of his peers.",
+ "exit": "Uncle, it was great talking. I'll tell Dad you said hi ha.",
+ "text": false,
+ "branches": [
+  {"label": "Uncle gets nostalgic", "lines": [
+   ["Them","You're [name]'s kid? Wah, you look exactly like your dad at your age."],
+   ["You","Hi Uncle! People say that. I hope I got his work ethic too."],
+   ["Them","Haha, his work ethic, yes. His dancing, I hope not."],
+   ["You","Wait, Dad danced? I've never seen that."],
+   ["Them","At my wedding! Nineteen eighty-nine. Everyone still talks about it."],
+   ["You","I need that video. Were you two partners back then?"],
+   ["Them","No, neighbors in Binondo. We delivered goods using the same jeep."],
+   ["You","Same jeep? So you two basically started together."],
+   ["Them","Your dad was the smart one. I was just the driver, haha."],
+   ["You","Dad still talks about those Binondo days, you know."],
+   ["Them","He does? Wah. And you, what do you do now?"],
+   ["You","I'm in [place], still learning. Dad's patient with me, thankfully."],
+   ["Them","Good. Come to my office sometime, I'll tell you more stories."],
+   ["You","I'd really like that. And Uncle, I still want that dancing video."]
+  ]},
+  {"label": "Uncle is busy greeting people", "lines": [
+   ["You","Hi Uncle Tony, I'm [name]'s kid. Dad said you two go way back."],
+   ["Them","Ah yes, yes. Nice to meet you. Your dad's here?"],
+   ["You","He's at table five, talking to the bride's Angkong."],
+   ["Them","Ah okay. I'll go see him later."],
+   ["You","He'll be happy. He told me about your old jeep in Binondo."],
+   ["Them","Haha, that old thing! It broke down every week."],
+   ["You","That's what he said. Did you two really push it down Ongpin?"],
+   ["Them","Many times. Your dad steering, me pushing."],
+   ["You","Haha, that sounds exactly right."],
+   ["Them","Okay, sorry, I have to greet the couple."],
+   ["You","Of course, go ahead. Nice meeting you, Uncle."],
+   ["Them","You too. Tell your dad to call me, ha."],
+   ["You","I will tonight. Enjoy the lauriat, Uncle."]
+  ]}
+ ],
+ "bad": [
+  ["You","Uncle, Dad said your company's having problems? Sorry to hear."],
+  ["Them","Who told you that?"],
+  ["You","Oh, Dad mentioned it at home. He was worried."]
+ ],
+ "why": "Nilabas mo yung private na kwento ni Dad, kaya napahiya silang dalawa.",
+ "repair": "Sorry, Uncle, I misspoke. How did you and Dad first meet?"
+},
+{
+ "id": "qangkong",
+ "category": "kin",
+ "icon": "🧓",
+ "name": "Ask Angkong for business advice",
+ "caption": "Afternoon tea at Ama's house in Greenhills",
+ "heart": "Asking for his wisdom and actually using it shows Angkong his life's work still matters.",
+ "exit": "Thank you, Angkong. I'll come back Sunday and tell you how it went.",
+ "text": false,
+ "branches": [
+  {"label": "Angkong shares his stories", "lines": [
+   ["You","Angkong, can I ask your advice about something at work?"],
+   ["Them","Advice? Hmm. Sit, sit. Pour me some tea first."],
+   ["You","Here, Angkong. A supplier keeps delivering late, but he's cheap."],
+   ["Them","Cheap is expensive later. You know how many times I learned that?"],
+   ["You","How many? Tell me the worst one."],
+   ["Them","Nineteen seventy-nine. Cheap plastic sacks. All tore in the rain."],
+   ["You","All of them? What did you do?"],
+   ["Them","Carried rice in my own arms to the customer. Kept his trust."],
+   ["You","Wow. So you'd drop the cheap supplier?"],
+   ["Them","Talk to him first. Face to face. Maybe he has a problem too."],
+   ["You","Face to face, not text. Okay, I'll visit him this week."],
+   ["Them","Good. And bring something small. Hopia is enough."],
+   ["You","Hopia from Eng Bee Tin, like the ones you bring Ama?"],
+   ["Them","Haha, yes. Works on suppliers, works on wives."],
+   ["You","Noted, Angkong. I'll tell you what he says on Sunday."]
+  ]},
+  {"label": "Angkong is tired", "lines": [
+   ["You","Angkong, jiak pa buay? I brought your favorite hopia."],
+   ["Them","Already ate. Thank you. Put it there."],
+   ["You","Can I ask you something about business? Just quick."],
+   ["Them","Hm. Ask your father. He knows the new way."],
+   ["You","I will, but I wanted your opinion first."],
+   ["Them","My opinion is old. Business now is all computers."],
+   ["You","People are the same, though. How did you know who to trust?"],
+   ["Them","Watch how they treat small things. Small money, small promises."],
+   ["You","Small promises. I like that. I'll remember it."],
+   ["Them","Hm. Okay. I'm going to rest now."],
+   ["You","Sige, Angkong. Rest well. I'll come back Sunday for tea."],
+   ["Them","Bring the hopia again."],
+   ["You","Promise, Angkong. Two boxes this time."]
+  ]}
+ ],
+ "bad": [
+  ["You","Angkong, that's how it was before. Things are different now."],
+  ["Them","Ah. Then why ask me?"],
+  ["You","I mean, just for fun. It's not really applicable."]
+ ],
+ "why": "Pinaramdam mo kay Angkong na luma at walang silbi yung experience niya.",
+ "repair": "Sorry, Angkong, mali ako dun. Please tell me again, I'm listening."
+},
+{
+ "id": "qsetup",
+ "category": "kin",
+ "icon": "🍜",
+ "name": "The family set-up dinner",
+ "caption": "Both moms seated you two together",
+ "heart": "Laughing about the setup together and being genuinely curious takes the pressure off and makes both families happy.",
+ "exit": "This was nice, honestly. Let's tell our moms we survived.",
+ "text": false,
+ "branches": [
+  {"label": "You actually click", "lines": [
+   ["You","So, I'm guessing your mom also told you to sit here?"],
+   ["Them","Haha, yes. She said, just talk to [name], it's nothing."],
+   ["You","Mine said the exact same thing. Very subtle, our moms."],
+   ["Them","Super. So what do you do? My mom just said business, very vague."],
+   ["You","Haha, I help with Dad's distribution, mostly logistics. You?"],
+   ["Them","I'm a physical therapist. Not in the family business, so I'm the rebel."],
+   ["You","That's cool though. What made you choose PT?"],
+   ["Them","My Ama had a stroke. Watching her therapist help her walk again got me."],
+   ["You","That's really meaningful. How's your Ama now?"],
+   ["Them","She's okay! Walks to mass every Sunday with her cane."],
+   ["You","Good for her. My Ama has bad knees and refuses to do her exercises."],
+   ["Them","Haha, typical. Tell her ten minutes a day, lying down."],
+   ["You","I'll try. Maybe she'll listen to a real PT. Can I message you about it?"],
+   ["Them","Sure. Give me your number before our moms start planning the wedding."],
+   ["You","Haha, deal. Here, let me get you some of the fried rice."]
+  ]},
+  {"label": "Polite but no spark", "lines": [
+   ["You","Hi, I'm [name]. I think our moms planned this seating."],
+   ["Them","Yeah, I figured. Hi."],
+   ["You","Haha, sorry if it's awkward. How do you know the hosts?"],
+   ["Them","Our dads play golf together. Every Saturday."],
+   ["You","Every Saturday, wow. Do you play?"],
+   ["Them","Not really. I'm more of a gym person."],
+   ["You","Same, kind of. I go twice a week and mostly stretch."],
+   ["Them","Haha. That counts, I guess."],
+   ["You","Thank you. So what are you working on these days?"],
+   ["Them","Just work. I'm in banking. Busy season now."],
+   ["You","That sounds tiring. I'll let you eat in peace, haha."],
+   ["Them","Haha, thanks. Nice meeting you though."],
+   ["You","You too. Good luck with the busy season."]
+  ]}
+ ],
+ "bad": [
+  ["You","Just so you know, I'm not here for a set-up."],
+  ["Them","Uh, okay. Me neither."],
+  ["You","Our moms are so annoying. They think we're desperate."]
+ ],
+ "why": "Sinira mo agad yung mood and you insulted both moms, kahit nakikinig sila sa table.",
+ "repair": "Sorry, that sounded rude. What do you do when you're not dodging set-ups?"
+},
+{
+ "id": "qcousins",
+ "category": "kin",
+ "icon": "📈",
+ "name": "Cousins comparing whose branch wins",
+ "caption": "CNY dinner, the competitive cousin starts",
+ "heart": "Celebrating their wins and refusing the scoreboard makes you the cousin everyone feels safe with.",
+ "exit": "Kiong hee huat tsai, couz. Let's actually visit each other's stores this year.",
+ "text": true,
+ "branches": [
+  {"label": "Cousin warms up", "lines": [
+   ["You","Congrats on the new Davao branch! Tita told me earlier."],
+   ["Them","Thanks! Ours did forty percent growth this year. How's yours?"],
+   ["You","Forty percent, grabe. Ours is okay, slower. What's your secret?"],
+   ["Them","Honestly, we hired a really good branch manager. Ex-Jollibee."],
+   ["You","Smart. Good managers change everything. How did you find her?"],
+   ["Them","LinkedIn, haha. Took six months though. So many bad interviews."],
+   ["You","Six months. I'd have given up after two."],
+   ["Them","Almost did. Hey, how's your online orders thing? Tito mentioned it."],
+   ["You","Still small. Mostly my mom's friends ordering tikoy, haha."],
+   ["Them","That's how it starts! Our first online buyer was my Ama."],
+   ["You","Haha, the Ama investors. Can I ask how you set up delivery?"],
+   ["Them","Sure, I'll send you our courier contact. They're cheap and fast."],
+   ["You","That would help a lot. Lunch when you're in Manila? My treat."],
+   ["Them","Deal. Next month, after the Davao opening."],
+   ["You","Perfect. Send me photos of the opening, ha."]
+  ]},
+  {"label": "Cousin keeps score", "lines": [
+   ["Them","So, I heard your branch had a slow year. Ours did forty percent."],
+   ["You","Haha, news travels fast. Congrats, forty is really impressive."],
+   ["Them","Thanks. Maybe your dad should restructure. That's what we did."],
+   ["You","Maybe. You'd have to tell me how it went for you."],
+   ["Them","Cut staff, cut costs. Simple. Angkong always said, no sentimentality."],
+   ["You","Sounds like Angkong. Was cutting staff hard for your dad?"],
+   ["Them","Hard, but necessary. Business is business."],
+   ["You","True. Our staff have been with us forever, so we're slower there."],
+   ["Them","That's why you're slow."],
+   ["You","Maybe, haha. We'll see. Anyway, how was your Japan trip?"],
+   ["Them","Ay, super fun. Hokkaido, snow everywhere. Kids loved it."],
+   ["You","Snow! Did your youngest finally try skiing?"],
+   ["Them","Fell ten times, cried, then didn't want to leave."],
+   ["You","Haha, that's the best kind of trip. Send me the photos."]
+  ]}
+ ],
+ "bad": [
+  ["You","Forty percent? Ours would grow too if we had your dad's capital."],
+  ["Them","Wow. So you're saying we didn't earn it?"],
+  ["You","I'm just saying, it's not exactly a fair fight."]
+ ],
+ "why": "Ginawa mong pera ang usapan in front of the family, and you dismissed their hard work.",
+ "repair": "Sorry, that came out bitter. You guys really did work hard for that."
+}
+]

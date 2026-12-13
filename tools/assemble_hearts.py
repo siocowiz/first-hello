@@ -3,8 +3,11 @@
 import glob, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUPS = {'warm': 'Make people feel liked', 'friend': 'From acquaintance to friend', 'keep': 'Keep friendships warm',
-          'pinoy': 'Suki, kapitbahay & kanto', 'kin': 'Win over the family', 'trust': 'Loyal staff, suki clients',
+          'pinoy': 'Suki, kapitbahay & kanto', 'kin': 'Your family', 'trust': 'Loyal staff, suki clients',
           'tribe': 'Find your people', 'deep': 'Go deeper, stay liked'}
+# retired in v2.3: Filipino family scenarios replaced by the Filchi family pack (batch9-12). Sources kept.
+RETIRED = {'mbiyenan', 'mlola', 'mpamangkin', 'minaanak', 'mbalikbayan', 'mofwcall', 'mkapatid', 'mbagongsalta', 'mkusina', 'mkumpare', 'mmagulang', 'mkritiko', 'wkusina'}
+MOVE = {'mteacher': 'family'}
 rows, problems, seen = [], [], set()
 for f in sorted(glob.glob(f'{R}/content-source/hearts/batch*.json')):
     try:
@@ -34,6 +37,8 @@ for f in sorted(glob.glob(f'{R}/content-source/hearts/batch*.json')):
         if len(bd) < 2 or any(len(l) != 2 for l in bd) or bd[0][0] != 'You': bad('bad misstep')
         blob = json.dumps(s, ensure_ascii=False)
         if any(c in blob for c in '`|~') or '${' in blob: bad('forbidden character')
+        if sid in RETIRED: continue
+        if sid in MOVE: s['category'] = MOVE[sid]
         rows.append(s)
 for p in problems: print('PROBLEM', p)
 n = [len(b['lines']) for s in rows for b in s.get('branches', [])]
