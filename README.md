@@ -1,8 +1,31 @@
-# First Hello
+# First Hello · English and Taglish conversations
 
-**[First Hello 7.1.1 for Android](android-v7/)** includes the simplified reader, short and extended conversations, build instructions and [performance checks](android-v7/PERFORMANCE.md). The original v2.3 project remains below.
+“Nagba-badminton na ulit ako.” It’s the word “ulit” that opens up the next question. First Hello highlights details like this in English and Taglish conversations, then explains why the reply works. Read a quick exchange or follow a longer story, entirely offline.
 
-An offline Android helper for small talk and making friends. English interface; sample lines in Taglish, with an English switch. No login, no network, no AI.
+![First Hello — Find your next line.](docs/showcase/showcase.webp)
+
+**[Watch the 11-second preview](docs/showcase/preview.mp4?raw=true)**  ·  [View the full-size screens](docs/showcase/screens.webp)
+
+*Android reader from version 7.1.1 with the built-in Taglish dialogue.*
+
+Choose from 36 short exchanges across nine situations. The longer stories take about two or five minutes to read. Switch languages in Settings. No microphone or account is required.
+
+<details>
+<summary>App preview · three screens</summary>
+
+![Notice the highlighted word, then Pick a familiar situation, then Read a longer exchange](docs/showcase/screens.webp)
+
+</details>
+
+## Current Android reader
+
+[First Hello 7.1.1](android-v7/) includes the reader shown above, plus [performance checks](android-v7/PERFORMANCE.md) and build instructions.
+
+---
+
+**Earlier editions**
+
+The notes and build steps below refer to the original project through v2.3.
 
 ## What's in v2.3
 
