@@ -1,5 +1,7 @@
 # First Hello
 
+**[First Hello 7.1.1 for Android](android-v7/)** includes the simplified reader, short and extended conversations, build instructions and [performance checks](android-v7/PERFORMANCE.md). The original v2.3 project remains below.
+
 An offline Android helper for small talk and making friends. English interface; sample lines in Taglish, with an English switch. No login, no network, no AI.
 
 ## What's in v2.3
