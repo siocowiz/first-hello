@@ -1,6 +1,6 @@
 # First Hello 7.1.2
 
-This stable Android release uses version code 712 and package ID `app.firsthello.plus`. The [GitHub APK](https://github.com/siocowiz/first-hello/releases/download/v7.1.2/First-Hello-v7.1.2.apk) retains the direct-download signing certificate used through 7.1.1. WizVault signs its copies separately. If you installed from WizVault, update there to keep your data.
+This stable Android release uses version code 712 and package ID `app.firsthello.plus`. The [GitHub APK](https://raw.githubusercontent.com/siocowiz/first-hello/e9cf660293cb1de69381aa555cf11a357b141dca/First-Hello-v7.1.2.apk) retains the direct-download signing certificate used through 7.1.1. WizVault signs its copies separately. If you installed from WizVault, update there to keep your data.
 
 It targets Android 15 and supports Android 8 or later with an up-to-date Android System WebView.
 

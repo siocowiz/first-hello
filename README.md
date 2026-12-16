@@ -23,7 +23,7 @@ Choose from 36 short exchanges across nine situations. The longer stories take a
 
 [First Hello 7.1.2](android-v7/) is the stable release of the reader shown above. See the [7.1.1 performance checks](android-v7/PERFORMANCE.md) and build instructions.
 
-[Download the direct-install APK](https://github.com/siocowiz/first-hello/releases/download/v7.1.2/First-Hello-v7.1.2.apk). If your copy came from WizVault, update through WizVault. Its APKs use a different signing certificate.
+[Download the direct-install APK](https://raw.githubusercontent.com/siocowiz/first-hello/e9cf660293cb1de69381aa555cf11a357b141dca/First-Hello-v7.1.2.apk). If your copy came from WizVault, update through WizVault. Its APKs use a different signing certificate.
 
 ---
 
