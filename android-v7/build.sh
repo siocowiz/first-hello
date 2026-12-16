@@ -4,7 +4,12 @@ cd "$(dirname "$0")"
 SDK=${SDK:-/tmp/sdk}
 BT=${BT:-$SDK/android-15}
 JAR=${JAR:-$SDK/android-35/android.jar}
-KEY=${KEY:-$HOME/.firsthello-test.p12}
+KEY=${KEY:?Set KEY to an existing signing keystore}
+: "${KEYPASS:?Set KEYPASS for the signing keystore}"
+if [[ ! -f "$KEY" ]]; then
+  echo "Signing keystore unavailable." >&2
+  exit 1
+fi
 OUT=$(mktemp -d)
 # Only temporary build files live here.
 trap 'python3 -c "import shutil,sys;shutil.rmtree(sys.argv[1])" "$OUT"' EXIT
@@ -18,8 +23,5 @@ java -jar "$SDK/ecj.jar" -nowarn -proc:none -1.8 -bootclasspath "$JAR:$BT/core-l
 "$BT/d8" --lib "$JAR" --min-api 26 --output "$OUT" "$OUT/classes.jar"
 (cd "$OUT"; zip -q app.apk classes.dex)
 "$BT/zipalign" -f 4 "$OUT/app.apk" "$OUT/aligned.apk"
-if [ ! -f "$KEY" ]; then
- keytool -genkeypair -keystore "$KEY" -storepass:env KEYPASS -alias firsthello -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=First Hello Plus Test"
-fi
 "$BT/apksigner" sign --ks "$KEY" --ks-pass env:KEYPASS --out First-Hello.apk "$OUT/aligned.apk"
 "$BT/apksigner" verify --verbose First-Hello.apk

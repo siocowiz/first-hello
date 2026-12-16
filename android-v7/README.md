@@ -1,6 +1,8 @@
-# First Hello 7.1.1
+# First Hello 7.1.2
 
-This is a signed Android test build for a simpler reading experience. It uses the same launcher icon, package ID and signing certificate as the v6, v7.0 and v7.1.0 test APKs. It targets Android 15 and supports Android 8 or later with an up-to-date Android System WebView.
+This stable Android release uses version code 712 and package ID `app.firsthello.plus`. The [GitHub APK](https://github.com/siocowiz/first-hello/releases/download/v7.1.2/First-Hello-v7.1.2.apk) retains the direct-download signing certificate used through 7.1.1. WizVault signs its copies separately. If you installed from WizVault, update there to keep your data.
+
+It targets Android 15 and supports Android 8 or later with an up-to-date Android System WebView.
 
 ## The whole flow
 
@@ -22,13 +24,13 @@ The dialogues, setting, character details and notes are original examples. These
 - Alison Wood Brooks, [Talk](https://www.talkstudios.com/book). The [TALK framework](https://www.talkstudios.com/talk-approach) covers topics, asking, levity and kindness. The coffee queue, board game and badminton stories show playful follow-ups and attention to the other speaker.
 - Charles Duhigg, [Supercommunicators](https://charlesduhigg.com/supercommunicators/). See also the [author’s guides](https://charlesduhigg.com/tools/) and [book excerpt](https://charlesduhigg.com/wp-content/uploads/2025/01/Guide-to-using-these-ideas.pdf). Identify when a practical conversation turns emotional or concerns identity. Check your interpretation, share something of your own and let the other person correct you. See the store owner and family stories.
 
-## Update from v6, v7.0 or v7.1.0
+## Updating a direct download
 
 If you have important notes, export a backup from the existing app first. Keep backup files private. They are readable JSON. Install the APK as an update without uninstalling the prior version. If Android reports an incompatible signature, stop and retain the existing installation.
 
 The old training, planning, logging and scoring tools have been removed. Old data stays on the device. Settings shows Saved notes when there are earlier people, journal entries, lines or personal wording. The archive is searchable and read-only. The backup includes the original data even if a specific field no longer has a screen. Restore replaces local data after confirmation. Backups do not contain your device lock. The OS normally blocks in-place downgrades.
 
-## Performance changes
+## Performance changes in 7.1.1
 
 This release keeps the content and interface from 7.1.0. Short conversations use the available screen height. Longer ones use regular document flow to keep layout work down. Long and Deep reuse their shared opening. The reader stays mounted behind Settings. The archive searches all notes but draws only 24 results initially and adds more near the bottom. Opening a file and writing or reading its data now runs on a single Android worker thread. The device lock toggle updates in place. Old backups are still supported.
 
@@ -36,7 +38,7 @@ The source is grouped by responsibility. The reader, navigation and position tra
 
 ## Source and verification
 
-The source archive excludes private signing credentials. Build on Linux with JDK 21, Python 3, zip, Android SDK platform 35, Android build tools 35, and Eclipse ECJ. Run build.sh with SDK set to a folder containing ecj.jar, BT set to the build-tools directory, JAR set to the platform android.jar, KEY set to your own keystore path and KEYPASS supplied through the environment. The script creates a test key if the keystore does not exist. A different key cannot update an existing test installation.
+The source archive excludes private signing credentials. Build on Linux with JDK 21, Python 3, zip, Android SDK platform 35, Android build tools 35, and Eclipse ECJ. Run build.sh with SDK set to a folder containing ecj.jar, BT set to the build-tools directory, JAR set to the platform android.jar, KEY set to your own keystore path and KEYPASS supplied through the environment. The script requires an existing keystore and fails if the key is missing. A different key cannot update an existing test installation.
 
 From this directory, with Python Playwright and /usr/bin/chromium, run python tests/check.py with a trusted path to the v6 APK as its optional first argument, the v7.0 APK as the second and the v7.1.0 APK as the third. Run python tests/sample.py to typeset a six-page PDF of the first deep conversation from a trusted local build. This also requires Node.js. The suite loads packaged web assets on a temporary localhost server. It tests dialogues in both languages, layout, app state and the backup workflow with a simulated Android bridge. The v6 fixture tests the old app’s local records on the same origin. It does not perform a physical Android install. Device-specific insets, system credential prompts, file picker and widget behavior need a device check.
 

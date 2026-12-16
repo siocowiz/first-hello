@@ -120,7 +120,7 @@ function settings() {
   }
   if (hasSavedNotes()) row('Saved notes', notes);
   if (native) row('Backup & restore', backups);
-  $('#content').append(make('p', 'First Hello 7.1.1 · Works offline'));
+  $('#content').append(make('p', 'First Hello 7.1.2 · Works offline'));
 }
 function backups() {
   openPanel('backups', 'Backup & restore');

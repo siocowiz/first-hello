@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.firsthello.plus" android:versionCode="711" android:versionName="7.1.1-test">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.firsthello.plus" android:versionCode="712" android:versionName="7.1.2">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <application android:label="First Hello" android:icon="@drawable/hello" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
   <activity android:name=".Main" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize" android:configChanges="screenSize|orientation|keyboardHidden|uiMode">
