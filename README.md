@@ -2,18 +2,20 @@
 
 “Nagba-badminton na ulit ako.” It’s the word “ulit” that opens up the next question. First Hello highlights details like this in English and Taglish conversations, then explains why the reply works. Read a quick exchange or follow a longer story, entirely offline.
 
-![First Hello — Find your next line.](docs/showcase/showcase.webp)
+![Find your next line.](docs/showcase/showcase.webp)
 
-**[Watch the 11-second preview](docs/showcase/preview.mp4?raw=true)**  ·  [View the full-size screens](docs/showcase/screens.webp)
+**[Watch the 11-second preview](docs/showcase/preview.mp4?raw=true)** · [View all three screens](docs/showcase/screens.webp)
 
-*Android reader from version 7.1.1 with the built-in Taglish dialogue.*
+*First Hello 7.1.1 for Android. The launcher uses the yellow “hi” bubble. The birds appear inside the reader.*
 
 Choose from 36 short exchanges across nine situations. The longer stories take about two or five minutes to read. Switch languages in Settings. No microphone or account is required.
 
 <details>
-<summary>App preview · three screens</summary>
+<summary>Notice the highlighted word · Pick a familiar situation · Read a longer exchange</summary>
 
-![Notice the highlighted word, then Pick a familiar situation, then Read a longer exchange](docs/showcase/screens.webp)
+![Notice the highlighted word · Pick a familiar situation · Read a longer exchange](docs/showcase/screens.webp)
+
+[Source for this preview](https://github.com/siocowiz/first-hello/commit/fd2e0932c995327ab65ef8dc4c321fe3f804b524)
 
 </details>
 
