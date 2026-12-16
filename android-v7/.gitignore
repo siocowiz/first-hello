@@ -1,9 +1,0 @@
-*.apk
-*.idsig
-*.keystore
-*.jks
-*.p12
-.testpass
-.env
-__pycache__/
-Catching-up.pdf
