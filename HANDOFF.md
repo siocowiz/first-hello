@@ -21,3 +21,12 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Checks** — Reviewed the signed catalog, remote branch, queue and guide changes. No application code or device changes in this commit.
 - **Status** — Documentation only. This entry does not indicate a release.
 - **Next** — Check the live version and any pending request with the session helper before building.
+
+
+### 2026-12-17 13:03 UTC · based on `b04a0c4a7425`
+
+- **Changes** — Use the First Hello launcher name and direct updates to WizVault.
+- **Decisions** — Keep the current Android application ID, certificate and local data. Publish only through WizVault main. Check the live signed library before any further version change.
+- **Tests** — Verified signed release metadata, unsigned Android package, launcher name, version and current trust pins.
+- **Status** — Unsigned release candidate in the coordinated Baseline cleanup. No physical device check. Publication requires matching owner signatures.
+- **Next** — Verify the signed library and test an in-place update on Android.

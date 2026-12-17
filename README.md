@@ -21,9 +21,7 @@ Choose from 36 short exchanges across nine situations. The longer stories take a
 
 ## Current Android reader
 
-[First Hello 7.1.2](android-v7/) is the stable release of the reader shown above. See the [7.1.1 performance checks](android-v7/PERFORMANCE.md) and build instructions.
-
-[Download the direct-install APK](https://raw.githubusercontent.com/siocowiz/first-hello/e9cf660293cb1de69381aa555cf11a357b141dca/First-Hello-v7.1.2.apk). If your copy came from WizVault, update through WizVault. Its APKs use a different signing certificate.
+Install or update **First Hello** in **WizVault → Updates → Check for updates**. Keep the current installation and its data. See the [Android reader source](android-v7/).
 
 ---
 
@@ -73,13 +71,3 @@ The notes and build steps below refer to the original project through v2.3.
 - `tools/axml.py`, `tools/make_icon.py`, `tools/set_version.py`: edit the compiled manifest and icon (version, launcher icon).
 - `tools/extract_strings.js`, `tools/build_en.py`, `tools/translate_spec.md`: list every content line, then build `en.js` from `content-source/english/`. After adding content, rerun the extractor, translate the new ids and rebuild.
 - `tools/assemble_hearts.py`: validates `content-source/hearts/*.json` and writes `app/assets/hearts.js`.
-
-## Build a signed APK
-
-Requires Python 3 with `cryptography`, plus the JDK's `jarsigner`.
-
-```
-python3 tools/build_apk.py app First-Hello.apk YOUR_KEYSTORE.p12 STOREPASS ALIAS
-```
-
-Sign with the same key as earlier releases so the update installs over them without losing saved lines.
