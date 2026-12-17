@@ -30,3 +30,12 @@ Append one dated entry per change in the same commit or PR as the work. Include 
 - **Tests** — Verified signed release metadata, unsigned Android package, launcher name, version and current trust pins.
 - **Status** — Unsigned release candidate in the coordinated Baseline cleanup. No physical device check. Publication requires matching owner signatures.
 - **Next** — Verify the signed library and test an in-place update on Android.
+
+
+### 2026-12-17 14:52 UTC · based on `cc60958d82de`
+
+- **Changes** — Scroll below Another example for New, Reading and Visited scenarios. Resume your last conversation across days. Listening clues use bold text without an underline.
+- **Decisions** — Keep installed data and the current package and signing identity. Store visits in the existing local reading record. Earlier history is unknown.
+- **Tests** — Packaged reader launched offline in Chromium. Tested 36 short conversations, 9 longer stories, both languages, visit status and date changes. Eight viewport sizes, large text and dark mode tested. Tested reader state, scroll restoration and unavailable storage.
+- **Status** — Unsigned candidate tested. Signed publication and Android in-place install pending.
+- **Next** — Verify signed catalog, APK and in-place update. Check on an Android phone before reporting a release.

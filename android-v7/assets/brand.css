@@ -312,15 +312,32 @@ article p {
   --text: 22px;
   font-size: 19px;
 }
-/* A single warm stroke shows the detail the other speaker gave us. */
 mark {
   color: inherit;
-  background: linear-gradient(transparent 61%, #ffdf8f 61%, #ffdf8f 93%, transparent 93%);
-  font-weight: 610;
+  background: none;
+  font-weight: 650;
 }
-.dark mark {
-  background: linear-gradient(transparent 61%, #865c1a 61%, #865c1a 93%, transparent 93%);
+#scenarios {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
 }
+#scenarios h2 { font-size: 1.3rem; }
+#scenarios p { color: var(--dim); margin: 4px 0 14px; }
+#scenarios summary, #scenarios button {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  cursor: pointer;
+}
+#scenarios summary { font-weight: 650; }
+#scenarios small { float: right; color: var(--dim); flex: none; }
+#scenarios button { justify-content: space-between; gap: 10px; font-size: 1rem; line-height: 1.35; }
+#scenarios [aria-current] { background: var(--foam); border-radius: 10px; padding: 12px; }
+#scenarios [aria-current] small { color: var(--jade); font-weight: 650; }
 #home,
 section,
 #example {

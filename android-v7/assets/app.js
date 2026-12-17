@@ -47,11 +47,58 @@ function appearance() {
 window.onDeviceTheme = appearance;
 if (systemDark.addEventListener) systemDark.addEventListener('change', appearance);
 else systemDark.addListener(appearance);
+const visitKey = (item, mode) => mode + ':' + item.id;
+const validVisits = new Set([
+  ...conversations.map((s) => visitKey(s, 'short')),
+  ...extendedStories.flatMap((s) => [visitKey(s, 'long'), visitKey(s, 'deep')]),
+]);
+let visited = new Set();
+
+function renderScenarios() {
+  visited.add(visitKey(story, lengthMode));
+  const fragment = document.createDocumentFragment();
+  const stories = extended() ? extendedStories : conversations;
+  const seen = (s) => visited.has(visitKey(s, lengthMode));
+  const count = (items) => items.filter(seen).length + ' of ' + items.length;
+  fragment.append(make('h2', 'Scenarios'), make('p', count(stories) + ' visited · ' + lengthMode));
+  for (const [key, title] of Object.entries(topics)) {
+    const choices = extended() ? [byTopic(key).base] : shortByTopic.get(key);
+    const group = make(extended() ? 'div' : 'details');
+    if (!extended()) {
+      const summary = make('summary', title);
+      summary.append(make('small', count(choices)));
+      group.open = story.topic === key;
+      group.append(summary);
+    }
+    for (const item of choices) {
+      const button = make('button');
+      button.type = 'button';
+      const name = make('span', extended() ? title : item.lines[0][language === 'en' ? 1 : 0].split('*').join(''));
+      if (!extended()) name.lang = language === 'en' ? 'en' : 'fil';
+      const current = item.id === story.id;
+      if (current) button.setAttribute('aria-current', 'true');
+      button.append(name, make('small', current ? 'Reading' : seen(item) ? 'Visited' : 'New'));
+      button.onclick = () => {
+        filter = extended() ? null : key;
+        story = item;
+        returnToShort = null;
+        showHome('#topic');
+      };
+      group.append(button);
+    }
+    fragment.append(group);
+  }
+  const nav = $('#scenarios');
+  nav.textContent = '';
+  nav.append(fragment);
+}
+
 function remember() {
   lastDate = dateKey();
   const place = JSON.stringify({
     date: lastDate,
     id: story.id,
+    visited: [...visited],
     filter,
     large,
     lengthMode,
@@ -159,6 +206,7 @@ function render() {
     // Long and Deep share the same first chapter. Only replace the ending.
     if (!sameStory || !item || renderedMode === 'short') renderOpening(item);
     renderEnding(item);
+    renderScenarios();
     $('#announcement').textContent =
       topic + '. ' + lengthMode + ' conversation. ' + story.lines[0][language === 'en' ? 1 : 0];
     renderedStory = story;
@@ -223,11 +271,8 @@ function start() {
   filter = story && place.filter === story.topic ? place.filter : null;
   lengthMode = 'short';
   returnToShort = null;
-  if (story && place.date !== dateKey()) {
-    filter = null;
-    next();
-    return;
-  }
+  visited = new Set(Array.isArray(place.visited) ? place.visited.filter((k) => validVisits.has(k)) : []);
+  renderedStory = null;
   if (story && ['long', 'deep'].includes(place.lengthMode)) {
     lengthMode = place.lengthMode;
     story = byTopic(story.topic).base;
@@ -251,19 +296,14 @@ window.quickOpen = () => {
   if (view !== 'home') showHome(null, readingY);
 };
 window.onReturn = () => {
-  if (view === 'home' && dateKey() !== lastDate) {
-    filter = null;
-    lengthMode = 'short';
-    returnToShort = null;
-    next();
-  }
+  if (view === 'home' && dateKey() !== lastDate) remember();
 };
 $('#back').onclick = window.goHome;
 $('#another').onclick = next;
 $('#lengths').onchange = (e) => changeLength(e.target.value);
 let saveTimer;
 function savePosition() {
-  if (view === 'home' && extended() && dateKey() === lastDate) {
+  if (view === 'home' && extended()) {
     readingY = window.scrollY;
     remember();
   }

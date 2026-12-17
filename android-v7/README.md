@@ -6,15 +6,15 @@ It targets Android 15 and supports Android 8 or later with an up-to-date Android
 
 ## The whole flow
 
-Open the app. A short conversation shows how someone responds to one small detail in another person’s words. The mango highlight points out that detail. The green note explains how it helped. There’s no score, microphone, account, model, analytics, internet permission or reminder. No response is required.
+Open the app. A short conversation shows how someone responds to one small detail in another person’s words. Bold text points out that detail. The green note explains how it helped. There’s no score, microphone, account, model, analytics, internet permission or reminder. No response is required.
 
-“Another example” moves to the next conversation. Tap the title to choose a situation or return to all situations. Your place is remembered on the same day. The next day opens a different example and resumes the full mix. The dialogue is available in Taglish or English. Explanations and settings are in English.
+“Another example” moves to the next conversation. Tap the title to choose a situation or return to all situations. Scroll below Another example to browse Scenarios. The list shows New, Reading and Visited separately for each length. Earlier versions only saved the last example, so the remaining history starts with this update. The dialogue is available in Taglish or English. Explanations and settings are in English.
 
 ## Reading lengths
 
 Short is the default. There are 36 five-line exchanges across nine situations. For each situation, one of its four openings has two extended versions. Long takes about two minutes and has its own closing exchange. Deep follows the shared opening, develops it over three scenes and takes around five minutes. Durations are estimates for two people talking at a relaxed pace with pauses. Each of the nine longer stories is offered in Taglish and English, with English notes and chapter headings.
 
-Changing length within a situation selects that situation's extended story. Return to Short to see your earlier short selection. Another example rotates situations in Long and Deep. Your same-day selection and scroll position are stored locally. A new day opens a short conversation.
+Changing length within a situation selects that situation's extended story. Return to Short to see your earlier short selection. Another example rotates situations in Long and Deep. The last conversation, length and extended reading position are saved locally across days. The reading record is included in local backups.
 
 ## Where the techniques come from
 

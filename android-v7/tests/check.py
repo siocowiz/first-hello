@@ -129,7 +129,7 @@ with sync_playwright() as pw:
  size(412,824)
  p.reload()
  snap('home')
- assert ev("!goHome()&&story.id==='return'&&document.querySelectorAll('#home button').length===3")
+ assert ev("!goHome()&&story.id==='return'&&document.querySelectorAll('#home button:not(nav button)').length===3")
  assert ev("document.images.length===3&&[...document.images].every(i=>i.naturalWidth>0)&&document.fonts.check('16px DM')&&document.fonts.check('500 24px Fraunces')")
  ev('FirstHelloNative.deviceDark=()=>true;window.onDeviceTheme()')
  assert ev('night')
@@ -153,7 +153,17 @@ with sync_playwright() as pw:
  p.reload()
  assert ev("filter==='court' && story.id==='pair'")
  ev("lastDate='yesterday'; window.onReturn()")
- assert ev('!filter&&story.id==="lumpia"')
+ assert ev('filter==="court"&&story.id==="pair"')
+ assert ev('document.querySelectorAll("#scenarios button").length===36')
+ assert ev('getComputedStyle(document.querySelector("mark")).backgroundImage==="none"')
+ press('#scenarios details[open] button:not([aria-current]) >> nth=0')
+ chosen = ev('story.id')
+ assert chosen != 'pair'
+ ev("const prev=read(placeKey);prev.date='yesterday';save(placeKey,JSON.stringify(prev))")
+ p.reload()
+ assert ev('story.id') == chosen
+ assert ev('document.querySelectorAll("#scenarios [aria-current]").length===1')
+ assert 'Visited' in p.locator('#scenarios details[open]').inner_text()
  ev("window.quickOpen('HOME')")
  press('#gear')
  assert ev('window.goHome()&&!window.goHome()')
@@ -229,7 +239,10 @@ with sync_playwright() as pw:
  ev("window.scrollTo(0,1090);settings()")
  assert ev("goHome() && scrollY===1090")
  ev("lastDate='yesterday';window.onReturn()")
- assert ev("lengthMode==='short' && !filter && scrollY===0")
+ assert ev("lengthMode==='deep' && story.id==='pickup' && scrollY===1090")
+ assert p.locator('#scenarios button').count()==9
+ press('#scenarios button:not([aria-current]) >> nth=0')
+ assert ev("lengthMode==='deep' && story.id!=='pickup' && scrollY===0")
  for w,h in [(320,568),(360,720),(412,824),(840,395)]:
   size(w,h)
   report=ev("""()=>{
